@@ -1,0 +1,17 @@
+/* 
+    This mixin allows you to use the same width and height class utilities 
+    but this adds the ability for breakpoints as well
+    
+    For example current you can only use w-100 and w-50 without breakpoints 
+    but now you can do w-md-100 w-lg-80 w-xl-50 to control sizes at different breakpoints
+*/
+@each $breakpoint in map-keys($grid-breakpoints) {
+    @include media-breakpoint-up($breakpoint) {
+      $infix: breakpoint-infix($breakpoint, $grid-breakpoints);
+      @each $prop, $abbrev in (width: w, height: h) {
+        @each $size, $length in $sizes {
+          .#{$abbrev}#{$infix}-#{$size} { #{$prop}: $length !important; }
+        }
+      }
+    }
+}
