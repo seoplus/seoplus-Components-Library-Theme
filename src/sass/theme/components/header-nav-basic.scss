@@ -1,0 +1,26 @@
+@import "../base/_general_variables"; 
+
+.header-nav-basic {
+    &-menu {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        list-style-type: none;
+        margin-bottom: 0;
+    }
+
+    &-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .menu-item {
+        font-size: 20px;
+        // padding: map-get($map: $spacers, $key: 3);
+
+        a {
+            text-decoration: none;
+        }
+    }
+}
