@@ -1,0 +1,14 @@
+@import "_general_variables"; 
+
+.example {
+    display: inline-block;
+    width: 400px;
+    height: 400px;
+    background-color: $secondary;
+    padding: map-get($map: $spacers, $key: 3);
+
+    @include media-breakpoint-down(xl){
+        width: 200px;
+        height: 200px;
+    }
+}
