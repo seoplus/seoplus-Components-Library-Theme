@@ -1,0 +1,12 @@
+// General Fonts
+@import "base/fonts";   
+
+// General Variables
+@import "base/variables";   
+
+// SASS / Bootstrap Functions
+@import "functions";  
+
+.navbar-brand {
+    max-width: 160px;
+}
