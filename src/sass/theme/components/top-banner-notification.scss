@@ -1,0 +1,30 @@
+@import "../base/_general_variables"; 
+
+.top-banner-notification {
+    text-align: center;
+    background-color:  $darkGrey;
+    color: #fff;
+    padding: map-get($map: $spacers, $key: 4) 0;
+
+    &-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    a {
+        color: #fff;
+    }
+
+    i {
+        margin-right: 10px;
+    }
+    
+    // background-color: $secondary;
+    // padding: map-get($map: $spacers, $key: 3);
+
+    // @include media-breakpoint-down(xl){
+    //     width: 200px;
+    //     height: 200px;
+    // }
+}
