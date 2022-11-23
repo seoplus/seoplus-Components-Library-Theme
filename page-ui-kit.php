@@ -19,8 +19,8 @@ $container = get_theme_mod( 'understrap_container_type' );
 
 ?>
 
-<?php get_template_part('template-parts/top-banner-notification'); ?>
-<?php get_template_part('template-parts/header-nav-basic'); ?>
+<?php get_template_part('component-parts/top-banner-notification'); ?>
+<?php get_template_part('component-parts/header-nav-basic'); ?>
 
 <?php
 get_footer();
