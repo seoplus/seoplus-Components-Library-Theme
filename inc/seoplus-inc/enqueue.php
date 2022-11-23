@@ -31,6 +31,7 @@ function theme_enqueue_styles() {
 	$the_theme = wp_get_theme();
 
 	$suffix = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min';
+
 	// Grab asset urls.
 	$theme_styles  = "/css/child-theme{$suffix}.css";
 	$theme_scripts = "/js/child-theme{$suffix}.js";
@@ -40,6 +41,7 @@ function theme_enqueue_styles() {
 	// Components temp.
 	wp_enqueue_style( 'example', get_stylesheet_directory_uri() . "/css/components/example{$suffix}.css", array(), $the_theme->get( 'Version' ) );
 	wp_enqueue_style( 'top-banner-notification', get_stylesheet_directory_uri() . "/css/components/top-banner-notification{$suffix}.css", array(), $the_theme->get( 'Version' ) );
+	wp_enqueue_style( 'header-nav-basic', get_stylesheet_directory_uri() . "/css/components/header-nav-basic{$suffix}.css", array(), $the_theme->get( 'Version' ) );
 
 	wp_enqueue_script( 'jquery' );
 	wp_enqueue_script( 'child-understrap-scripts', get_stylesheet_directory_uri() . $theme_scripts, array(), $the_theme->get( 'Version' ), true );
