@@ -1,0 +1,17 @@
+@import "../base/_general_variables"; 
+
+.header-navbar-basic {
+    background-color: $header-navbar-basic-bg;
+    
+    .menu-item {
+        font-size: $header-navbar-basic-menu-item-font-size;
+    }
+
+    a {
+        font-size: $header-navbar-basic-menu-item-font-size;
+    }
+
+    .navbar-toggler {
+        border: none;
+    }
+}

@@ -2,9 +2,9 @@
 
 .top-banner-notification {
     text-align: center;
-    background-color:  $darkGrey;
-    color: #fff;
-    padding: map-get($map: $spacers, $key: 4) 0;
+    background-color:  $top-banner-notification-bg;
+    color: $top-banner-notification-color;
+    padding: $top-banner-notification-padding-y $top-banner-notification-padding-x;
 
     &-container {
         display: flex;
@@ -13,7 +13,7 @@
     }
     
     a {
-        color: #fff;
+        color: $top-banner-notification-link-color;
     }
 
     i {

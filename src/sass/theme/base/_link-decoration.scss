@@ -1,0 +1,29 @@
+// Link Decoration
+.link-decoration-dotted {
+	border-bottom: 2px dotted;
+
+	&:hover {
+		border-color: transparent;
+		text-decoration: none !important;
+	}
+}
+
+.link-decoration-underline {
+	text-decoration: underline !important;
+}
+
+.link-decoration-underline:hover {
+	text-decoration: none !important;
+}
+
+.link-hover-underline {
+	text-decoration: none !important;
+
+	&:hover {
+		text-decoration: underline !important;
+	}
+}
+
+.link-hover-decoration-none:hover {
+	text-decoration: none !important;
+}

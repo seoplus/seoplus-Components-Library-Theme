@@ -1,0 +1,23 @@
+// Add Responsibility for Font Sizes
+$utilities: map-merge(
+    $utilities, (
+        "font-size": map-merge(
+            map-get($utilities, "font-size"),
+            ( responsive: true ),
+        ),
+    )
+);
+
+// Font Sizes for Mobile
+@include media-breakpoint-down(xl){
+    @each $number, $size in $font-sizes-mobile {
+        .fs-#{$number} {
+            font-size: $size !important;
+        }
+
+        .h#{$number},
+        h#{$number} {
+            font-size: $size;
+        }
+    }
+}

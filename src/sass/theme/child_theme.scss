@@ -2,10 +2,35 @@
 @import "base/fonts";   
 
 // General Variables
-@import "base/variables";   
+@import "base/variables";
 
-// SASS / Bootstrap Functions
+// Base Styles
+@import "base/link-decoration";
+@import "base/buttons";
+@import "base/button-tag";
+
+// Default Components
+@import "components/pagination";
+
+// SASS Bootstrap Functions
 @import "functions";  
+
+// Theme Basic Settings
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: $title-color;
+}
+
+@include media-breakpoint-down(xl){
+    body {
+        font-size: $font-size-base-mobile;
+    }
+}
+
 
 .navbar-brand {
     max-width: 160px;

@@ -1,0 +1,25 @@
+@import "../base/general_variables"; 
+
+.card-icon {
+    background-color: $card-icon-bg;
+    padding: $card-icon-padding-y $card-icon-padding-x;
+    
+    i {
+        color: $card-icon-ic-color;
+        font-size: $card-icon-ic-font-size;
+    }
+
+    a {
+        color: $card-icon-link-color;
+    }
+
+    &-title {
+        font-weight: $card-icon-title-font-weight;
+        color: $card-icon-title-color;
+        margin-top:  map-get($map: $spacers, $key: 5);
+    }
+
+    &-group {
+        height: 100%;
+    }
+}

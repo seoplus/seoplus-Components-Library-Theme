@@ -1,0 +1,27 @@
+// Utilities
+
+// Bootstrap. Font Size
+$utilities: map-merge(
+  $utilities, (
+    "font-size": map-merge(
+      map-get($utilities, "font-size"),
+      ( 
+        responsive: true, 
+        rfs: false,
+      ),
+    ),
+  )
+);
+
+// Cusrors
+$utilities: map-merge(
+  $utilities,
+  (
+    "cursor": (
+      property: cursor,
+      class: cursor,
+      responsive: true,
+      values: default pointer not-allowed wait text auto,
+    )
+  )
+);

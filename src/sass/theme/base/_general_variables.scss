@@ -1,7 +1,11 @@
 // Base
-@import "_variables";
+@import "variables";
 
 // Libs
 @import "../../assets/bootstrap5/_functions";
 @import "../../assets/bootstrap5/_variables";
 @import "../../assets/bootstrap5/mixins/_breakpoints";
+@import "../../assets/bootstrap5/utilities";
+
+// Utilities
+@import "utilities";

@@ -1,0 +1,19 @@
+@import "../base/general_variables"; 
+
+// Pagination
+.pagination {
+	.page-item {
+		a {
+			text-align: center;
+			min-width: $pagination-item-min-width;
+		}
+	}
+
+	.page-dots {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		margin-left: $pagination-margin-start;
+		padding-top: $pagination-item-dots-padding-top;
+	}
+}
