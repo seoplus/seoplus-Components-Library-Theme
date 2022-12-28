@@ -7,7 +7,9 @@
 // Base Styles
 @import "base/link-decoration";
 @import "base/buttons";
+@import "base/buttons-alt";
 @import "base/button-tag";
+@import "base/social-list";
 
 // Default Components
 @import "components/pagination";
@@ -23,6 +25,18 @@ h4,
 h5,
 h6 {
     color: $title-color;
+}
+
+// Additional Font Weight
+.fw-medium {
+    font-weight: 500 !important;
+}
+
+// List Reset
+.list-reset {
+    list-style-type: none;
+    padding-left: 0;
+    margin-bottom: 0;
 }
 
 @include media-breakpoint-down(xl){

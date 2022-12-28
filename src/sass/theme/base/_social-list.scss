@@ -1,0 +1,98 @@
+// Buttons
+.social-list {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    list-style-type: none;
+    padding-left: 0;
+    margin-bottom: 0;
+
+    &-item {
+        width: 30px;
+        height: 30px;
+        transition: all 0.15s ease-in-out;
+
+        &:not(:first-child) {
+            margin-left: 10px;
+        }
+
+        &:not(:last-child) {
+            margin-right: 10px;
+        }
+
+        &:hover {
+            opacity: 0.8;
+        }
+
+        a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            background-color: $body-color;
+            border-radius: 50%;
+        }
+    
+        i {
+            line-height: 0;
+            color: #fff; 
+        }
+    }
+}
+
+@mixin social-list-color($background-color, $icon-color) {
+    a {
+        background-color: $background-color;
+    }
+
+    i {
+        color: $icon-color; 
+    }
+}
+
+.social-list-primary {
+    .social-list-item {
+        @include social-list-color(
+            map-get($map: $theme-colors, $key: "primary"),
+            $white
+        );
+    }
+}
+
+.social-list-secondary {
+    .social-list-item {
+        @include social-list-color(
+            map-get($map: $theme-colors, $key: "secondary"),
+            $white
+        );
+    }
+}
+
+.social-list-dark {
+    .social-list-item {
+        @include social-list-color(
+            map-get($map: $theme-colors, $key: "dark"),
+            $white
+        );
+    }
+}
+
+.social-list-white {
+    .social-list-item {
+        @include social-list-color(
+            $white,
+            map-get($map: $theme-colors, $key: "primary")
+        );
+    }
+}
+
+.social-list-white-black {
+    .social-list-item {
+        @include social-list-color(
+            #fff,
+            #000
+        );
+    }
+}
+

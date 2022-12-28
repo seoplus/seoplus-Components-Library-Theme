@@ -20,5 +20,5 @@
 }
 
 .btn-outline-secondary {
-    @include button-outline-variant($secondary, $white);
+    @include button-outline-variant($secondary, $white, $active-color: $white);
 }

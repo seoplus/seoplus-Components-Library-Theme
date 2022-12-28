@@ -1,0 +1,88 @@
+// Alt Buttons
+/*
+    We have no variables for alt buttons
+    Because the styles depends on the design and can be unique for each project.  
+*/
+
+// Default styles
+.btn-alt {
+    display: inline-block;
+    font-family: $font-family-sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.2;
+    color: $body-color;
+    background-color: transparent;
+    text-align: center;
+    text-decoration: none;
+    padding:  map-get($map: $spacers, $key: 3)  map-get($map: $spacers, $key: 3);
+    border: 3px solid transparent;
+    cursor: pointer;
+    user-select: none;
+    white-space: normal;
+    transition:  all 0.15s ease-in-out;
+
+    &:hover {
+        color: $body-color;
+        text-decoration: none;
+    }
+
+    &:focus {
+        border-color: $body-color;
+        outline: 0;
+    }
+}
+
+
+// Button Mixin
+@mixin btn-alt-color($color, $background-color, $hover-color, $hover-background-color, $focus-background-color, $focus-border-color) {
+    color: $color;
+    background-color: $background-color;
+
+    &:hover {
+        color: $hover-color;
+        background-color: $hover-background-color;
+    }
+
+    &:focus {
+        background-color: $focus-background-color;
+        border-color: $focus-border-color;
+    }
+}
+
+// Colors for Buttons
+.btn-alt-primary {
+    // $color, $background-color, $hover-color, $hover-background-color, $focus-background-color, $focus-border-color
+    @include btn-alt-color( 
+        map-get($map: $theme-colors, $key: "light"), 
+        map-get($map: $theme-colors, $key: "primary"), 
+        map-get($map: $theme-colors, $key: "light"), 
+        #3F5675, 
+        map-get($map: $theme-colors, $key: "primary"), 
+        #8DAED7
+    )
+}
+
+.btn-alt-dark {
+    // $color, $background-color, $hover-color, $hover-background-color, $focus-background-color, $focus-border-color
+    @include btn-alt-color( 
+        map-get($map: $theme-colors, $key: "light"), 
+        map-get($map: $theme-colors, $key: "dark"), 
+        map-get($map: $theme-colors, $key: "light"), 
+        #1C2837, 
+        map-get($map: $theme-colors, $key: "dark"), 
+        #8DAED7
+    )
+}
+
+.btn-alt-secondary {
+    // $color, $background-color, $hover-color, $hover-background-color, $focus-background-color, $focus-border-color
+    @include btn-alt-color( 
+        map-get($map: $theme-colors, $key: "light"), 
+        map-get($map: $theme-colors, $key: "secondary"), 
+        map-get($map: $theme-colors, $key: "light"), 
+        #AF1D00, 
+        map-get($map: $theme-colors, $key: "secondary"), 
+        #AF1D00
+    )
+}

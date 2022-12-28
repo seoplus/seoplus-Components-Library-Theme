@@ -1,0 +1,46 @@
+<?php
+/**
+ * Understrap enqueue scripts
+ *
+ * @package Understrap
+ */
+
+// Exit if accessed directly.
+defined( 'ABSPATH' ) || exit;
+
+
+if ( ! function_exists( 'register_components_enqueue' ) ) :
+	/**
+	 * Register Componenrs Enqueue
+	 *
+	 * @param array $js_deps. JavaScript Dependencies
+	 * @param array $css_deps. CSS Dependencies
+	 * @return void
+	 */
+	function register_components_enqueue( array $css_deps = [], array $js_deps = [] ) : void {
+		$post_meta = get_post_meta( get_the_ID() );
+
+		// Get the theme data.
+		$the_theme = wp_get_theme();
+		$suffix = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min';
+
+		foreach( $post_meta as $key => $value ){
+			$file_name = "{$key}{$suffix}";
+			$file_dir_css = get_stylesheet_directory() . "/css/components/{$file_name}.css";
+			$file_uri_css = get_stylesheet_directory_uri() . "/css/components/{$file_name}.css";
+
+			$file_dir_js = get_stylesheet_directory() . "/js/components/{$file_name}.js";
+			$file_uri_js = get_stylesheet_directory_uri() . "/js/components/{$file_name}.js";
+
+			// Register CSS
+			if( file_exists( $file_dir_css ) ) {
+				wp_enqueue_style( $key, $file_uri_css, $css_deps, $the_theme->get( 'Version' ) );
+			}
+			
+			// Register JS
+			if( file_exists( $file_dir_js ) ) {
+				wp_enqueue_script( $key, $file_uri_js, $js_deps, $the_theme->get( 'Version' ), true );
+			}
+		}
+	} 
+endif;

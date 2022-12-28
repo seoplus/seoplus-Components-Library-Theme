@@ -25,3 +25,90 @@ $utilities: map-merge(
     )
   )
 );
+
+
+// Border
+$utilities: map-merge(
+  $utilities, (
+    "border": map-merge(
+      map-get($utilities, "border"),
+      ( 
+        responsive: true
+      ),
+    ),
+  )
+);
+
+$utilities: map-merge(
+  $utilities, (
+    "border-top": map-merge(
+      map-get($utilities, "border-top"),
+      ( 
+        responsive: true
+      ),
+    ),
+  )
+);
+
+$utilities: map-merge(
+  $utilities, (
+    "border-end": map-merge(
+      map-get($utilities, "border-end"),
+      ( 
+        responsive: true
+      ),
+    ),
+  )
+);
+
+$utilities: map-merge(
+  $utilities, (
+    "border-bottom": map-merge(
+      map-get($utilities, "border-bottom"),
+      ( 
+        responsive: true
+      ),
+    ),
+  )
+);
+
+$utilities: map-merge(
+  $utilities, (
+    "border-start": map-merge(
+      map-get($utilities, "border-start"),
+      ( 
+        responsive: true
+      ),
+    ),
+  )
+);
+
+$utilities: map-merge(
+  $utilities, (
+    "border-width": map-merge(
+      map-get($utilities, "border-width"),
+      ( 
+        responsive: true
+      ),
+    ),
+  )
+);
+
+// Line Height
+$utilities: map-merge(
+  $utilities,
+  (
+    "line-height": null
+  )
+);
+
+$utilities: map-merge(
+  $utilities,
+  (
+    "line-height": (
+      property: line-height,
+      class: lh,
+      values: $line-height
+    ),
+  )
+);
