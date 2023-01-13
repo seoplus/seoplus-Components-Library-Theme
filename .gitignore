@@ -20,4 +20,4 @@ css/*
 
 js/*
 
-.gitignore
+.phpcs-cache
