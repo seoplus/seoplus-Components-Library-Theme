@@ -1,0 +1,761 @@
+[
+    {
+        "key": "group_63af3dbca1c61",
+        "title": "Options: Footer",
+        "fields": [
+            {
+                "key": "field_63c059e9f0106",
+                "label": "Footer",
+                "name": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "left",
+                "endpoint": 0
+            },
+            {
+                "key": "field_63af3de94fc50",
+                "label": "Footer Type",
+                "name": "footer_type",
+                "type": "radio",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "choices": {
+                    "footer-v1": "Footer v1 (1\/2 + 1\/4 + 1\/4) <i class=\"bi bi-info-circle fs-6 ps-1\" data-bs-placement=\"right\" data-bs-toggle=\"tooltip\" data-bs-html=\"true\" title=\"&lt;img src='\/wp-content\/themes\/seoplus-components-library-build\/images\/admin-area\/footer-v1.png' class='tooltip-img' &gt;\"><\/i>",
+                    "footer-v2": "Footer v2 (1\/4 + 1\/4 + 1\/4 + 1\/4) <i class=\"bi bi-info-circle fs-6 ps-1\" data-bs-placement=\"right\" data-bs-toggle=\"tooltip\" data-bs-html=\"true\" title=\"&lt;img src='\/wp-content\/themes\/seoplus-components-library-build\/images\/admin-area\/footer-v2.png' class='tooltip-img' &gt;\"><\/i>",
+                    "footer-v3": "Footer v3. (1\/4 + 1\/4 + 1\/4 + 1\/4) <i class=\"bi bi-info-circle fs-6 ps-1\" data-bs-placement=\"right\" data-bs-toggle=\"tooltip\" data-bs-html=\"true\" title=\"&lt;img src='\/wp-content\/themes\/seoplus-components-library-build\/images\/admin-area\/footer-v3.png' class='tooltip-img' &gt;\"><\/i>",
+                    "footer-custom": "Custom Footer <i class=\"bi bi-info-circle fs-6 ps-1\" data-bs-toggle=\"tooltip\" data-bs-html=\"true\" title=\"You can create custom code for footer.&lt;\/br&gt; You can Add\/Edit\/Remove code in the files footer-custom.php, footer-custom.scss, footer-custom.js\"><\/i>",
+                    "footer-disable": "Disable Footer"
+                },
+                "allow_null": 0,
+                "other_choice": 0,
+                "default_value": "",
+                "layout": "vertical",
+                "return_format": "value",
+                "save_other_choice": 0
+            },
+            {
+                "key": "field_63bc75cea4e75",
+                "label": "Section 1. Footer v1",
+                "name": "footer-v1-col-1",
+                "type": "textarea",
+                "instructions": "Eddit\/Past HTML code for section 1.<\/br>\r\n<a href=\"#\" class=\"btn btn-outline-secondary py-0 px-2 mt-2 js-fill-default-options\" data-template=\"footer-v1-column-1\"  class=\"btn btn-secondary btn-sm\">Set Default Code<\/a>",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_63af3de94fc50",
+                            "operator": "==",
+                            "value": "footer-v1"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "js-fill-default-options-wrap",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "",
+                "maxlength": "",
+                "rows": 30,
+                "new_lines": ""
+            },
+            {
+                "key": "field_63bc770d80869",
+                "label": "Section 2. Footer v1",
+                "name": "footer-v1-col-2",
+                "type": "textarea",
+                "instructions": "Eddit\/Past HTML code for section 2<\/br>\r\n<a href=\"#\" class=\"btn btn-outline-secondary py-0 px-2 mt-2 js-fill-default-options\" data-template=\"footer-v1-column-2\"  class=\"btn btn-secondary btn-sm\">Set Default Code<\/a>",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_63af3de94fc50",
+                            "operator": "==",
+                            "value": "footer-v1"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "js-fill-default-options-wrap",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "",
+                "maxlength": "",
+                "rows": 30,
+                "new_lines": ""
+            },
+            {
+                "key": "field_63bc773653a9f",
+                "label": "Section 3. Footer v1",
+                "name": "footer-v1-col-3",
+                "type": "textarea",
+                "instructions": "Eddit\/Past HTML code for section 3<\/br>\r\n<a href=\"#\" class=\"btn btn-outline-secondary py-0 px-2 mt-2 js-fill-default-options\" data-template=\"footer-v1-column-3\"  class=\"btn btn-secondary btn-sm\">Set Default Code<\/a>",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_63af3de94fc50",
+                            "operator": "==",
+                            "value": "footer-v1"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "js-fill-default-options-wrap",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "",
+                "maxlength": "",
+                "rows": 30,
+                "new_lines": ""
+            },
+            {
+                "key": "field_63bc78a98957c",
+                "label": "Section 1. Footer v2",
+                "name": "footer-v2-col-1",
+                "type": "textarea",
+                "instructions": "Eddit\/Past HTML code for section 1 <\/br>\r\n<a href=\"#\" class=\"btn btn-outline-secondary py-0 px-2 mt-2 js-fill-default-options\" data-template=\"footer-v2-column-1\"  class=\"btn btn-secondary btn-sm\">Set Default Code<\/a>",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_63af3de94fc50",
+                            "operator": "==",
+                            "value": "footer-v2"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "js-fill-default-options-wrap",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "",
+                "maxlength": "",
+                "rows": 30,
+                "new_lines": ""
+            },
+            {
+                "key": "field_63bc78e48957e",
+                "label": "Section 2. Footer v2",
+                "name": "footer-v2-col-2",
+                "type": "textarea",
+                "instructions": "Eddit\/Past HTML code for section 2<\/br>\r\n<a href=\"#\" class=\"btn btn-outline-secondary py-0 px-2 mt-2 js-fill-default-options\" data-template=\"footer-v2-column-2\"  class=\"btn btn-secondary btn-sm\">Set Default Code<\/a>",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_63af3de94fc50",
+                            "operator": "==",
+                            "value": "footer-v2"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "js-fill-default-options-wrap",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "",
+                "maxlength": "",
+                "rows": 30,
+                "new_lines": ""
+            },
+            {
+                "key": "field_63bc790492f4d",
+                "label": "Section 3. Footer v2",
+                "name": "footer-v2-col-3",
+                "type": "textarea",
+                "instructions": "Eddit\/Past HTML code for section 3<\/br>\r\n<a href=\"#\" class=\"btn btn-outline-secondary py-0 px-2 mt-2 js-fill-default-options\" data-template=\"footer-v2-column-3\"  class=\"btn btn-secondary btn-sm\">Set Default Code<\/a>",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_63af3de94fc50",
+                            "operator": "==",
+                            "value": "footer-v2"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "js-fill-default-options-wrap",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "",
+                "maxlength": "",
+                "rows": 30,
+                "new_lines": ""
+            },
+            {
+                "key": "field_63bc791492f4e",
+                "label": "Section 4. Footer v2",
+                "name": "footer-v2-col-4",
+                "type": "textarea",
+                "instructions": "Eddit\/Past HTML code for section 4<\/br>\r\n<a href=\"#\" class=\"btn btn-outline-secondary py-0 px-2 mt-2 js-fill-default-options\" data-template=\"footer-v2-column-4\"  class=\"btn btn-secondary btn-sm\">Set Default Code<\/a>",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_63af3de94fc50",
+                            "operator": "==",
+                            "value": "footer-v2"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "js-fill-default-options-wrap",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "",
+                "maxlength": "",
+                "rows": 30,
+                "new_lines": ""
+            },
+            {
+                "key": "field_63bf170288ad9",
+                "label": "Section 1. Footer v3",
+                "name": "footer-v3-col-1",
+                "type": "textarea",
+                "instructions": "Eddit\/Past HTML code for section 1 <\/br>\r\n<a href=\"#\" class=\"btn btn-outline-secondary py-0 px-2 mt-2 js-fill-default-options\" data-template=\"footer-v3-column-1\"  class=\"btn btn-secondary btn-sm\">Set Default Code<\/a>",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_63af3de94fc50",
+                            "operator": "==",
+                            "value": "footer-v3"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "js-fill-default-options-wrap",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "",
+                "maxlength": "",
+                "rows": 30,
+                "new_lines": ""
+            },
+            {
+                "key": "field_63bf172d88adb",
+                "label": "Section 2. Footer v3",
+                "name": "footer-v3-col-2",
+                "type": "textarea",
+                "instructions": "Eddit\/Past HTML code for section 1 <\/br>\r\n<a href=\"#\" class=\"btn btn-outline-secondary py-0 px-2 mt-2 js-fill-default-options\" data-template=\"footer-v3-column-2\"  class=\"btn btn-secondary btn-sm\">Set Default Code<\/a>",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_63af3de94fc50",
+                            "operator": "==",
+                            "value": "footer-v3"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "js-fill-default-options-wrap",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "",
+                "maxlength": "",
+                "rows": 30,
+                "new_lines": ""
+            },
+            {
+                "key": "field_63bf173f88adc",
+                "label": "Section 3. Footer v3",
+                "name": "footer-v3-col-3",
+                "type": "textarea",
+                "instructions": "Eddit\/Past HTML code for section 1 <\/br>\r\n<a href=\"#\" class=\"btn btn-outline-secondary py-0 px-2 mt-2 js-fill-default-options\" data-template=\"footer-v3-column-3\"  class=\"btn btn-secondary btn-sm\">Set Default Code<\/a>",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_63af3de94fc50",
+                            "operator": "==",
+                            "value": "footer-v3"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "js-fill-default-options-wrap",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "",
+                "maxlength": "",
+                "rows": 30,
+                "new_lines": ""
+            },
+            {
+                "key": "field_63bf174f88add",
+                "label": "Section 4. Footer v3",
+                "name": "footer-v3-col-4",
+                "type": "textarea",
+                "instructions": "Eddit\/Past HTML code for section 1 <\/br>\r\n<a href=\"#\" class=\"btn btn-outline-secondary py-0 px-2 mt-2 js-fill-default-options\" data-template=\"footer-v3-column-4\"  class=\"btn btn-secondary btn-sm\">Set Default Code<\/a>",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_63af3de94fc50",
+                            "operator": "==",
+                            "value": "footer-v3"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "js-fill-default-options-wrap",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "",
+                "maxlength": "",
+                "rows": 30,
+                "new_lines": ""
+            },
+            {
+                "key": "field_63c059f8f0107",
+                "label": "Footer Copyright",
+                "name": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "left",
+                "endpoint": 0
+            },
+            {
+                "key": "field_63c05953b8036",
+                "label": "Footer Copyright",
+                "name": "footer_copyright_type",
+                "type": "radio",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "choices": {
+                    "footer-copyright-v1": "Footer Copyright v1 <i class=\"bi bi-info-circle fs-6 ps-1\" data-bs-placement=\"right\" data-bs-toggle=\"tooltip\" data-bs-html=\"true\" title=\"&lt;img src='\/wp-content\/themes\/seoplus-components-library-build\/images\/admin-area\/footer-copyright-v1.png' class='tooltip-img' &gt;\"><\/i>",
+                    "footer-copyright-custom": "Custom  Footer Copyright <i class=\"bi bi-info-circle fs-6 ps-1\" data-bs-toggle=\"tooltip\" data-bs-html=\"true\" title=\"You can create custom code for footer.&lt;\/br&gt; You can Add\/Edit\/Remove code in the files footer-copyright-custom.php, footer-copyright-custom.scss, footer-copyright-custom.js\"><\/i>",
+                    "footer-copyright-disable": "Disable Footer Copyright"
+                },
+                "allow_null": 0,
+                "other_choice": 0,
+                "default_value": "",
+                "layout": "vertical",
+                "return_format": "value",
+                "save_other_choice": 0
+            },
+            {
+                "key": "field_63c058dbb8034",
+                "label": "Section 1. Footer Copyright v1",
+                "name": "footer-copyright-v1-col-1",
+                "type": "textarea",
+                "instructions": "Eddit\/Past HTML code for section 1.<\/br>\r\n<a href=\"#\" class=\"btn btn-outline-secondary py-0 px-2 mt-2 js-fill-default-options\" data-template=\"footer-copyright-v1-column-1\"  class=\"btn btn-secondary btn-sm\">Set Default Code<\/a>",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_63c05953b8036",
+                            "operator": "==",
+                            "value": "footer-copyright-v1"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "js-fill-default-options-wrap",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "",
+                "maxlength": "",
+                "rows": 30,
+                "new_lines": ""
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "options_page",
+                    "operator": "==",
+                    "value": "acf-options-footer"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "",
+        "show_in_rest": 0
+    },
+    {
+        "key": "group_63af107465445",
+        "title": "Options: Header",
+        "fields": [
+            {
+                "key": "field_63af108f88d7f",
+                "label": "Header Type",
+                "name": "header_type",
+                "type": "radio",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "choices": {
+                    "basic": "Header Basic <i class=\"bi bi-info-circle fs-6 ps-1\" data-bs-toggle=\"tooltip\" data-bs-html=\"true\" title=\"&lt;img src='\/wp-content\/themes\/seoplus-components-library-build\/images\/admin-area\/header-basic.png' class='tooltip-img' &gt;\"><\/i>",
+                    "centered": "Header Centered <i class=\"bi bi-info-circle fs-6 ps-1\" data-bs-toggle=\"tooltip\" data-bs-html=\"true\" title=\"&lt;img src='\/wp-content\/themes\/seoplus-components-library-build\/images\/admin-area\/header-centered.png' class='tooltip-img' &gt;\"><\/i>",
+                    "justify-left": "Header Justified Left<i class=\"bi bi-info-circle fs-6 ps-1\" data-bs-toggle=\"tooltip\" data-bs-html=\"true\" title=\"&lt;img src='\/wp-content\/themes\/seoplus-components-library-build\/images\/admin-area\/header-justified-left.png' class='tooltip-img' &gt;\"><\/i>",
+                    "custom": "Custom Header<i class=\"bi bi-info-circle fs-6 ps-1\" data-bs-toggle=\"tooltip\" data-bs-html=\"true\" title=\"You can create custom code for header.&lt;\/br&gt; You can Add\/Edit\/Remove code in the files header-nav-custom.php, header-nav-custom.scss, header-nav-custom.js\"><\/i>",
+                    "disable": "Disable Header"
+                },
+                "allow_null": 0,
+                "other_choice": 0,
+                "default_value": "",
+                "layout": "vertical",
+                "return_format": "value",
+                "save_other_choice": 0
+            },
+            {
+                "key": "field_63b8523407d37",
+                "label": "Start Mobile View",
+                "name": "header_start_mobile_view",
+                "type": "radio",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_63af108f88d7f",
+                            "operator": "!=",
+                            "value": "custom"
+                        },
+                        {
+                            "field": "field_63af108f88d7f",
+                            "operator": "!=",
+                            "value": "disable"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "choices": {
+                    "xxl": "XXL (<1400px)",
+                    "xl": "XL (<1200px)",
+                    "lg": "LG (<992px)",
+                    "always": "Always"
+                },
+                "allow_null": 0,
+                "other_choice": 0,
+                "default_value": "",
+                "layout": "vertical",
+                "return_format": "value",
+                "save_other_choice": 0
+            },
+            {
+                "key": "field_63af3a533fbb9",
+                "label": "Logo",
+                "name": "header_logo",
+                "type": "image",
+                "instructions": "Recommended size: 160x60px",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_63af108f88d7f",
+                            "operator": "!=",
+                            "value": "custom"
+                        },
+                        {
+                            "field": "field_63af108f88d7f",
+                            "operator": "!=",
+                            "value": "disable"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "return_format": "array",
+                "preview_size": "medium",
+                "library": "all",
+                "min_width": "",
+                "min_height": "",
+                "min_size": "",
+                "max_width": "",
+                "max_height": "",
+                "max_size": "",
+                "mime_types": ""
+            },
+            {
+                "key": "field_63af3abf1626e",
+                "label": "Navigation Menu",
+                "name": "",
+                "type": "message",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_63af108f88d7f",
+                            "operator": "!=",
+                            "value": "custom"
+                        },
+                        {
+                            "field": "field_63af108f88d7f",
+                            "operator": "!=",
+                            "value": "disable"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "message": "You can edit navigation in \"Admin Sidebar\" - \"Appearance\" - <a href=\"\/wp-admin\/nav-menus.php\" target=\"_blank\">\"Menus\"<\/a>",
+                "new_lines": "wpautop",
+                "esc_html": 0
+            },
+            {
+                "key": "field_63af3c30280d2",
+                "label": "Phone Number",
+                "name": "header_phone",
+                "type": "text",
+                "instructions": "Example: 1 (800) 000-0000",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_63af108f88d7f",
+                            "operator": "!=",
+                            "value": "basic"
+                        },
+                        {
+                            "field": "field_63af108f88d7f",
+                            "operator": "!=",
+                            "value": "custom"
+                        },
+                        {
+                            "field": "field_63af108f88d7f",
+                            "operator": "!=",
+                            "value": "disable"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": "",
+                "maxlength": 20
+            },
+            {
+                "key": "field_63af3ca1280d3",
+                "label": "CTA Button",
+                "name": "header_cta_button",
+                "type": "link",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_63af108f88d7f",
+                            "operator": "!=",
+                            "value": "custom"
+                        },
+                        {
+                            "field": "field_63af108f88d7f",
+                            "operator": "!=",
+                            "value": "disable"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "return_format": "array"
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "options_page",
+                    "operator": "==",
+                    "value": "acf-options-header"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "",
+        "show_in_rest": 0
+    },
+    {
+        "key": "group_63ac9ff3494ff",
+        "title": "Page: Components",
+        "fields": [
+            {
+                "key": "field_63aca000b15be",
+                "label": "Top Banner Notification",
+                "name": "top-banner-notification",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": "",
+                "maxlength": ""
+            },
+            {
+                "key": "field_63acae2f729ef",
+                "label": "Example",
+                "name": "example",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": "",
+                "maxlength": ""
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "page"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "",
+        "show_in_rest": 0
+    },
+    {
+        "key": "group_6362bf2d644d6",
+        "title": "Post",
+        "fields": [
+            {
+                "key": "field_6362bf339e11f",
+                "label": "Test",
+                "name": "helloworld",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": "",
+                "maxlength": ""
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "post"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "",
+        "show_in_rest": 0
+    }
+]
