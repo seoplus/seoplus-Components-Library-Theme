@@ -7,19 +7,28 @@
 
 // Exit if accessed directly.
 defined( 'ABSPATH' ) || exit;
-// defined( 'CHILD_THEME_PATH' ) || exit;
 
 /**
- * Enqueue our stylesheet and javascript file
+ * Enqueue our stylesheet and javascript file.
  */
-require dirname(__FILE__) . '/inc/seoplus-inc/register-components-enqueue.php';
-require dirname(__FILE__) . '/inc/seoplus-inc/enqueue.php';
-
-
+require dirname( __FILE__ ) . '/inc/seoplus-inc/theme-functions.php';
+require dirname( __FILE__ ) . '/inc/seoplus-inc/register-components-enqueue.php';
+require dirname( __FILE__ ) . '/inc/seoplus-inc/admin/ajax-footer-templates.php';
+require dirname( __FILE__ ) . '/inc/seoplus-inc/admin/admin-area-enqueue.php';
+require dirname( __FILE__ ) . '/inc/seoplus-inc/enqueue.php';
 
 /**
- * Theme Settings Functions 
+ * Theme Settings Functions
  * Example: add_child_theme_textdomain, understrap_default_bootstrap_version
- * 
  */
-require dirname(__FILE__) . '/inc/seoplus-inc/theme-support.php';
+require dirname( __FILE__ ) . '/inc/seoplus-inc/theme-support.php';
+
+
+/**
+ * Add section "Developed by"
+ */
+function footer_developed_by() {
+	get_template_part( 'component-parts/footer-developed-by' );
+}
+add_action( 'wp_footer', 'footer_developed_by' );
+

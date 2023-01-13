@@ -25,10 +25,10 @@ const plugins = [
   commonjs(),
   multi()
 ]
+
 const globals = {
   jquery: 'jQuery', // Ensure we use jQuery which is always available even in noConflict mode
 }
-
 
 module.exports = {
   input: [

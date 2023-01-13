@@ -1,6 +1,6 @@
 <?php
 /**
- * Understrap enqueue scripts
+ * Theme enqueue scripts
  *
  * @package Understrap
  */
@@ -19,7 +19,6 @@ function understrap_remove_scripts() {
 	wp_deregister_script( 'understrap-scripts' );
 }
 add_action( 'wp_enqueue_scripts', 'understrap_remove_scripts', 20 );
-
 
 
 /**
@@ -50,6 +49,14 @@ function theme_enqueue_styles() {
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
 		wp_enqueue_script( 'comment-reply' );
 	}
+
+	// Register Custom Header Styles/Scripts.
+	register_header_custom_enqueue();
+
+	// Register Custom Footer Styles/Scripts.
+	register_footer_custom_enqueue();
+
+	// Register Custom Footer Copyright Styles/Scripts.
+	register_footer_copyright_custom_enqueue();
 }
 add_action( 'wp_enqueue_scripts', 'theme_enqueue_styles' );
-

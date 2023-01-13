@@ -13,8 +13,6 @@ defined( 'ABSPATH' ) || exit;
 
 	<header class="entry-header">
 
-		
-
 	</header><!-- .entry-header -->
 
 	<?php echo get_the_post_thumbnail( $post->ID, 'large' ); ?>
@@ -38,8 +36,6 @@ defined( 'ABSPATH' ) || exit;
 		</div>
 
 		<?php the_content(); ?>
-
-		<?php // understrap_link_pages(); ?>
 
 	</div><!-- .entry-content -->
 
