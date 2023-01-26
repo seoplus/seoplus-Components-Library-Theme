@@ -14,9 +14,10 @@ import 'bootstrap/js/dist/tooltip';
 
 			if( !footer_type ) return;
 			if ( confirm(confirm_text) == false ) return;
-
+			
 			jQuery.ajax( {
 				url: ajaxurl,
+				nonce: admin.nonce,
 				type: "post",
 				data: {
 					action: "get_default_options_template",

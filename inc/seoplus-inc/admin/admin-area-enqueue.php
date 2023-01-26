@@ -39,7 +39,18 @@ function codemirror_enqueue_scripts() {
  */
 function seoplus_admin_enqueue_scripts() {
 	$the_theme = wp_get_theme();
+
 	wp_enqueue_script( 'admin-area', get_stylesheet_directory_uri() . '/js/admin-area.js', array( 'jquery' ), $the_theme->get( 'Version' ), true );
+
+	wp_localize_script(
+		'admin-area',
+		'admin',
+		array(
+			'url'   => admin_url( 'admin-ajax.php' ),
+			'nonce' => wp_create_nonce( 'ajax-nonce' ),
+		)
+	);
 }
 
 add_action( 'admin_enqueue_scripts', 'seoplus_admin_enqueue_scripts' );
+

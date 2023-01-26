@@ -8,7 +8,8 @@
 // Exit if accessed directly.
 defined( 'ABSPATH' ) || exit;
 
-$container = get_theme_mod( 'understrap_container_type' );
+$container        = get_theme_mod( 'understrap_container_type' );
+$container_spacer = get_understrap_container_spacer();
 
 // Options Variables.
 $header_nav_logo          = $args['header_nav_logo'];
@@ -40,7 +41,7 @@ if ( $header_start_mobile_view && 'always' !== $header_start_mobile_view ) {
 	</h2>
 
 
-	<div class="<?php echo esc_attr( $container ); ?>">
+	<div class="<?php echo esc_attr( $container . ' ' . $container_spacer ); ?>">
 
 		<!-- Start Header Logo -->
 		<?php if ( $header_nav_logo ) : ?>

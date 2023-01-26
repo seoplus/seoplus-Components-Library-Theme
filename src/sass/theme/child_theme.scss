@@ -27,6 +27,19 @@ h6 {
     color: $title-color;
 }
 
+
+// Container Fluid Spacing
+.container-fluid {
+    padding-left: 40px;
+    padding-right: 40px;
+}
+
+.container-fluid > .row {
+    margin-left: -40px;
+    margin-right: -40px;
+}
+
+
 // Additional Font Weight
 .fw-medium {
     font-weight: 500 !important;

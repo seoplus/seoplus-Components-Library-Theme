@@ -180,7 +180,7 @@ require 'header.php'; //phpcs:ignore
 	<div class="container">
 		<div class="row mt-10 mb-10">
 			<div class="col-12">
-				<h2>Footer V1. 1/2 + 1/4 + 1/4</h2>
+				<h2>Footer v1 (1/2 + 1/4 + 1/4)</h2>
 			</div>
 		</div>
 	</div>
@@ -194,7 +194,7 @@ require 'header.php'; //phpcs:ignore
 	<div class="container">
 		<div class="row mt-10 mb-10">
 			<div class="col-12">
-				<h2>Footer V2. 1/4 + 1/4 + 1/4 + 1/4</h2>
+				<h2>Footer v2 (1/4 + 1/4 + 1/4 + 1/4)</h2>
 			</div>
 		</div>
 	</div>
@@ -208,7 +208,7 @@ require 'header.php'; //phpcs:ignore
 	<div class="container">
 		<div class="row mt-10 mb-10">
 			<div class="col-12">
-				<h2>Footer V3. 1/4 + 1/4 + 1/4 + 1/4</h2>
+				<h2>Footer v3 (1/4 + 1/4 + 1/4 + 1/4)</h2>
 			</div>
 		</div>
 	</div>
@@ -222,13 +222,13 @@ require 'header.php'; //phpcs:ignore
 	<div class="container">
 		<div class="row mt-10 mb-10">
 			<div class="col-12">
-				<h2>Footer Minimal</h2>
+				<h2>Footer v4. Minimal (1/1)</h2>
 			</div>
 		</div>
 	</div>
 
 	<div class="bg-primary text-white pt-10 pb-12 fs-7">
-		<?php get_template_part( 'component-parts/footer-minimal' ); ?>
+		<?php get_template_part( 'component-parts/footer-v4' ); ?>
 	</div>
 </section>
 

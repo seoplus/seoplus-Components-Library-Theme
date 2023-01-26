@@ -29,3 +29,25 @@ if ( ! function_exists( 'convert_phone_to_href' ) ) {
 		return $main_phone_href;
 	}
 }
+
+if ( ! function_exists( 'get_understrap_container_spacer' ) ) {
+	/**
+	 * Get spacer for container.
+	 *
+	 * @return string
+	 */
+	function get_understrap_container_spacer() {
+		$container        = get_theme_mod( 'understrap_container_type' );
+		$container_spacer = '';
+
+		if ( empty( $container ) ) {
+			return '';
+		}
+
+		if ( 'container-fluid' === $container ) {
+			$container_spacer = 'px-7';
+		}
+
+		return $container_spacer;
+	}
+}

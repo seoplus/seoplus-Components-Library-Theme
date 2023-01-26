@@ -12,26 +12,38 @@ defined( 'ABSPATH' ) || exit;
 add_action( 'wp_ajax_get_default_options_template', 'get_default_options_template' );
 add_action( 'wp_ajax_nopriv_get_default_options_template', 'get_default_options_template' );
 
+add_filter( 'https_ssl_verify', '__return_false' );
+
+
 /**
  * Function return default code templates for admin area.
  *
  * @return void
  */
 function get_default_options_template() {
-	if ( empty( $_POST['footer-type'] ) ) {
+	// @codingStandardsIgnoreLine
+	if ( empty( $_POST['nonce'] ) || ! wp_verify_nonce( $_POST['nonce'], 'ajax-nonce' ) ) { 
 		echo '';
 	}
 
-	$footer_template_type = esc_attr( wp_unslash( $_POST['footer-type'] ) );
+	$footer_template_type = wp_kses( $_POST['footer-type'], true ); // @codingStandardsIgnoreLine
+	$template_dir         = '/inc/seoplus-inc/admin/templates/' . $footer_template_type . '.html';
+	$footer_template      = get_stylesheet_directory() . $template_dir;
+	$footer_template_uri  = get_stylesheet_directory_uri() . $template_dir;
 
-	$temfooter_template = get_stylesheet_directory() . '/inc/seoplus-inc/admin/templates/' . $footer_template_type . '.html';
+	if ( file_exists( $footer_template ) ) {
+		// Get file content. Same function as file_get_contents().
+		$response = wp_remote_get( $footer_template_uri );
 
-	if ( file_exists( $temfooter_template ) ) {
-		$file_content = file_get_contents( $temfooter_template );
+		if ( is_array( $response ) && ! is_wp_error( $response ) ) {
+			$file_content = $response['body'];
 
-		echo wp_kses( $file_content, true );
+			echo wp_kses( $file_content, true );
+		} else {
+			echo 'Problems with the file: ' . esc_textarea( $footer_template );
+		}
 	} else {
-		echo 'The file is not exist: ' . esc_textarea( $temfooter_template );
+		echo 'The file is not exist: ' . esc_textarea( $footer_template );
 	}
 
 	wp_die();
