@@ -10,14 +10,23 @@
 // Exit if accessed directly.
 defined( 'ABSPATH' ) || exit;
 
-$container             = get_theme_mod( 'understrap_container_type' );
-$footer_type           = get_field( 'footer_type', 'options' );
-$footer_copyright_type = get_field( 'footer_copyright_type', 'options' );
+$container              = get_theme_mod( 'understrap_container_type' );
+$footer_type            = get_field( 'footer-type', 'options' );
+$footer_general_setting = get_field( 'footer-general-settings', 'options' );
+$footer_copyright_type  = get_field( 'footer-copyright-type', 'options' );
+$component_extra_class  = get_component_general_css_class( $footer_general_setting );
+$component_extra_id     = get_component_general_css_id( $footer_general_setting );
+
+$component_obj   = get_field_object( 'footer-general-settings', 'options' );
+$component_id    = $component_obj['ID'];
+$component_class = "component-{$component_id}";
+
+register_component_general_styles( $footer_general_setting, $component_class );
 ?>
 
 <!-- Start Footer -->
 <?php if ( $footer_type && 'footer-custom' !== $footer_type && 'footer-disable' !== $footer_type ) : ?>
-	<div class="bg-primary text-white pt-10 pb-7 py-xl-17 fs-7">
+	<div id="<?php echo $component_extra_id; ?>" class="<?php echo $component_class . ' ' . $component_extra_class; ?> bg-primary text-white pt-10 pb-7 py-xl-17 fs-7">
 		<?php get_template_part( "component-parts/{$footer_type}" ); ?>
 	</div>
 <?php elseif ( 'footer-custom' === $footer_type ) : ?>
