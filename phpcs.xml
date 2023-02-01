@@ -3,9 +3,9 @@
 
 	<description>Apply WordPress Coding Standards to UnderStrap</description>
 
-	<ruleset name="Project-Ruleset">
-		<rule ref="Company-Ruleset" />
-		<config name="testVersion" value="7.1-"/>
+	<ruleset name="seoplus">
+		<rule ref="seoplus"/>
+		<config name="testVersion" value="7.4-"/>
 	</ruleset>
 
 	<!-- Whenever possible, cache the scan results and re-use those for unchanged files on the next scan. -->
@@ -38,6 +38,7 @@
 	<!-- Use the WordPress Ruleset -->
 	<rule ref="WordPress">
 		<include-pattern>*\.php$</include-pattern>
+		<exclude name="Generic.WhiteSpace.ScopeIndent.IncorrectExact" />
 	</rule>
 
 	<!--
@@ -91,6 +92,7 @@
 	<rule ref="Generic.Files.LineEndings">
 		<exclude phpcs-only="true" name="Generic.Files.LineEndings"/>
 	</rule>
+	
 
 	<!-- Use the WPThemeReview Ruleset -->
 	<rule ref="WPThemeReview" >
