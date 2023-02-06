@@ -80,7 +80,7 @@ $bootsctap_colors_text = __( '<p>In addition, you can use <a href="https://getbo
 			<p class="fs-9 mb-0">.fs-9 text</p>
 		</div>
 
-		<div class="col-12 col-md-6">
+		<div class="col-12 col-md-6 mt-4 mt-md-0">
 			<p class="fs-xl-1 mb-0">.fs-xl-1 responsive</p>
 			<p class="fs-xl-2 mb-0">.fs-xl-2 responsive</p>
 			<p class="fs-xl-3 mb-0">.fs-xl-3 responsive</p>
@@ -98,14 +98,14 @@ $bootsctap_colors_text = __( '<p>In addition, you can use <a href="https://getbo
 			<h2>Font Family</h2>
 		</div>
 
-		<div class="col-6">
+		<div class="col-12 col-md-6">
 			<strong>default</strong>
 			<p class="fs-xl-4">
 				Lorem ipsum dolor sit amet consectetur adipisicing elit. Pariatur minus modi ipsa officia culpa? Sint nulla exercitationem optio minima dolor.
 			</p>
 		</div>
 
-		<div class="col-6">
+		<div class="col-12 col-md-6 mt-3 mt-md-0">
 			<strong>.font-monospace (alt font)</strong>
 			<p class="fs-xl-4 font-monospace">
 				Lorem ipsum dolor sit amet consectetur adipisicing elit. Pariatur minus modi ipsa officia culpa? Sint nulla exercitationem optio minima dolor.
@@ -114,7 +114,7 @@ $bootsctap_colors_text = __( '<p>In addition, you can use <a href="https://getbo
 	</div>
 
 	<div class="row mt-10">
-		<div class="col-6">
+		<div class="col-12 col-md-6">
 			<h2>Font Weight</h2>
 
 			<p class="fw-light mb-0">.fw-light 300</p>
@@ -125,7 +125,7 @@ $bootsctap_colors_text = __( '<p>In addition, you can use <a href="https://getbo
 			<p class="fst-normal mb-0">.fst-normal</p>
 		</div>
 
-		<div class="col-6">
+		<div class="col-12 col-md-6 mt-10 mt-md-0">
 			<h2>Text Decoration</h2>
 
 			<p class="text-decoration-underline">.text-decoration-underline</p>
@@ -136,7 +136,7 @@ $bootsctap_colors_text = __( '<p>In addition, you can use <a href="https://getbo
 
 	<div class="row mt-10">
 		<div class="col-12">
-			<h2>Lihe Leight</h2>
+			<h2>Line Height</h2>
 		</div>
 
 		<div class="col-12">
@@ -152,7 +152,7 @@ $bootsctap_colors_text = __( '<p>In addition, you can use <a href="https://getbo
 	</div>
 
 	<div class="row mt-10">
-		<div class="col-6">
+		<div class="col-12 col-md-6">
 			<h2>Text wrapping and overflow</h2>
 
 			<div class="row">
@@ -163,16 +163,16 @@ $bootsctap_colors_text = __( '<p>In addition, you can use <a href="https://getbo
 					</p>
 				</div>
 
-				<div class="col-auto">
+				<div class="col-12 col-lg-auto">
 					<p class="border border-dark text-nowrap p-3" style="width: 140px;">
 						<strong>.text-nowrap</strong>
-						Lorem ipsum dolor sit amet.
+						Lorem ipsum dolor.
 					</p>
 				</div>
 			</div>      
 		</div>
 
-		<div class="col-6">
+		<div class="col-12 col-md-6 mt-10 mt-md-0">
 			<h2>Word break</h2>
 
 			<p class="border border-dark text-break p-3" >
@@ -183,7 +183,7 @@ $bootsctap_colors_text = __( '<p>In addition, you can use <a href="https://getbo
 	</div>
 
 	<div class="row mt-10">
-		<div class="col-6">
+		<div class="col-12 col-md-6">
 			<h2>Text transform</h2>
 
 			<p class="text-lowercase"><strong>.text-lowercase</strong> Lowercased text.</p>
@@ -193,7 +193,7 @@ $bootsctap_colors_text = __( '<p>In addition, you can use <a href="https://getbo
 	</div>
 
 	<div class="row mt-10">
-		<div class="col-6">
+		<div class="col-12 col-md-6">
 			<h2>Link Decoration</h2>
 
 			<a href="#" class="d-inline-block my-2">default link styles</a><br>
@@ -204,7 +204,7 @@ $bootsctap_colors_text = __( '<p>In addition, you can use <a href="https://getbo
 			<a href="#" class="d-inline-block my-2 link-hover-decoration-none">.link-hover-decoration-none</a>
 		</div>
 
-		<div class="col-6">
+		<div class="col-12 col-md-6 mt-10 mt-md-0">
 			<h2>Cursors</h2>
 
 			<div class="cursor-pointer my-2">.cursor-pointer</div>
@@ -240,7 +240,7 @@ $bootsctap_colors_text = __( '<p>In addition, you can use <a href="https://getbo
 			<div class="row mt-3">
 				<?php for ( $i = 0; $i < 4; $i++ ) : ?>
 					<div class="col-md-3">
-						<div class="px-4 py-10 bg-dark text-white rounded-<?php echo $i; ?>">
+						<div class="px-4 py-10 bg-dark text-white mt-3 rounded-<?php echo $i; ?>">
 							.rounded-<?php echo $i; ?>
 						</div>
 					</div>
@@ -256,10 +256,10 @@ $bootsctap_colors_text = __( '<p>In addition, you can use <a href="https://getbo
 			<!-- Start Border Colors -->
 			<div class="row mt-5">
 				<div class="col-12">
-					<h3 class="mb-2">Border Color</h3>
+					<h3 class="mb-2 text-gray">Border Color</h3>
 					<?php echo $bootsctap_colors_text; ?>
 
-					<div class="d-flex flex-wrap pt-5 pb-4 px-5" style="background-color: #dcdcdc;">
+					<div class="d-flex flex-wrap justify-content-center justify-content-md-start pt-5 pb-4 px-md-5" style="background-color: #dcdcdc;">
 						<?php foreach ( $ui_theme_colors as $color_name => $class_for_displaying ) : ?>
 							<div class="me-3 mb-5">
 								<span>.border-<?php echo $color_name; ?></span>
@@ -296,7 +296,7 @@ $bootsctap_colors_text = __( '<p>In addition, you can use <a href="https://getbo
 
 		<div class="col-12 mt-3">
 			<?php foreach ( $ui_theme_colors as $color_name => $class_for_displaying ) : ?>
-				<button type="button" class="btn btn-<?php echo $color_name; ?> text-capitalize">
+				<button type="button" class="btn btn-<?php echo $color_name; ?> text-capitalize mb-3 me-2">
 					<?php echo $color_name; ?>
 				</button>
 			<?php endforeach; ?>
@@ -304,7 +304,7 @@ $bootsctap_colors_text = __( '<p>In addition, you can use <a href="https://getbo
 
 		<div class="col-12 mt-3">
 			<?php foreach ( $ui_theme_colors as $color_name => $class_for_displaying ) : ?>
-				<button type="button" class="btn btn-outline-<?php echo $color_name; ?> text-capitalize">
+				<button type="button" class="btn btn-outline-<?php echo $color_name; ?> text-capitalize mb-3 me-2">
 					<?php echo $color_name; ?>
 				</button>
 			<?php endforeach; ?>
@@ -317,9 +317,9 @@ $bootsctap_colors_text = __( '<p>In addition, you can use <a href="https://getbo
 		</div>
 
 		<div class="col-12 mt-3">
-			<a href="#" class="btn-alt btn-alt-primary">Button 1</a>
-			<button type="button" class="btn-alt btn-alt-dark">Button 1</button>
-			<button type="button" class="btn-alt btn-alt-secondary">Button 1</button>
+			<a href="#" class="btn-alt btn-alt-primary mb-3">Button 1</a>
+			<button type="button" class="btn-alt btn-alt-dark mb-3">Button 1</button>
+			<button type="button" class="btn-alt btn-alt-secondary mb-3">Button 1</button>
 		</div>
 	</div>
 
@@ -341,7 +341,7 @@ $bootsctap_colors_text = __( '<p>In addition, you can use <a href="https://getbo
 			</ul>
 		</div>
 
-		<div class="col-3 mt-3">
+		<div class="col-12 col-md-3 mt-3">
 			<ul>
 				<li>A first item</li>
 				<li>A second item</li>
@@ -351,7 +351,7 @@ $bootsctap_colors_text = __( '<p>In addition, you can use <a href="https://getbo
 			</ul>
 		</div>
 
-		<div class="col-3 mt-3">
+		<div class="col-12 col-md-3 mt-3">
 			<ul>
 				<li>A first item</li>
 				<ul>
@@ -363,7 +363,7 @@ $bootsctap_colors_text = __( '<p>In addition, you can use <a href="https://getbo
 			</ul>
 		</div>
 
-		<div class="col-3 mt-3">
+		<div class="col-12 col-md-3 mt-3">
 			<ol>
 				<li>A first item</li>
 				<li>A second item</li>
@@ -373,7 +373,7 @@ $bootsctap_colors_text = __( '<p>In addition, you can use <a href="https://getbo
 			</ol>
 		</div>
 
-		<div class="col-3 mt-3">
+		<div class="col-12 col-md-3 mt-3">
 			<ol>
 				<li>A first item</li>
 				<ol>
@@ -395,8 +395,9 @@ $bootsctap_colors_text = __( '<p>In addition, you can use <a href="https://getbo
 			</p>
 		</div>
 
-		<div class="col-4 mt-5">
+		<div class="col-12 col-md-4 mt-5">
 			<strong class="d-block">.social-list .social-list-primary</strong>
+
 			<ul class="social-list mt-2">
 				<li class="social-list-item">
 					<a href="#">
@@ -431,7 +432,7 @@ $bootsctap_colors_text = __( '<p>In addition, you can use <a href="https://getbo
 			</ul>
 		</div>
 
-		<div class="col-4 mt-5">
+		<div class="col-12 col-md-4 mt-5">
 			<strong class="d-block">.social-list .social-list-secondary</strong>
 			<ul class="social-list social-list-secondary mt-2">
 				<li class="social-list-item">
@@ -467,7 +468,7 @@ $bootsctap_colors_text = __( '<p>In addition, you can use <a href="https://getbo
 			</ul>
 		</div>
 
-		<div class="col-4 mt-5">
+		<div class="col-12 col-md-4 mt-5">
 			<strong class="d-block">.social-list .social-list-dark</strong>
 			<ul class="social-list social-list-dark mt-2">
 				<li class="social-list-item">
@@ -503,7 +504,7 @@ $bootsctap_colors_text = __( '<p>In addition, you can use <a href="https://getbo
 			</ul>
 		</div>
 
-		<div class="col-4 mt-5 bg-primary py-3">
+		<div class="col-12 col-md-4 mt-5 bg-primary py-3">
 			<strong class="d-block text-white">.social-list .social-list-white</strong>
 			<ul class="social-list social-list-white mt-2">
 				<li class="social-list-item">
@@ -539,7 +540,7 @@ $bootsctap_colors_text = __( '<p>In addition, you can use <a href="https://getbo
 			</ul>
 		</div>
 
-		<div class="col-4 mt-5 bg-black py-3">
+		<div class="col-12 col-md-4 mt-5 bg-black py-3">
 			<strong class="d-block text-white">.social-list .social-list-black-white </strong>
 
 			<ul class="social-list social-list-white-black mt-2">
