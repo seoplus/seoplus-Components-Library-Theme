@@ -17,6 +17,7 @@ require dirname( __FILE__ ) . '/inc/seoplus-inc/admin/ajax-footer-templates.php'
 require dirname( __FILE__ ) . '/inc/seoplus-inc/admin/admin-area-enqueue.php';
 require dirname( __FILE__ ) . '/inc/seoplus-inc/enqueue.php';
 require dirname( __FILE__ ) . '/inc/seoplus-inc/component-general-styles.php';
+require dirname( __FILE__ ) . '/inc/seoplus-inc/acf/acf-icons-field/acf-icons-field.php';
 
 /**
  * Theme Settings Functions
