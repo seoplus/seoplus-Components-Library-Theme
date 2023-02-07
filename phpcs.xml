@@ -2,12 +2,7 @@
 <ruleset name="UnderStrap Coding Standards">
 
 	<description>Apply WordPress Coding Standards to UnderStrap</description>
-
-	<ruleset name="seoplus">
-		<rule ref="seoplus"/>
-		<config name="testVersion" value="7.4-"/>
-	</ruleset>
-
+	
 	<!-- Whenever possible, cache the scan results and re-use those for unchanged files on the next scan. -->
 	<arg name="cache" value=".phpcs-cache"/>
 
@@ -34,6 +29,11 @@
 	<exclude-pattern>/node_modules/*</exclude-pattern>
 	<exclude-pattern>/dist/*</exclude-pattern>
 	<exclude-pattern>/dist-product/*</exclude-pattern>
+
+	<!-- Custom Rules -->
+	<rule ref="WPThemeReview" >
+		<exclude name="PHPCompatibility"/>
+	</rule>
 
 	<!-- Use the WordPress Ruleset -->
 	<rule ref="WordPress">
