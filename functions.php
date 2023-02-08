@@ -11,12 +11,14 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Enqueue our stylesheet and javascript file.
  */
+require dirname( __FILE__ ) . '/inc/seoplus-inc/custom-logs.php';
 require dirname( __FILE__ ) . '/inc/seoplus-inc/theme-functions.php';
 require dirname( __FILE__ ) . '/inc/seoplus-inc/register-components-enqueue.php';
 require dirname( __FILE__ ) . '/inc/seoplus-inc/admin/ajax-footer-templates.php';
 require dirname( __FILE__ ) . '/inc/seoplus-inc/admin/admin-area-enqueue.php';
 require dirname( __FILE__ ) . '/inc/seoplus-inc/enqueue.php';
 require dirname( __FILE__ ) . '/inc/seoplus-inc/component-general-styles.php';
+require dirname( __FILE__ ) . '/inc/seoplus-inc/acf/acf-icons-field/acf-icons-field.php';
 
 /**
  * Theme Settings Functions
