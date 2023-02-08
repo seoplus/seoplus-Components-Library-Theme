@@ -1,0 +1,40 @@
+{
+    "root": true,
+    "env": {
+        "browser": true,
+        // "es2021": true,
+        // "es5": true,
+        "es6": true,
+        "jquery": true
+    },
+    "extends": [
+        "plugin:@automattic/wpvip/base"
+        // "plugin:@automattic/wpvip/react"
+        // "plugin:@automattic/wpvip/testing",
+        // "plugin:@automattic/wpvip/typescript"
+    ],
+    "parserOptions": {
+        "ecmaVersion": 6,
+        "sourceType": "module"
+    },
+    "plugins": [
+        "react"
+    ],
+    "rules": {
+        "no-var": "off",
+        "no-alert": "off",
+        "vars-on-top": "error",
+        "@wordpress/no-unused-vars-before-return": "off",
+        "no-unused-vars": "warn",
+        "key-spacing": ["error", { "align": "value" }],
+
+        "prettier/prettier": [
+        "off",
+            {
+                "useTabs": true,
+                "tabWidth": 4,
+                "bracketSpacing": true            
+            }
+        ]
+    }
+}
