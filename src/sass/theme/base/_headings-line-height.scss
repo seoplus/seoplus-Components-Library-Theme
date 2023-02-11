@@ -1,0 +1,7 @@
+// Headings Line Height.
+@each $number, $line-height in $font-line-height {
+    .h#{$number},
+    h#{$number} {
+        line-height: $line-height;
+    }
+}

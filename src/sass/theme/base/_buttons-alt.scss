@@ -5,84 +5,77 @@
 */
 
 // Default styles
-.btn-alt {
+.btn-alt-primary,
+.btn-alt-secondary {
     display: inline-block;
     font-family: $font-family-sans-serif;
-    font-size: 20px;
-    font-weight: 400;
-    line-height: 1.2;
-    color: $body-color;
-    background-color: transparent;
-    text-align: center;
-    text-decoration: none;
-    padding:  map-get($map: $spacers, $key: 3)  map-get($map: $spacers, $key: 3);
-    border: 3px solid transparent;
-    cursor: pointer;
-    user-select: none;
-    white-space: normal;
-    transition:  all 0.15s ease-in-out;
+    padding: $btn-alt-padding;
+    border-radius: $btn-alt-border-radius;
+    border-width: $btn-alt-border-width;
+    border-style: solid;
+    transition: $btn-alt-transition;
 
     &:hover {
-        color: $body-color;
         text-decoration: none;
     }
 
     &:focus {
-        border-color: $body-color;
         outline: 0;
+    }
+
+    &.is-disabled,
+    &[disabled] {
+        cursor: not-allowed;
     }
 }
 
-
-// Button Mixin
-@mixin btn-alt-color($color, $background-color, $hover-color, $hover-background-color, $focus-background-color, $focus-border-color) {
-    color: $color;
-    background-color: $background-color;
+.btn-alt-primary {
+    display: inline-block;
+    color: $btn-alt-primary-color;
+    background-color: $btn-alt-primary-bg-color;
+    border-color: $btn-alt-primary-border-color;
 
     &:hover {
-        color: $hover-color;
-        background-color: $hover-background-color;
+        color: $btn-alt-primary-hover-color;
+        background-color: $btn-alt-primary-hover-bg-color;
+        border-color: $btn-alt-primary-hover-border-color;
     }
 
     &:focus {
-        background-color: $focus-background-color;
-        border-color: $focus-border-color;
+        color: $btn-alt-primary-focus-color;
+        background-color: $btn-alt-primary-focus-bg-color;
+        border-color: $btn-alt-primary-focus-border-color;
+    }
+
+    &.is-disabled,
+    &[disabled] {
+        color: $btn-alt-primary-disabled-color;
+        background-color: $btn-alt-primary-disabled-bg-color;
+        border-color: $btn-alt-primary-disabled-border-color;
     }
 }
 
-// Colors for Buttons
-.btn-alt-primary {
-    // $color, $background-color, $hover-color, $hover-background-color, $focus-background-color, $focus-border-color
-    @include btn-alt-color( 
-        map-get($map: $theme-colors, $key: "light"), 
-        map-get($map: $theme-colors, $key: "primary"), 
-        map-get($map: $theme-colors, $key: "light"), 
-        #3F5675, 
-        map-get($map: $theme-colors, $key: "primary"), 
-        #8DAED7
-    )
-}
-
-.btn-alt-dark {
-    // $color, $background-color, $hover-color, $hover-background-color, $focus-background-color, $focus-border-color
-    @include btn-alt-color( 
-        map-get($map: $theme-colors, $key: "light"), 
-        map-get($map: $theme-colors, $key: "dark"), 
-        map-get($map: $theme-colors, $key: "light"), 
-        #1C2837, 
-        map-get($map: $theme-colors, $key: "dark"), 
-        #8DAED7
-    )
-}
-
 .btn-alt-secondary {
-    // $color, $background-color, $hover-color, $hover-background-color, $focus-background-color, $focus-border-color
-    @include btn-alt-color( 
-        map-get($map: $theme-colors, $key: "light"), 
-        map-get($map: $theme-colors, $key: "secondary"), 
-        map-get($map: $theme-colors, $key: "light"), 
-        #AF1D00, 
-        map-get($map: $theme-colors, $key: "secondary"), 
-        #AF1D00
-    )
+    color: $btn-alt-secondary-color;
+    background-color: $btn-alt-secondary-bg-color;
+    border-color: $btn-alt-secondary-border-color;
+
+    &:hover {
+        color: $btn-alt-secondary-hover-color;
+        background-color: $btn-alt-secondary-hover-bg-color;
+        border-color: $btn-alt-secondary-hover-border-color;
+    }
+
+    &:focus {
+        color: $btn-alt-secondary-focus-color;
+        background-color: $btn-alt-secondary-focus-bg-color;
+        border-color: $btn-alt-secondary-focus-border-color;
+    }
+
+    &.is-disabled,
+    &[disabled] {
+        color: $btn-alt-secondary-disabled-color;
+        background-color: $btn-alt-secondary-disabled-bg-color;
+        border-color: $btn-alt-secondary-disabled-border-color;
+    }
 }
