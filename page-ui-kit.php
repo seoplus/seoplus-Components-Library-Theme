@@ -20,6 +20,7 @@ $ui_theme_colors = array(
 	'light-secondary'    => 'dark',
 	'dark'               => 'white',
 	'dark-secondary'     => 'white',
+	'accent'             => 'white',
 	'accent-secondary'   => 'white',
 	'success'            => 'white',
 	'danger'             => 'white',
@@ -80,8 +81,9 @@ $bootsctap_colors_text = __( '<p>In addition, you can use <a href="https://getbo
 			<p class="fs-4 mb-0">.fs-4 text</p>
 			<p class="fs-5 mb-0">.fs-5 text</p>
 			<p class="fs-6 mb-0">.fs-6 text</p>
-			<p class="fs-7 mb-0">.fs-7 text</p>
-			<p class="fs-8 mb-0">.fs-8 text</p>
+			<p class="fs-default mb-0">.fs-default text</p>
+			<p class="fs-small mb-0">.fs-sm text (14px)</p>
+			<p class="fs-extra-small mb-0">.fs-xs text (12px)</p>
 		</div>
 
 		<div class="col-12 col-md-6 mt-4 mt-md-0">
@@ -91,8 +93,9 @@ $bootsctap_colors_text = __( '<p>In addition, you can use <a href="https://getbo
 			<p class="fs-xl-4 mb-0">.fs-xl-4 responsive</p>
 			<p class="fs-xl-5 mb-0">.fs-xl-5 responsive</p>
 			<p class="fs-xl-6 mb-0">.fs-xl-6 responsive</p>
-			<p class="fs-xl-7 mb-0">.fs-xl-7 responsive</p>
-			<p class="fs-xl-8 mb-0">.fs-xl-8 responsive</p>
+			<p class="fs-xl-default mb-0">.fs-xl-default responsive</p>
+			<p class="fs-xl-small mb-0">.fs-xl-small responsive</p>
+			<p class="fs-xl-extra-small mb-0">.fs-xl-extra-small responsive</p>
 		</div>
 	</div>
 
@@ -204,7 +207,8 @@ $bootsctap_colors_text = __( '<p>In addition, you can use <a href="https://getbo
 			<a href="#" class="d-inline-block my-2 link-decoration-underline">.link-decoration-underline</a><br>
 			<a href="#" class="d-inline-block my-2 text-decoration-none">.text-decoration-none</a><br>
 			<a href="#" class="d-inline-block my-2 link-hover-underline">.link-hover-underline</a><br>
-			<a href="#" class="d-inline-block my-2 link-hover-decoration-none">.link-hover-decoration-none</a>
+			<a href="#" class="d-inline-block my-2 link-hover-decoration-none">.link-hover-decoration-none</a><br>
+			<a href="#" class="d-inline-block my-2 link-decoration-disabled">.link-decoration-disabled</a>
 		</div>
 
 		<div class="col-12 col-md-6 mt-10 mt-md-0">
@@ -275,7 +279,7 @@ $bootsctap_colors_text = __( '<p>In addition, you can use <a href="https://getbo
 			<!-- Start Border Colors -->
 			<div class="row mt-5">
 				<div class="col-12">
-					<h3 class="mb-2 text-gray">Border Color</h3>
+					<h3 class="mb-2 fs-4 text-inactive-secondary">Border Color</h3>
 					<?php echo $bootsctap_colors_text; ?>
 
 					<div class="row d-flex flex-wrap justify-content-center justify-content-md-start pt-5 pb-4 px-md-5" style="background-color: #dcdcdc;">
@@ -293,7 +297,7 @@ $bootsctap_colors_text = __( '<p>In addition, you can use <a href="https://getbo
 		</div>
 
 		<div class="col-12 mt-8">
-			<h3>Borders Responsive</h3>
+			<h3 class="fs-4 text-inactive-secondary">Borders Responsive</h3>
 
 			<div class="row mt-3">
 				<div class="col-12">
@@ -305,28 +309,6 @@ $bootsctap_colors_text = __( '<p>In addition, you can use <a href="https://getbo
 					</ul>
 				</div>
 			</div>
-		</div>
-	</div>
-
-	<div class="row mt-10">
-		<div class="col-12">
-			<h2>Buttons</h2>
-		</div>
-
-		<div class="col-12 mt-3">
-			<?php foreach ( $ui_theme_colors as $color_name => $class_for_displaying ) : ?>
-				<button type="button" class="btn btn-<?php echo $color_name; ?> text-capitalize mb-3 me-2">
-					<?php echo $color_name; ?>
-				</button>
-			<?php endforeach; ?>
-		</div>
-
-		<div class="col-12 mt-3">
-			<?php foreach ( $ui_theme_colors as $color_name => $class_for_displaying ) : ?>
-				<button type="button" class="btn btn-outline-<?php echo $color_name; ?> text-capitalize mb-3 me-2">
-					<?php echo $color_name; ?>
-				</button>
-			<?php endforeach; ?>
 		</div>
 	</div>
 

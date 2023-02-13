@@ -1,0 +1,46 @@
+// Theme Basic Settings
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: $title-color;
+}
+
+a {
+    &:focus {
+        color: $link-focus-color;
+        text-decoration: $link-focus-decoration;
+    }
+}
+
+// Container Fluid Spacing
+.container-fluid {
+    padding-left: 40px;
+    padding-right: 40px;
+}
+
+.container-fluid > .row {
+    margin-left: -40px;
+    margin-right: -40px;
+}
+
+
+// Additional Font Weight
+.fw-medium {
+    font-weight: 500 !important;
+}
+
+// List Reset
+.list-reset {
+    list-style-type: none;
+    padding-left: 0;
+    margin-bottom: 0;
+}
+
+@include media-breakpoint-down(xl){
+    body {
+        font-size: $font-size-base-mobile;
+    }
+}

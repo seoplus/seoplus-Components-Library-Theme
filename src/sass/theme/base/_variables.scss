@@ -18,6 +18,7 @@ $gray-900: #212529 !default;
 $black: #000 !default;
 // scss-docs-end gray-color-variables
 
+
 // fusv-disable
 // scss-docs-start gray-colors-map
 $grays: (
@@ -72,7 +73,7 @@ $inactive-secondary: #9CA1BA;
 // scss-docs-end theme-color-variables
 
 $primary: $dark;
-$secondary: $accent-secondary;
+$secondary: $accent;
 
 
 $theme-colors: (
@@ -83,6 +84,7 @@ $theme-colors: (
   "light-secondary" : $light-secondary,
   "dark" : $dark,
   "dark-secondary" : $dark-secondary,
+  "accent" : $accent,
   "accent-secondary" : $accent-secondary,
   "success" : $success,
   "danger" : $danger,
@@ -94,22 +96,6 @@ $theme-colors: (
 
 /* Create Custom "Colour Matrix" to use within the bootstrap utility classes
 ----------------------------------------------------------------------------- */
-// $colors: (
-//     "lightGrey"      : $lightGrey,
-//     "darkGrey"       : $darkGrey,
-// );
-
-
-// $theme-colors: (
-//   "primary":    $primary,
-//   "secondary":  $secondary,
-//   "success":    $success,
-//   "info":       $info,
-//   "warning":    $warning,
-//   "danger":     $danger,
-//   "light":      $light,
-//   "dark":       $dark
-// ) !default;
 
 /* 
     Expanded spacing options 
@@ -147,8 +133,8 @@ $spacers: map-merge((0: 0,
     This variable affects the `.h-*` and `.w-*` classes.
     You can now do w-25 or h-80 and have it output width: 25% or height: 80%
 */
-$sizes: (
-  ) !default;
+$sizes: () !default;
+
 $sizes: map-merge((25: 25%,
       40: 40%,
       50: 50%,
@@ -165,7 +151,7 @@ $sizes: map-merge((25: 25%,
 $font-family-sans-serif: 'Rubik', sans-serif !default;
 $font-family-monospace: 'Mulish', sans-serif !default;
 
-$font-size-base: 1.125rem !default;
+$font-size-base: 1rem !default;
 $font-size-base-mobile: 1rem !default;
 $h1-font-size: 56px !default;
 $h2-font-size: 48px !default;
@@ -205,8 +191,9 @@ $font-sizes: (
   4: $h4-font-size,
   5: $h5-font-size,
   6: $h6-font-size,
-  7: 14px,
-  8: 12px
+  'default': $font-size-base,
+  'small': 14px,
+  'extra-small': 12px,
 ) !default;
 
 $font-sizes-mobile: (
@@ -216,6 +203,7 @@ $font-sizes-mobile: (
   4: $h4-font-size-mobile,
   5: $h5-font-size-mobile,
   6: $h6-font-size-mobile,
+  default:  $font-size-base-mobile
 ) !default;
 
 // Options
@@ -223,10 +211,13 @@ $enable-rfs: false !default;
 $enable-negative-margins: true;
 
 // Links
-$link-color: $secondary !default;
+$link-color: $accent-secondary !default;
 $link-decoration: none !default;
 $link-hover-decoration: underline !default;
 $link-shade-percentage: 0% !default;
+$link-focus-color: $secondary !default;
+$link-focus-decoration: none !default;
+$link-decoration-disabled-color: $inactive-secondary;
 
 // Border Radius
 $border-radius: 10px !default;
@@ -333,38 +324,38 @@ $btn-alt-border-width: 2px;
 $btn-alt-transition: none;
 
 // Btn Alt Primary.
-$btn-alt-primary-color: #fff;
-$btn-alt-primary-bg-color: #0E2B5C;
-$btn-alt-primary-border-color: #0E2B5C;
+$btn-alt-primary-color: $white;
+$btn-alt-primary-bg-color: $dark;
+$btn-alt-primary-border-color: $dark;
 
-$btn-alt-primary-hover-color: #fff;
-$btn-alt-primary-hover-bg-color: #1A4999;
-$btn-alt-primary-hover-border-color: #1A4999;
+$btn-alt-primary-hover-color: $white;
+$btn-alt-primary-hover-bg-color: $dark-secondary;
+$btn-alt-primary-hover-border-color: $dark-secondary;
 
-$btn-alt-primary-focus-color: #fff;
-$btn-alt-primary-focus-bg-color: #0E2B5C;
-$btn-alt-primary-focus-border-color: #FC5546;
+$btn-alt-primary-focus-color: $white;
+$btn-alt-primary-focus-bg-color: $dark;
+$btn-alt-primary-focus-border-color: $accent-secondary;
 
-$btn-alt-primary-disabled-color: #9CA1BA;
-$btn-alt-primary-disabled-bg-color: #CCD7EA;
-$btn-alt-primary-disabled-border-color: #CCD7EA;
+$btn-alt-primary-disabled-color: $inactive-secondary;
+$btn-alt-primary-disabled-bg-color: $inactive;
+$btn-alt-primary-disabled-border-color: $inactive;
 
 // Btn Alt Secondary.
-$btn-alt-secondary-color: #0E2B5C;
+$btn-alt-secondary-color: $dark;
 $btn-alt-secondary-bg-color: transparent;
-$btn-alt-secondary-border-color: #0E2B5C;
+$btn-alt-secondary-border-color: $dark;
 
-$btn-alt-secondary-hover-color: #fff;
-$btn-alt-secondary-hover-bg-color: #1A4999;
-$btn-alt-secondary-hover-border-color: #1A4999;
+$btn-alt-secondary-hover-color: $white;
+$btn-alt-secondary-hover-bg-color: $dark-secondary;
+$btn-alt-secondary-hover-border-color: $dark-secondary;
 
-$btn-alt-secondary-focus-color: #0E2B5C;
+$btn-alt-secondary-focus-color: $dark;
 $btn-alt-secondary-focus-bg-color: transparent;
-$btn-alt-secondary-focus-border-color: #FC5546;
+$btn-alt-secondary-focus-border-color: $accent-secondary;
 
-$btn-alt-secondary-disabled-color: #9CA1BA;
+$btn-alt-secondary-disabled-color: $inactive-secondary;
 $btn-alt-secondary-disabled-bg-color: transparent;
-$btn-alt-secondary-disabled-border-color: #CCD7EA;
+$btn-alt-secondary-disabled-border-color: $inactive;
 
 // Line Height
 $line-height: (

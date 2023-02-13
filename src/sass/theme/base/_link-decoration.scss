@@ -27,3 +27,14 @@
 .link-hover-decoration-none:hover {
 	text-decoration: none !important;
 }
+
+.link-decoration-disabled {
+	cursor: not-allowed;
+
+	&,
+	&:hover,
+	&:focus {
+		color: $link-decoration-disabled-color;
+		text-decoration: none;
+	}
+}
