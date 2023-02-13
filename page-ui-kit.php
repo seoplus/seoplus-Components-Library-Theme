@@ -13,15 +13,21 @@ $container = get_theme_mod( 'understrap_container_type' );
 
 // color_name : class_prefix_displaying.
 $ui_theme_colors = array(
-	'primary'   => 'white',
-	'secondary' => 'white',
-	'success'   => 'white',
-	'danger'    => 'white',
-	'warning'   => 'dark',
-	'info'      => 'dark',
-	'light'     => 'dark',
-	'dark'      => 'white',
-	'white'     => 'dark',
+	'primary'            => 'white',
+	'secondary'          => 'white',
+	'white'              => 'dark',
+	'light'              => 'dark',
+	'light-secondary'    => 'dark',
+	'dark'               => 'white',
+	'dark-secondary'     => 'white',
+	'accent'             => 'white',
+	'accent-secondary'   => 'white',
+	'success'            => 'white',
+	'danger'             => 'white',
+	'warning'            => 'white',
+	'info'               => 'white',
+	'inactive'           => 'white',
+	'inactive-secondary' => 'white',
 );
 
 $bootsctap_colors_text = __( '<p>In addition, you can use <a href="https://getbootstrap.com/docs/5.2/customize/color/#theme-colors" target="_blank">Bootstrap colors</a>.</p>', 'understrap' );
@@ -75,9 +81,9 @@ $bootsctap_colors_text = __( '<p>In addition, you can use <a href="https://getbo
 			<p class="fs-4 mb-0">.fs-4 text</p>
 			<p class="fs-5 mb-0">.fs-5 text</p>
 			<p class="fs-6 mb-0">.fs-6 text</p>
-			<p class="fs-7 mb-0">.fs-7 text</p>
-			<p class="fs-8 mb-0">.fs-8 text</p>
-			<p class="fs-9 mb-0">.fs-9 text</p>
+			<p class="fs-default mb-0">.fs-default text</p>
+			<p class="fs-small mb-0">.fs-sm text (14px)</p>
+			<p class="fs-extra-small mb-0">.fs-xs text (12px)</p>
 		</div>
 
 		<div class="col-12 col-md-6 mt-4 mt-md-0">
@@ -87,9 +93,9 @@ $bootsctap_colors_text = __( '<p>In addition, you can use <a href="https://getbo
 			<p class="fs-xl-4 mb-0">.fs-xl-4 responsive</p>
 			<p class="fs-xl-5 mb-0">.fs-xl-5 responsive</p>
 			<p class="fs-xl-6 mb-0">.fs-xl-6 responsive</p>
-			<p class="fs-xl-7 mb-0">.fs-xl-7 responsive</p>
-			<p class="fs-xl-8 mb-0">.fs-xl-8 responsive</p>
-			<p class="fs-xl-9 mb-0">.fs-xl-9 responsive</p>
+			<p class="fs-xl-default mb-0">.fs-xl-default responsive</p>
+			<p class="fs-xl-small mb-0">.fs-xl-small responsive</p>
+			<p class="fs-xl-extra-small mb-0">.fs-xl-extra-small responsive</p>
 		</div>
 	</div>
 
@@ -155,7 +161,7 @@ $bootsctap_colors_text = __( '<p>In addition, you can use <a href="https://getbo
 		<div class="col-12 col-md-6">
 			<h2>Text wrapping and overflow</h2>
 
-			<div class="row">
+			<div class="row mt-4">
 				<div class="col-auto">
 					<p class="border border-dark text-wrap p-3" style="width: 140px;">
 						<strong>.text-wrap</strong>
@@ -175,7 +181,7 @@ $bootsctap_colors_text = __( '<p>In addition, you can use <a href="https://getbo
 		<div class="col-12 col-md-6 mt-10 mt-md-0">
 			<h2>Word break</h2>
 
-			<p class="border border-dark text-break p-3" >
+			<p class="border border-dark text-break p-3 mt-4" >
 				<strong>.text-break</strong>
 				OneLongWord_mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
 			</p>
@@ -201,7 +207,8 @@ $bootsctap_colors_text = __( '<p>In addition, you can use <a href="https://getbo
 			<a href="#" class="d-inline-block my-2 link-decoration-underline">.link-decoration-underline</a><br>
 			<a href="#" class="d-inline-block my-2 text-decoration-none">.text-decoration-none</a><br>
 			<a href="#" class="d-inline-block my-2 link-hover-underline">.link-hover-underline</a><br>
-			<a href="#" class="d-inline-block my-2 link-hover-decoration-none">.link-hover-decoration-none</a>
+			<a href="#" class="d-inline-block my-2 link-hover-decoration-none">.link-hover-decoration-none</a><br>
+			<a href="#" class="d-inline-block my-2 link-decoration-disabled">.link-decoration-disabled</a>
 		</div>
 
 		<div class="col-12 col-md-6 mt-10 mt-md-0">
@@ -223,9 +230,25 @@ $bootsctap_colors_text = __( '<p>In addition, you can use <a href="https://getbo
 
 			<div class="row mt-3">
 				<?php foreach ( $ui_theme_colors as $color_name => $class_for_displaying ) : ?>
-					<div class="col-sm-6 col-md-4 col-lg-3 col-xl-2">
+					<div class="col-sm-6 col-md-4 col-lg-3 col-xl-3">
 						<div class="p-3 mt-4 border bg-<?php echo $color_name; ?> text-<?php echo $class_for_displaying; ?>">
 							.bg-<?php echo $color_name; ?>
+						</div>
+					</div>
+				<?php endforeach; ?>
+			</div>
+		</div>
+	</div>
+
+	<div class="row mt-10">
+		<div class="col-12">
+			<h2>Text Colors</h2>
+
+			<div class="row mt-3">
+				<?php foreach ( $ui_theme_colors as $color_name => $class_for_displaying ) : ?>
+					<div class="col-sm-6 col-md-4 col-lg-3 col-xl-3">
+						<div class="px-3 py-1 mt-4 bg-<?php echo $class_for_displaying; ?> text-<?php echo $color_name; ?>">
+							.text-<?php echo $color_name; ?>
 						</div>
 					</div>
 				<?php endforeach; ?>
@@ -256,14 +279,14 @@ $bootsctap_colors_text = __( '<p>In addition, you can use <a href="https://getbo
 			<!-- Start Border Colors -->
 			<div class="row mt-5">
 				<div class="col-12">
-					<h3 class="mb-2 text-gray">Border Color</h3>
+					<h3 class="mb-2 fs-4 text-inactive-secondary">Border Color</h3>
 					<?php echo $bootsctap_colors_text; ?>
 
-					<div class="d-flex flex-wrap justify-content-center justify-content-md-start pt-5 pb-4 px-md-5" style="background-color: #dcdcdc;">
+					<div class="row d-flex flex-wrap justify-content-center justify-content-md-start pt-5 pb-4 px-md-5" style="background-color: #dcdcdc;">
 						<?php foreach ( $ui_theme_colors as $color_name => $class_for_displaying ) : ?>
-							<div class="me-3 mb-5">
-								<span>.border-<?php echo $color_name; ?></span>
-								<div style="width: 140px; height: 140px;" class="border border-3 border-<?php echo $color_name; ?> mt-2"></div>
+							<div class="col-sm-6 col-xl-3 mb-5">
+									<span>.border-<?php echo $color_name; ?></span>
+									<div style="width: 100%; height: 140px;" class="border border-3 border-<?php echo $color_name; ?> mt-2"></div>
 							</div>
 						<?php endforeach; ?>
 					</div>
@@ -274,7 +297,7 @@ $bootsctap_colors_text = __( '<p>In addition, you can use <a href="https://getbo
 		</div>
 
 		<div class="col-12 mt-8">
-			<h3>Borders Responsive</h3>
+			<h3 class="fs-4 text-inactive-secondary">Borders Responsive</h3>
 
 			<div class="row mt-3">
 				<div class="col-12">
@@ -291,35 +314,41 @@ $bootsctap_colors_text = __( '<p>In addition, you can use <a href="https://getbo
 
 	<div class="row mt-10">
 		<div class="col-12">
-			<h2>Buttons</h2>
+			<h2>Button Styles</h2>
 		</div>
 
 		<div class="col-12 mt-3">
-			<?php foreach ( $ui_theme_colors as $color_name => $class_for_displaying ) : ?>
-				<button type="button" class="btn btn-<?php echo $color_name; ?> text-capitalize mb-3 me-2">
-					<?php echo $color_name; ?>
-				</button>
-			<?php endforeach; ?>
+			<strong>.btn-alt-primary</strong>
 		</div>
 
 		<div class="col-12 mt-3">
-			<?php foreach ( $ui_theme_colors as $color_name => $class_for_displaying ) : ?>
-				<button type="button" class="btn btn-outline-<?php echo $color_name; ?> text-capitalize mb-3 me-2">
-					<?php echo $color_name; ?>
-				</button>
-			<?php endforeach; ?>
-		</div>
-	</div>
+			<a href="#" class="btn-alt-primary mb-3 me-2">Button Text</a>
 
-	<div class="row mt-10">
-		<div class="col-12">
-			<h2>Alt Buttons</h2>
+			<a href="#" class="btn-alt-primary mb-3 me-2">
+				<span>Button Text</span>
+				<i class="bi bi-arrow-right"></i>
+			</a>
+
+			<a href="#" class="btn-alt-primary mb-3 me-2 is-disabled">
+				<span>Button 1</span>
+			</a>
 		</div>
 
 		<div class="col-12 mt-3">
-			<a href="#" class="btn-alt btn-alt-primary mb-3">Button 1</a>
-			<button type="button" class="btn-alt btn-alt-dark mb-3">Button 1</button>
-			<button type="button" class="btn-alt btn-alt-secondary mb-3">Button 1</button>
+			<strong>.btn-alt-secondary</strong>
+		</div>
+
+		<div class="col-12 mt-3">
+			<a href="#" class="btn-alt-secondary mb-3 me-2">Button Text</a>
+
+			<a href="#" class="btn-alt-secondary mb-3 me-2">
+				<span>Button Text</span>
+				<i class="bi bi-arrow-right"></i>
+			</a>
+
+			<a href="#" class="btn-alt-secondary mb-3 me-2 is-disabled">
+				<span>Button 1</span>
+			</a>
 		</div>
 	</div>
 
