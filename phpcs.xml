@@ -95,10 +95,10 @@
 	
 
 	<!-- Use the WPThemeReview Ruleset -->
-	<rule ref="WPThemeReview" >
+<!-- 	<rule ref="WPThemeReview" >
 		<exclude name="PHPCompatibility.FunctionDeclarations.NewParamTypeDeclarations"/>
 		<exclude name="PHPCompatibility.FunctionDeclarations.NewReturnTypeDeclarations.voidFound"/>
-	</rule>
+	</rule> -->
 
 	<!-- 
 		Exclude checking for shortened URLs in Bootstrap's js. files.

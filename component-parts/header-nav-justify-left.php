@@ -8,6 +8,11 @@
 // Exit if accessed directly.
 defined( 'ABSPATH' ) || exit;
 
+if ( ! class_exists( 'ACF' ) ) {
+	echo '123';
+	exit;
+}
+
 $container = get_theme_mod( 'understrap_container_type' );
 
 // Options Variables.

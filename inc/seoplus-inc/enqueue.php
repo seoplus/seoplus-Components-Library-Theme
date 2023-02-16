@@ -39,7 +39,7 @@ function theme_enqueue_styles() {
 
 	// Components temp.
 	wp_enqueue_style( 'example', get_stylesheet_directory_uri() . "/css/components/example{$suffix}.css", array(), $the_theme->get( 'Version' ) );
-	wp_enqueue_style( 'top-banner-notification', get_stylesheet_directory_uri() . "/css/components/top-banner-notification{$suffix}.css", array(), $the_theme->get( 'Version' ) );
+	wp_enqueue_style( 'top-banner', get_stylesheet_directory_uri() . "/css/components/top-banner{$suffix}.css", array(), $the_theme->get( 'Version' ) );
 	wp_enqueue_style( 'header-nav-basic', get_stylesheet_directory_uri() . "/css/components/header-navbar-basic{$suffix}.css", array(), $the_theme->get( 'Version' ) );
 	wp_enqueue_style( 'blockquote', get_stylesheet_directory_uri() . "/css/components/blockquote{$suffix}.css", array(), $the_theme->get( 'Version' ) );
 	wp_enqueue_style( 'card-icon', get_stylesheet_directory_uri() . "/css/components/card-icon{$suffix}.css", array(), $the_theme->get( 'Version' ) );

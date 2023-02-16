@@ -63,3 +63,16 @@
     min-width: 5em;
 }
 
+// ACF Remove Close Styles
+.acf-reset-clone-styles {
+    border: none;
+    padding: 0 !important;
+}
+
+.acf-reset-clone-styles .acf-clone-fields {
+    border: none !important;
+}
+
+.acf-reset-clone-styles > .acf-label {
+    display: none;
+}
