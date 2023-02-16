@@ -225,7 +225,7 @@ if ( ! function_exists( 'get_component_general_responsive_styles' ) ) :
 		$css_break_point_lg  = '@media (min-width: 992px) and (max-width: 1200px)';
 		$css_break_point_md  = '@media (min-width: 768px) and (max-width: 992px)';
 		$css_break_point_sm  = '@media (min-width: 567px) and (max-width: 768px)';
-		$css_break_point_xs  = '@media (min-width: 567px) and (max-width: 375px)';
+		$css_break_point_xs  = '@media (min-width: 375px) and (max-width: 567px)';
 		$css_break_point_xxs = '@media (max-width: 374px)';
 
 		if ( array_search( 'always', $responsive, true ) ) {
