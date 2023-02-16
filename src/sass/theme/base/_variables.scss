@@ -256,7 +256,9 @@ $top-banner-padding-y: 16px;
 $top-banner-link-color: $white;
 
 $top-banner-link-mob-font-size: 30px;
-$top-banner-link-mob-margin-left: 10px;
+$top-banner-link-mob-min-width: 45px;
+$top-banner-link-mob-min-height: 45px;
+$top-banner-link-mob-margin-left: 0px;
 $top-banner-link-mob-hover-opacity: 0.8;
 $top-banner-link-desktop-margin-left: 15px;
 $top-banner-start-mobile-vew: lg;
