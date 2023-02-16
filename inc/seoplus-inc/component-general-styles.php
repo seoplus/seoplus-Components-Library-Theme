@@ -146,7 +146,7 @@ if ( ! function_exists( 'get_component_general_overlay_styles' ) ) :
 	 * @param string $component_class - String with unique component class name.
 	 * @return string
 	 */
-	function get_component_general_overlay_styles( array $general_setting = array(), string $component_class ) : string {
+	function get_component_general_overlay_styles( array $general_setting = array(), string $component_class = '' ) : string {
 
 		if ( ! isset( $general_setting['overlay'] ) || empty( $component_class ) ) {
 			return '';
@@ -209,7 +209,7 @@ if ( ! function_exists( 'get_component_general_responsive_styles' ) ) :
 	 * @param string $component_class - String with unique component class name.
 	 * @return string
 	 */
-	function get_component_general_responsive_styles( array $general_setting = array(), string $component_class ) : string {
+	function get_component_general_responsive_styles( array $general_setting = array(), string $component_class = '' ) : string {
 
 		if ( ! isset( $general_setting['visibility'] ) || empty( $component_class ) ) {
 			return '';
@@ -260,7 +260,7 @@ if ( ! function_exists( 'register_component_general_styles' ) ) :
 	 * @param string $component_class - String with unique component class name.
 	 * @return void
 	 */
-	function register_component_general_styles( array $general_setting = array(), string $component_class ) : void {
+	function register_component_general_styles( array $general_setting = array(), string $component_class = '' ) : void {
 
 		if ( ! isset( $general_setting ) || empty( $general_setting ) || empty( $component_class ) ) {
 			return;
