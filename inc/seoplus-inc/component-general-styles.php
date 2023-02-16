@@ -85,12 +85,7 @@ if ( ! function_exists( 'get_component_general_background_styles' ) ) :
 		$background_image    = ( $background['image'] ) ?: '';
 		$background_styles   = '';
 
-		if ( 'color' === $background_type && ! empty( $background_color ) ) {
-
-			// Background.Color.
-			$background_styles .= "background-color: {$background_color} !important;";
-
-		} elseif ( 'gradient' === $background_type && ! empty( $background_gradient ) ) {
+		if ( 'gradient' === $background_type && ! empty( $background_gradient ) ) {
 
 			// Background.Gradient.
 			$background_styles .= "background: {$background_gradient} !important;";
@@ -127,7 +122,6 @@ if ( ! function_exists( 'get_component_general_border_styles' ) ) :
 		$border          = $general_setting['border'];
 		$border_type     = $border['type'];
 		$border_width    = $border['width'];
-		$border_color    = $border['color'];
 		$border_position = $border['position'];
 		$border_styles   = '';
 
@@ -136,7 +130,7 @@ if ( ! function_exists( 'get_component_general_border_styles' ) ) :
 		}
 
 		foreach ( $border_position as $key => $value ) {
-			$border_styles .= "border-{$value}: {$border_width}px solid $border_color;";
+			$border_styles .= "border-{$value}: {$border_width}px solid;";
 		}
 
 		return $border_styles;
@@ -231,7 +225,8 @@ if ( ! function_exists( 'get_component_general_responsive_styles' ) ) :
 		$css_break_point_lg  = '@media (min-width: 992px) and (max-width: 1200px)';
 		$css_break_point_md  = '@media (min-width: 768px) and (max-width: 992px)';
 		$css_break_point_sm  = '@media (min-width: 567px) and (max-width: 768px)';
-		$css_break_point_xs  = '@media (max-width: 567px)';
+		$css_break_point_xs  = '@media (min-width: 567px) and (max-width: 375px)';
+		$css_break_point_xxs = '@media (max-width: 374px)';
 
 		if ( array_search( 'always', $responsive, true ) ) {
 			// @codingStandardsIgnoreStart
@@ -298,26 +293,6 @@ if ( ! function_exists( 'register_component_general_styles' ) ) :
 endif;
 
 
-if ( ! function_exists( 'get_component_general_css_class' ) ) :
-	/**
-	 * Get Component General CSS Class
-	 *
-	 * @param array $general_setting - Array with ACF options.
-	 * @return string
-	 */
-	function get_component_general_css_class( array $general_setting = array() ) : string {
-
-		if ( ! isset( $general_setting['css_class'] ) ) {
-			return '';
-		}
-
-		$css_class = $general_setting['css_class'];
-
-		return $css_class;
-	}
-endif;
-
-
 if ( ! function_exists( 'get_component_general_css_id' ) ) :
 	/**
 	 * Get Component General CSS ID
@@ -334,5 +309,82 @@ if ( ! function_exists( 'get_component_general_css_id' ) ) :
 		$css_class = $general_setting['css_id'];
 
 		return $css_class;
+	}
+endif;
+
+
+if ( ! function_exists( 'get_component_class_list' ) ) :
+	/**
+	 * Get Component CSS Classes
+	 *
+	 * @param array $general_setting - Array with ACF options.
+	 * @return array
+	 */
+	function get_component_class_list( array $general_setting = array() ) : array {
+		// List of settings we have.
+		$class_list = array(
+			'css-class'        => '',
+			'text-color'       => '',
+			'links-color'      => '',
+			'background'       => '',
+			'background-color' => '',
+			'border-color'     => '',
+		);
+
+		// Attributes.
+		if ( array_key_exists( 'css_class', $general_setting ) ) {
+			$color_value = $general_setting['css_class'];
+
+			if ( ! empty( $color_value ) ) {
+				$class_list['css-class'] = $color_value;
+			}
+		}
+
+		// Text Color.
+		if ( array_key_exists( 'text_color', $general_setting ) ) {
+			$color_value = $general_setting['text_color'];
+
+			if ( ! empty( $color_value ) && 'default' !== $color_value ) {
+				$class_list['text-color'] = "text-{$color_value}";
+			}
+		}
+
+		// Links Color.
+		if ( array_key_exists( 'links_color', $general_setting ) ) {
+			$color_value = $general_setting['links_color'];
+
+			if ( ! empty( $color_value ) && 'default' !== $color_value ) {
+				$class_list['links-color'] = "text-{$color_value}";
+			}
+		}
+
+		// Section Background.
+		if ( array_key_exists( 'background', $general_setting ) ) {
+			$color_value = $general_setting['background']['color'];
+
+			if ( ! empty( $color_value ) && 'default' !== $color_value ) {
+				$class_list['background'] = "bg-{$color_value}";
+			}
+		}
+
+		// Section Background Color Simple.
+		if ( array_key_exists( 'background_color', $general_setting ) ) {
+			$color_value = $general_setting['background_color'];
+
+			if ( ! empty( $color_value ) && 'default' !== $color_value ) {
+				$class_list['background-color'] = "bg-{$color_value}";
+			}
+		}
+
+		// Section Border Color.
+		if ( array_key_exists( 'border', $general_setting ) ) {
+			if ( 'solid' === $general_setting['border']['type'] ) {
+				$color_value = $general_setting['border']['color'];
+
+				$class_list['border-color'] = "border-{$color_value}";
+			}
+		}
+
+		return $class_list;
 	}
 endif;

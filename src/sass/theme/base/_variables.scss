@@ -58,7 +58,7 @@ $cyan: #0dcaf0 !default;
 // $dark: #323F50;
 
 $white: #fff;
-$light: #E5E8EC;
+$light: #F9F9F9;
 $light-secondary: #E5E8EC;
 $dark: #0E2B5C;
 $dark-secondary: #1A4999;
@@ -101,7 +101,7 @@ $theme-colors: (
     Expanded spacing options 
     For example the margin and padding classes now have extended capability (.mb-8 now outputs margin-bottom: 3rem)
 */
-$spacer: 1rem !default;
+$spacer: 2.5rem !default;
 $spacers: (
   ) !default;
 $spacers: map-merge((0: 0,
@@ -109,22 +109,14 @@ $spacers: map-merge((0: 0,
       2: ($spacer * .5),
       3: ($spacer * .75),
       4: $spacer,
-      5: ($spacer * 1.5),
-      6: ($spacer * 2),
-      7: ($spacer * 2.5),
-      8: ($spacer * 3),
-      9: ($spacer * 3.5),
-      10: ($spacer * 4),
-      11: ($spacer * 4.5),
-      12: ($spacer * 5),
-      13: ($spacer * 5.5),
-      14: ($spacer * 6),
-      15: ($spacer * 6.5),
-      16: ($spacer * 7),
-      17: ($spacer * 7.5),
-      18: ($spacer * 8),
-      19: ($spacer * 8.5),
-      20: ($spacer * 9),
+      5: ($spacer * 1.25),
+      6: ($spacer * 1.5),
+      7: ($spacer * 1.75),
+      8: ($spacer * 2),
+      9: ($spacer * 2.25),
+      10: ($spacer * 2.5),
+      11: ($spacer * 2.75),
+      12: ($spacer * 3),
     ),
     $spacers
 );
@@ -206,6 +198,14 @@ $font-sizes-mobile: (
   default:  $font-size-base-mobile
 ) !default;
 
+
+// Grid columns
+$grid-gutter-width:  2.5rem !default;
+
+// Container padding
+$container-fluid-paddings: $grid-gutter-width;
+
+
 // Options
 $enable-rfs: false !default;
 $enable-negative-margins: true;
@@ -218,6 +218,17 @@ $link-shade-percentage: 0% !default;
 $link-focus-color: $secondary !default;
 $link-focus-decoration: none !default;
 $link-decoration-disabled-color: $inactive-secondary;
+
+// scss-docs-start grid-breakpoints
+$grid-breakpoints: (
+  xxs: 375px,
+  xs: 0,
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+  xxl: 1400px
+);
 
 // Border Radius
 $border-radius: 10px !default;
@@ -236,13 +247,19 @@ $headings-font-family: $font-family-monospace;
     When you create the component you should create the variables with colors for this compontnt
 */
 
-// top-banner-notification
-$top-banner-notification-bg: map-get($map: $theme-colors, $key: "primary"
+// top-banner
+$top-banner-bg: map-get($map: $theme-colors, $key: "primary"
 );
-$top-banner-notification-color: $white;
-$top-banner-notification-padding-x: 0;
-$top-banner-notification-padding-y: map-get($map: $spacers, $key: 4);
-$top-banner-notification-link-color: $white;
+$top-banner-color: $white;
+$top-banner-padding-x: 0;
+$top-banner-padding-y: 16px;
+$top-banner-link-color: $white;
+
+$top-banner-link-mob-font-size: 30px;
+$top-banner-link-mob-margin-left: 10px;
+$top-banner-link-mob-hover-opacity: 0.8;
+$top-banner-link-desktop-margin-left: 15px;
+$top-banner-start-mobile-vew: lg;
 
 
 // header-nav-basic
