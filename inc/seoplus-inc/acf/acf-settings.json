@@ -135,6 +135,35 @@
                 "placeholder": ""
             },
             {
+                "key": "field_63f902caa0b17",
+                "label": "Navigation Color",
+                "name": "navigation_color",
+                "type": "select",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "choices": {
+                    "default": "Default",
+                    "white": "White",
+                    "light": "Light",
+                    "dark": "Dark",
+                    "accent": "Accent",
+                    "accent-secondary": "Accent Secondary"
+                },
+                "default_value": false,
+                "allow_null": 0,
+                "multiple": 0,
+                "ui": 0,
+                "return_format": "value",
+                "ajax": 0,
+                "placeholder": ""
+            },
+            {
                 "key": "field_63d2b0d3ec2c0",
                 "label": "Background",
                 "name": "",
@@ -1390,6 +1419,7 @@
                     "field_63efd6a361d66",
                     "field_63d2b07fec2be",
                     "field_63d2b0beec2bf",
+                    "field_63f902caa0b17",
                     "field_63efae5fc7f4d",
                     "field_63d2b0d3ec2c0",
                     "field_63d2b0ecec2c1",
