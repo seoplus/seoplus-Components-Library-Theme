@@ -46,14 +46,15 @@ if ( ! empty( $component_setting ) ) {
 	register_component_general_styles( $component_setting, $component_unique_class );
 
 	// Component colors classes.
-	$class_list_arr        = get_component_class_list( $component_setting );
-	$component_extra_class = $class_list_arr['css-class'];
-	$heading_color_class   = $class_list_arr['heading-color'];
-	$text_color_class      = $class_list_arr['text-color'];
-	$bg_class              = $class_list_arr['background'];
-	$border_color_class    = $class_list_arr['border-color'];
-	$links_color_class     = $class_list_arr['links-color'];
-	$icons_color_class     = $class_list_arr['icons-color'];
+	$class_list_arr         = get_component_class_list( $component_setting );
+	$component_extra_class  = $class_list_arr['css-class'];
+	$heading_color_class    = $class_list_arr['heading-color'];
+	$text_color_class       = $class_list_arr['text-color'];
+	$navigation_color_class = $class_list_arr['navigation-color'];
+	$bg_class               = $class_list_arr['background'];
+	$border_color_class     = $class_list_arr['border-color'];
+	$links_color_class      = $class_list_arr['links-color'];
+	$icons_color_class      = $class_list_arr['icons-color'];
 
 	// Generate classes list.
 	$component_class_list = array(

@@ -327,6 +327,7 @@ if ( ! function_exists( 'get_component_class_list' ) ) :
 			'text-color'       => '',
 			'links-color'      => '',
 			'icons-color'      => '',
+			'navigation-color' => '',
 			'background'       => '',
 			'background-color' => '',
 			'border-color'     => '',
@@ -356,6 +357,15 @@ if ( ! function_exists( 'get_component_class_list' ) ) :
 
 			if ( ! empty( $color_value ) && 'default' !== $color_value ) {
 				$class_list['text-color'] = "text-{$color_value}";
+			}
+		}
+
+		// Navigation Color.
+		if ( array_key_exists( 'text_color', $general_setting ) ) {
+			$color_value = $general_setting['navigation_color'];
+
+			if ( ! empty( $color_value ) && 'default' !== $color_value ) {
+				$class_list['navigation-color'] = "text-{$color_value}";
 			}
 		}
 
