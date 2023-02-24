@@ -20,6 +20,35 @@
                 "endpoint": 0
             },
             {
+                "key": "field_63efd6a361d66",
+                "label": "Heading Color",
+                "name": "heading_color",
+                "type": "select",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "choices": {
+                    "default": "Default",
+                    "white": "White",
+                    "light": "Light",
+                    "dark": "Dark",
+                    "accent": "Accent",
+                    "accent-secondary": "Accent Secondary"
+                },
+                "default_value": false,
+                "allow_null": 0,
+                "multiple": 0,
+                "ui": 0,
+                "return_format": "value",
+                "ajax": 0,
+                "placeholder": ""
+            },
+            {
                 "key": "field_63d2b07fec2be",
                 "label": "Text Color",
                 "name": "text_color",
@@ -51,6 +80,35 @@
                 "key": "field_63d2b0beec2bf",
                 "label": "Links Color",
                 "name": "links_color",
+                "type": "select",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "choices": {
+                    "default": "Default",
+                    "white": "White",
+                    "light": "Light",
+                    "dark": "Dark",
+                    "accent": "Accent",
+                    "accent-secondary": "Accent Secondary"
+                },
+                "default_value": false,
+                "allow_null": 0,
+                "multiple": 0,
+                "ui": 0,
+                "return_format": "value",
+                "ajax": 0,
+                "placeholder": ""
+            },
+            {
+                "key": "field_63efae5fc7f4d",
+                "label": "Icons Color",
+                "name": "icons_color",
                 "type": "select",
                 "instructions": "",
                 "required": 0,
@@ -138,7 +196,7 @@
                     {
                         "key": "field_63d2b1d9ec2c3",
                         "label": "Color",
-                        "name": "color",
+                        "name": "background-color",
                         "type": "select",
                         "instructions": "",
                         "required": 0,
@@ -1007,13 +1065,379 @@
         "show_in_rest": 0
     },
     {
+        "key": "group_63ee9b28350b0",
+        "title": "Component: Footer",
+        "fields": [
+            {
+                "key": "field_63ee9c0c2eed7",
+                "label": "Footer Type",
+                "name": "footer_type",
+                "type": "radio",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "choices": {
+                    "footer-v1": "Footer v1 (1\/2 + 1\/4 + 1\/4) <i class=\"bi bi-info-circle fs-6 ps-1\" data-bs-placement=\"right\" data-bs-toggle=\"tooltip\" data-bs-html=\"true\" title=\"&lt;img src='\/wp-content\/themes\/seoplus-components-library-build\/images\/admin-area\/footer-v1.png' class='tooltip-img' &gt;\"><\/i>",
+                    "footer-v2": "Footer v2 (1\/4 + 1\/4 + 1\/4 + 1\/4) <i class=\"bi bi-info-circle fs-6 ps-1\" data-bs-placement=\"right\" data-bs-toggle=\"tooltip\" data-bs-html=\"true\" title=\"&lt;img src='\/wp-content\/themes\/seoplus-components-library-build\/images\/admin-area\/footer-v2.png' class='tooltip-img' &gt;\"><\/i>",
+                    "footer-v3": "Footer v3 (1\/3 + 1\/3 + 1\/3) <i class=\"bi bi-info-circle fs-6 ps-1\" data-bs-placement=\"right\" data-bs-toggle=\"tooltip\" data-bs-html=\"true\" title=\"&lt;img src='\/wp-content\/themes\/seoplus-components-library-build\/images\/admin-area\/footer-v3.png' class='tooltip-img' &gt;\"><\/i>",
+                    "footer-v4": "Footer v4. Minimal (1\/1) <i class=\"bi bi-info-circle fs-6 ps-1\" data-bs-placement=\"right\" data-bs-toggle=\"tooltip\" data-bs-html=\"true\" title=\"&lt;img src='\/wp-content\/themes\/seoplus-components-library-build\/images\/admin-area\/footer-v4.png' class='tooltip-img' &gt;\"><\/i>",
+                    "footer-custom": "Custom Footer <i class=\"bi bi-info-circle fs-6 ps-1\" data-bs-toggle=\"tooltip\" data-bs-html=\"true\" title=\"You can create custom code for footer.&lt;\/br&gt; You can Add\/Edit\/Remove code in the files footer-custom.php, footer-custom.scss, footer-custom.js\"><\/i>",
+                    "disable": "Disable Footer"
+                },
+                "allow_null": 0,
+                "other_choice": 0,
+                "default_value": "",
+                "layout": "vertical",
+                "return_format": "value",
+                "save_other_choice": 0
+            },
+            {
+                "key": "field_63eea243502b2",
+                "label": "Logo",
+                "name": "footer_logo",
+                "type": "image",
+                "instructions": "Recommended image size: 100x100px",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_63ee9c0c2eed7",
+                            "operator": "!=",
+                            "value": "footer-custom"
+                        },
+                        {
+                            "field": "field_63ee9c0c2eed7",
+                            "operator": "!=",
+                            "value": "disable"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "return_format": "array",
+                "preview_size": "thumbnail",
+                "library": "all",
+                "min_width": "",
+                "min_height": "",
+                "min_size": "",
+                "max_width": "",
+                "max_height": "",
+                "max_size": "",
+                "mime_types": ""
+            },
+            {
+                "key": "field_63eea058e2b87",
+                "label": "Section 1",
+                "name": "footer_section_1",
+                "type": "clone",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_63ee9c0c2eed7",
+                            "operator": "!=",
+                            "value": "footer-custom"
+                        },
+                        {
+                            "field": "field_63ee9c0c2eed7",
+                            "operator": "!=",
+                            "value": "disable"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "clone": [
+                    "group_63ee9ee145d40"
+                ],
+                "display": "group",
+                "layout": "block",
+                "prefix_label": 0,
+                "prefix_name": 1
+            },
+            {
+                "key": "field_63eea1101c624",
+                "label": "Section 2",
+                "name": "footer_section_2",
+                "type": "clone",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_63ee9c0c2eed7",
+                            "operator": "!=",
+                            "value": "footer-custom"
+                        },
+                        {
+                            "field": "field_63ee9c0c2eed7",
+                            "operator": "!=",
+                            "value": "disable"
+                        },
+                        {
+                            "field": "field_63ee9c0c2eed7",
+                            "operator": "!=",
+                            "value": "footer-v4"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "clone": [
+                    "group_63ee9ee145d40"
+                ],
+                "display": "group",
+                "layout": "block",
+                "prefix_label": 0,
+                "prefix_name": 1
+            },
+            {
+                "key": "field_63eea1731c626",
+                "label": "Section 3",
+                "name": "footer_section_3",
+                "type": "clone",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_63ee9c0c2eed7",
+                            "operator": "!=",
+                            "value": "footer-custom"
+                        },
+                        {
+                            "field": "field_63ee9c0c2eed7",
+                            "operator": "!=",
+                            "value": "disable"
+                        },
+                        {
+                            "field": "field_63ee9c0c2eed7",
+                            "operator": "!=",
+                            "value": "footer-v4"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "clone": [
+                    "group_63ee9ee145d40"
+                ],
+                "display": "group",
+                "layout": "block",
+                "prefix_label": 0,
+                "prefix_name": 1
+            },
+            {
+                "key": "field_63eea1871c627",
+                "label": "Section 4",
+                "name": "footer_section_4",
+                "type": "clone",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_63ee9c0c2eed7",
+                            "operator": "!=",
+                            "value": "footer-custom"
+                        },
+                        {
+                            "field": "field_63ee9c0c2eed7",
+                            "operator": "!=",
+                            "value": "disable"
+                        },
+                        {
+                            "field": "field_63ee9c0c2eed7",
+                            "operator": "!=",
+                            "value": "footer-v4"
+                        },
+                        {
+                            "field": "field_63ee9c0c2eed7",
+                            "operator": "!=",
+                            "value": "footer-v1"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "clone": [
+                    "group_63ee9ee145d40"
+                ],
+                "display": "group",
+                "layout": "block",
+                "prefix_label": 0,
+                "prefix_name": 1
+            },
+            {
+                "key": "field_63eea3700bd18",
+                "label": "Social Links",
+                "name": "social_links",
+                "type": "repeater",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_63ee9c0c2eed7",
+                            "operator": "!=",
+                            "value": "footer-custom"
+                        },
+                        {
+                            "field": "field_63ee9c0c2eed7",
+                            "operator": "!=",
+                            "value": "disable"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "collapsed": "",
+                "min": 0,
+                "max": 0,
+                "layout": "block",
+                "button_label": "Add Social Link",
+                "sub_fields": [
+                    {
+                        "key": "field_63eea3980bd1a",
+                        "label": "Icon",
+                        "name": "icon",
+                        "type": "clone",
+                        "instructions": "",
+                        "required": 1,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "30",
+                            "class": "acf-reset-clone-styles",
+                            "id": ""
+                        },
+                        "clone": [
+                            "group_63e2905a903ab"
+                        ],
+                        "display": "group",
+                        "layout": "block",
+                        "prefix_label": 0,
+                        "prefix_name": 1
+                    },
+                    {
+                        "key": "field_63eea3df0bd1b",
+                        "label": "Link",
+                        "name": "link",
+                        "type": "link",
+                        "instructions": "",
+                        "required": 1,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "70",
+                            "class": "",
+                            "id": ""
+                        },
+                        "return_format": "array"
+                    }
+                ]
+            },
+            {
+                "key": "field_63ef990e1e583",
+                "label": "Settings",
+                "name": "footer_settings",
+                "type": "clone",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": [
+                    [
+                        {
+                            "field": "field_63ee9c0c2eed7",
+                            "operator": "!=",
+                            "value": "footer-custom"
+                        },
+                        {
+                            "field": "field_63ee9c0c2eed7",
+                            "operator": "!=",
+                            "value": "disable"
+                        }
+                    ]
+                ],
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "clone": [
+                    "field_63d2b06fec2bc",
+                    "field_63efd6a361d66",
+                    "field_63d2b07fec2be",
+                    "field_63d2b0beec2bf",
+                    "field_63efae5fc7f4d",
+                    "field_63d2b0d3ec2c0",
+                    "field_63d2b0ecec2c1",
+                    "field_63d2b7032b422",
+                    "field_63d2a9940f605",
+                    "field_63d2a9a60f606",
+                    "field_63d2aab68524b",
+                    "field_63d2baee02aad",
+                    "field_63d2bafe02aae",
+                    "field_63d2ab30d8614",
+                    "field_63d2ab3cd8615",
+                    "field_63d2af31c1fb2",
+                    "field_63d2af51c1fb3",
+                    "field_63d2afe429fc9"
+                ],
+                "display": "group",
+                "layout": "block",
+                "prefix_label": 0,
+                "prefix_name": 1
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "options_page",
+                    "operator": "==",
+                    "value": "acf-options-footer"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "",
+        "show_in_rest": 0
+    },
+    {
         "key": "group_63eaa78d5100e",
-        "title": "Component: Top Bar",
+        "title": "Component: Top Banner",
         "fields": [
             {
                 "key": "field_63eaa7e29a14f",
                 "label": "Content Position",
-                "name": "top_bar_type",
+                "name": "top_banner_type",
                 "type": "radio",
                 "instructions": "",
                 "required": 0,
@@ -1038,7 +1462,7 @@
             {
                 "key": "field_63eaab38b5be0",
                 "label": "Icon",
-                "name": "top_bar_icon",
+                "name": "top_banner_icon",
                 "type": "clone",
                 "instructions": "",
                 "required": 0,
@@ -1067,9 +1491,9 @@
             {
                 "key": "field_63eaaaffb5bdf",
                 "label": "Message",
-                "name": "top_bar_message",
+                "name": "top_banner_message",
                 "type": "textarea",
-                "instructions": "",
+                "instructions": "Maximum symbols - 140",
                 "required": 0,
                 "conditional_logic": [
                     [
@@ -1087,14 +1511,14 @@
                 },
                 "default_value": "",
                 "placeholder": "",
-                "maxlength": "",
+                "maxlength": 140,
                 "rows": 2,
                 "new_lines": ""
             },
             {
                 "key": "field_63eaacb86ff52",
                 "label": "Phone",
-                "name": "top_bar_phone",
+                "name": "top_banner_phone",
                 "type": "clone",
                 "instructions": "",
                 "required": 0,
@@ -1123,7 +1547,7 @@
             {
                 "key": "field_63eaad21c7f5d",
                 "label": "Email",
-                "name": "top_bar_email",
+                "name": "top_banner_email",
                 "type": "text",
                 "instructions": "",
                 "required": 0,
@@ -1150,7 +1574,7 @@
             {
                 "key": "field_63ed281c245fb",
                 "label": "Settings",
-                "name": "top_bar_settings",
+                "name": "top_banner_settings",
                 "type": "clone",
                 "instructions": "",
                 "required": 0,
@@ -1211,6 +1635,229 @@
         "show_in_rest": 0
     },
     {
+        "key": "group_63ee9ee145d40",
+        "title": "Field: Footer Content",
+        "fields": [
+            {
+                "key": "field_63ee9efedbc6c",
+                "label": "Footer Content",
+                "name": "footer_content",
+                "type": "flexible_content",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layouts": {
+                    "layout_63ee9f05bc881": {
+                        "key": "layout_63ee9f05bc881",
+                        "name": "heading",
+                        "label": "Heading",
+                        "display": "block",
+                        "sub_fields": [
+                            {
+                                "key": "field_63ee9f33dbc6d",
+                                "label": "Heading",
+                                "name": "heading",
+                                "type": "text",
+                                "instructions": "",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "placeholder": "",
+                                "prepend": "",
+                                "append": "",
+                                "maxlength": ""
+                            }
+                        ],
+                        "min": "",
+                        "max": ""
+                    },
+                    "layout_63ee9f4fdbc6e": {
+                        "key": "layout_63ee9f4fdbc6e",
+                        "name": "textarea",
+                        "label": "Textarea",
+                        "display": "block",
+                        "sub_fields": [
+                            {
+                                "key": "field_63ee9f57dbc6f",
+                                "label": "Textarea",
+                                "name": "textarea",
+                                "type": "textarea",
+                                "instructions": "",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "placeholder": "",
+                                "maxlength": "",
+                                "rows": 3,
+                                "new_lines": "br"
+                            }
+                        ],
+                        "min": "",
+                        "max": ""
+                    },
+                    "layout_63ee9f5fdbc70": {
+                        "key": "layout_63ee9f5fdbc70",
+                        "name": "links",
+                        "label": "Links",
+                        "display": "block",
+                        "sub_fields": [
+                            {
+                                "key": "field_63ee9f6bdbc71",
+                                "label": "Links",
+                                "name": "links",
+                                "type": "repeater",
+                                "instructions": "",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "collapsed": "",
+                                "min": 0,
+                                "max": 0,
+                                "layout": "table",
+                                "button_label": "Add Link",
+                                "sub_fields": [
+                                    {
+                                        "key": "field_63ee9f70dbc72",
+                                        "label": "Link",
+                                        "name": "link",
+                                        "type": "link",
+                                        "instructions": "",
+                                        "required": 0,
+                                        "conditional_logic": 0,
+                                        "wrapper": {
+                                            "width": "",
+                                            "class": "",
+                                            "id": ""
+                                        },
+                                        "return_format": "array"
+                                    }
+                                ]
+                            }
+                        ],
+                        "min": "",
+                        "max": ""
+                    },
+                    "layout_63ee9f8adbc73": {
+                        "key": "layout_63ee9f8adbc73",
+                        "name": "navigation",
+                        "label": "Navigation",
+                        "display": "block",
+                        "sub_fields": [
+                            {
+                                "key": "field_63ee9f91dbc74",
+                                "label": "Navigation",
+                                "name": "navigation",
+                                "type": "repeater",
+                                "instructions": "",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "collapsed": "",
+                                "min": 0,
+                                "max": 0,
+                                "layout": "table",
+                                "button_label": "Add Navigation Link",
+                                "sub_fields": [
+                                    {
+                                        "key": "field_63ee9fa1dbc75",
+                                        "label": "Navigation Link",
+                                        "name": "navigation_link",
+                                        "type": "link",
+                                        "instructions": "",
+                                        "required": 0,
+                                        "conditional_logic": 0,
+                                        "wrapper": {
+                                            "width": "",
+                                            "class": "",
+                                            "id": ""
+                                        },
+                                        "return_format": "array"
+                                    }
+                                ]
+                            }
+                        ],
+                        "min": "",
+                        "max": ""
+                    },
+                    "layout_63efb72dc8f03": {
+                        "key": "layout_63efb72dc8f03",
+                        "name": "spacer",
+                        "label": "Spacer",
+                        "display": "block",
+                        "sub_fields": [
+                            {
+                                "key": "field_63efb736c8f04",
+                                "label": "Spacer",
+                                "name": "spacer",
+                                "type": "range",
+                                "instructions": "",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "min": 0,
+                                "max": 80,
+                                "step": 1,
+                                "prepend": "",
+                                "append": "px"
+                            }
+                        ],
+                        "min": "",
+                        "max": ""
+                    }
+                },
+                "button_label": "Add Content",
+                "min": "",
+                "max": ""
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "options_page",
+                    "operator": "==",
+                    "value": "acf-options-footer"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": false,
+        "description": "",
+        "show_in_rest": 0
+    },
+    {
         "key": "group_63eaac480bef3",
         "title": "Field: Phone",
         "fields": [
@@ -1219,7 +1866,7 @@
                 "label": "Phone Number",
                 "name": "phone_number",
                 "type": "text",
-                "instructions": "Example: (+1) 800-221-2763",
+                "instructions": "Example: (+1) 800-111-2233",
                 "required": 0,
                 "conditional_logic": 0,
                 "wrapper": {
@@ -3465,7 +4112,7 @@
         "label_placement": "top",
         "instruction_placement": "label",
         "hide_on_screen": "",
-        "active": true,
+        "active": false,
         "description": "",
         "show_in_rest": 0
     },
@@ -3701,6 +4348,105 @@
                     "param": "options_page",
                     "operator": "==",
                     "value": "acf-options-header"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "",
+        "show_in_rest": 0
+    },
+    {
+        "key": "group_63ac9ff3494ff",
+        "title": "Page: Components",
+        "fields": [
+            {
+                "key": "field_63aca000b15be",
+                "label": "Top Banner Notification",
+                "name": "top-banner-notification",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": "",
+                "maxlength": ""
+            },
+            {
+                "key": "field_63acae2f729ef",
+                "label": "Example",
+                "name": "example",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": "",
+                "maxlength": ""
+            },
+            {
+                "key": "field_63e27196676cd",
+                "label": "Icon",
+                "name": "icon",
+                "type": "icon_font",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_icon": 0
+            },
+            {
+                "key": "field_63e2778577182",
+                "label": "Please Select Icon",
+                "name": "select_test",
+                "type": "clone",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "aria-label": "",
+                "clone": [
+                    "group_63e2905a903ab"
+                ],
+                "display": "seamless",
+                "layout": "block",
+                "prefix_label": 0,
+                "prefix_name": 0
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "page"
                 }
             ]
         ],

@@ -105,18 +105,26 @@ $spacer: 2.5rem !default;
 $spacers: (
   ) !default;
 $spacers: map-merge((0: 0,
-      1: ($spacer * .25),
-      2: ($spacer * .5),
-      3: ($spacer * .75),
-      4: $spacer,
-      5: ($spacer * 1.25),
-      6: ($spacer * 1.5),
-      7: ($spacer * 1.75),
-      8: ($spacer * 2),
-      9: ($spacer * 2.25),
-      10: ($spacer * 2.5),
-      11: ($spacer * 2.75),
-      12: ($spacer * 3),
+      1: ($spacer * 0.125),
+      2: ($spacer * 2 * 0.125),
+      3: ($spacer * 3 * 0.125),
+      4: ($spacer * 4 * 0.125),
+      5: ($spacer * 5 * 0.125),
+      6: ($spacer * 6 * 0.125),
+      7: ($spacer * 7 * 0.125),
+      8: ($spacer * 8 * 0.125),
+      9: ($spacer * 9 * 0.125),
+      10: ($spacer * 10 * 0.125),
+      11: ($spacer * 11 * 0.125),
+      12: ($spacer * 12 * 0.125),
+      13: ($spacer * 13 * 0.125),
+      14: ($spacer * 14 * 0.125),
+      15: ($spacer * 15 * 0.125),
+      16: ($spacer * 16 * 0.125),
+      17: ($spacer * 17 * 0.125),
+      18: ($spacer * 18 * 0.125),
+      19: ($spacer * 19 * 0.125),
+      20: ($spacer * 20 * 0.125),
     ),
     $spacers
 );
@@ -142,6 +150,7 @@ $sizes: map-merge((25: 25%,
 // Typography
 $font-family-sans-serif: 'Rubik', sans-serif !default;
 $font-family-monospace: 'Mulish', sans-serif !default;
+$body-line-height: 1.6 !default; 
 
 $font-size-base: 1rem !default;
 $font-size-base-mobile: 1rem !default;
@@ -247,9 +256,8 @@ $headings-font-family: $font-family-monospace;
     When you create the component you should create the variables with colors for this compontnt
 */
 
-// top-banner
-$top-banner-bg: map-get($map: $theme-colors, $key: "primary"
-);
+// Top Banner
+$top-banner-bg: map-get($map: $theme-colors, $key: "primary");
 $top-banner-color: $white;
 $top-banner-padding-x: 0;
 $top-banner-padding-y: 16px;
@@ -262,6 +270,47 @@ $top-banner-link-mob-margin-left: 0px;
 $top-banner-link-mob-hover-opacity: 0.8;
 $top-banner-link-desktop-margin-left: 15px;
 $top-banner-start-mobile-vew: lg;
+
+// Social List
+$social-list-margin: 8px;
+$social-list-transition: none;
+$social-list-hover-opacity: 0.8;
+$social-list-hover-font-size: 24px;
+
+// Footer.
+$main-footer-padding-top: 120px;
+$main-footer-padding-bottom: 120px;
+$main-footer-start-mobile-vew: lg;
+$main-footer-mobile-padding-top: 65px;
+$main-footer-mobile-padding-bottom: 80px;
+$main-footer-default-color: $white;
+$main-footer-default-background: $dark;
+
+$main-footer-logo-max-width: 220px;
+$main-footer-logo-margin-bottom: 40px;
+
+$main-footer-heading-font-weight: bold;
+$main-footer-heading-font-family: $font-family-monospace;
+$main-footer-heading-margin-bottom: 20px;
+$main-footer-heading-text-transform: none;
+
+$main-footer-social-list-margin-top: 40px;
+
+$main-footer-links-margin-x: 0;
+$main-footer-links-margin-y: 5px;
+$main-footer-links-flex-direction: column;
+
+$main-footer-v4-logo-text-align: center;
+$main-footer-v4-links-margin-x: 10px;
+$main-footer-v4-links-margin-y: 10px;
+$main-footer-v4-links-flex-direction: row;
+$main-footer-v4-links-justify-content: center;
+$main-footer-v4-social-links-justify-content: center;
+$main-footer-v4-links-after-icon: '\F280';
+
+$main-footer-navigation-margin-x: 0;
+$main-footer-navigation-margin-y: 8px;
+
 
 
 // header-nav-basic

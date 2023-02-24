@@ -1,27 +1,25 @@
 // Buttons
 .social-list {
     display: inline-flex;
+    flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
     list-style-type: none;
     padding-left: 0;
     margin-bottom: 0;
 
     &-item {
-        width: 30px;
-        height: 30px;
-        transition: all 0.15s ease-in-out;
-
+        transition: $social-list-transition;
+        
         &:not(:first-child) {
-            margin-left: 10px;
+            margin-left: $social-list-margin;
         }
 
         &:not(:last-child) {
-            margin-right: 10px;
+            margin-right: $social-list-margin;
         }
 
         &:hover {
-            opacity: 0.8;
+            opacity: $social-list-hover-opacity;
         }
 
         a {
@@ -30,69 +28,16 @@
             justify-content: center;
             width: 100%;
             height: 100%;
-            background-color: $body-color;
-            border-radius: 50%;
+
+            &:hover,
+            &:focus {
+                text-decoration: none;
+            }
         }
     
         i {
             line-height: 0;
-            color: #fff; 
+            font-size: $social-list-hover-font-size;
         }
     }
 }
-
-@mixin social-list-color($background-color, $icon-color) {
-    a {
-        background-color: $background-color;
-    }
-
-    i {
-        color: $icon-color; 
-    }
-}
-
-.social-list-primary {
-    .social-list-item {
-        @include social-list-color(
-            map-get($map: $theme-colors, $key: "primary"),
-            $white
-        );
-    }
-}
-
-.social-list-secondary {
-    .social-list-item {
-        @include social-list-color(
-            map-get($map: $theme-colors, $key: "secondary"),
-            $white
-        );
-    }
-}
-
-.social-list-dark {
-    .social-list-item {
-        @include social-list-color(
-            map-get($map: $theme-colors, $key: "dark"),
-            $white
-        );
-    }
-}
-
-.social-list-white {
-    .social-list-item {
-        @include social-list-color(
-            $white,
-            map-get($map: $theme-colors, $key: "primary")
-        );
-    }
-}
-
-.social-list-white-black {
-    .social-list-item {
-        @include social-list-color(
-            #fff,
-            #000
-        );
-    }
-}
-
