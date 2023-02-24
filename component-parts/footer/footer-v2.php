@@ -14,31 +14,35 @@ if ( ! class_exists( 'ACF' ) ) {
 }
 
 $section_1_args = array(
-	'section_options'     => $footer_section_1,
-	'heading_color_class' => $heading_color_class,
-	'text_color_class'    => $text_color_class,
-	'links_color_class'   => $links_color_class,
+	'section_options'        => $footer_section_1,
+	'heading_color_class'    => $heading_color_class,
+	'text_color_class'       => $text_color_class,
+	'links_color_class'      => $links_color_class,
+	'navigation_color_class' => $navigation_color_class,
 );
 
 $section_2_args = array(
-	'section_options'     => $footer_section_2,
-	'heading_color_class' => $heading_color_class,
-	'text_color_class'    => $text_color_class,
-	'links_color_class'   => $links_color_class,
+	'section_options'        => $footer_section_2,
+	'heading_color_class'    => $heading_color_class,
+	'text_color_class'       => $text_color_class,
+	'links_color_class'      => $links_color_class,
+	'navigation_color_class' => $navigation_color_class,
 );
 
 $section_3_args = array(
-	'section_options'     => $footer_section_3,
-	'heading_color_class' => $heading_color_class,
-	'text_color_class'    => $text_color_class,
-	'links_color_class'   => $links_color_class,
+	'section_options'        => $footer_section_3,
+	'heading_color_class'    => $heading_color_class,
+	'text_color_class'       => $text_color_class,
+	'links_color_class'      => $links_color_class,
+	'navigation_color_class' => $navigation_color_class,
 );
 
 $section_4_args = array(
-	'section_options'     => $footer_section_4,
-	'heading_color_class' => $heading_color_class,
-	'text_color_class'    => $text_color_class,
-	'links_color_class'   => $links_color_class,
+	'section_options'        => $footer_section_4,
+	'heading_color_class'    => $heading_color_class,
+	'text_color_class'       => $text_color_class,
+	'links_color_class'      => $links_color_class,
+	'navigation_color_class' => $navigation_color_class,
 );
 ?>
 

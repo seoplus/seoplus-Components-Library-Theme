@@ -12,10 +12,11 @@ if ( ! isset( $args['section_options'] ) || empty( $args['section_options'] ) ) 
 	return;
 }
 
-$section_options     = $args['section_options'];
-$heading_color_class = ( $args['heading_color_class'] ) ? $args['heading_color_class'] : '';
-$text_color_class    = ( $args['text_color_class'] ) ? $args['text_color_class'] : '';
-$links_color_class   = ( $args['links_color_class'] ) ? $args['links_color_class'] : '';
+$section_options        = $args['section_options'];
+$heading_color_class    = ( $args['heading_color_class'] ) ? $args['heading_color_class'] : '';
+$text_color_class       = ( $args['text_color_class'] ) ? $args['text_color_class'] : '';
+$links_color_class      = ( $args['links_color_class'] ) ? $args['links_color_class'] : '';
+$navigation_color_class = ( $args['navigation_color_class'] ) ? $args['navigation_color_class'] : '';
 ?>
 
 <!-- Start Footer Section -->
@@ -76,7 +77,7 @@ $links_color_class   = ( $args['links_color_class'] ) ? $args['links_color_class
 						<a 
 							href="<?php echo esc_url( $link_url ); ?>" 
 							target="<?php echo esc_attr( $link_target ); ?>"
-							class="<?php echo esc_attr( $links_color_class ); ?>"
+							class="<?php echo esc_attr( $navigation_color_class ); ?>"
 						>
 							<?php echo esc_textarea( $link_title ); ?> 
 						</a>

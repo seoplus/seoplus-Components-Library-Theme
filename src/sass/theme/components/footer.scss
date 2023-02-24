@@ -87,6 +87,10 @@
 
     // Navigation
     &-navigation {
+        a {
+            color: $main-footer-navigation-color-default;
+        }
+
         li {
             margin: $main-footer-navigation-margin-y $main-footer-navigation-margin-x ;
         }
