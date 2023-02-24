@@ -79,10 +79,9 @@ if ( ! function_exists( 'get_component_general_background_styles' ) ) :
 
 		// Background.
 		$background          = $general_setting['background'];
-		$background_type     = ( $background['type'] ) ?: '';
-		$background_color    = ( $background['color'] ) ?: '';
-		$background_gradient = ( $background['gradient'] ) ?: '';
-		$background_image    = ( $background['image'] ) ?: '';
+		$background_type     = ( $background['type'] ) ? $background['type'] : '';
+		$background_gradient = ( $background['gradient'] ) ? $background['gradient'] : '';
+		$background_image    = ( $background['image'] ) ? $background['gradient'] : '';
 		$background_styles   = '';
 
 		if ( 'gradient' === $background_type && ! empty( $background_gradient ) ) {
@@ -228,7 +227,7 @@ if ( ! function_exists( 'get_component_general_responsive_styles' ) ) :
 		$css_break_point_xs  = '@media (min-width: 375px) and (max-width: 567px)';
 		$css_break_point_xxs = '@media (max-width: 374px)';
 
-		if ( array_search( 'always', $responsive, true ) ) {
+		if ( array_search( 'always', $responsive, true ) || 0 === array_search( 'always', $responsive, true ) ) {
 			// @codingStandardsIgnoreStart
 			$responsive_styles .= 	'.' . $component_class . '{';
 			$responsive_styles .=   	'display: none !important;';
@@ -324,8 +323,10 @@ if ( ! function_exists( 'get_component_class_list' ) ) :
 		// List of settings we have.
 		$class_list = array(
 			'css-class'        => '',
+			'heading-color'    => '',
 			'text-color'       => '',
 			'links-color'      => '',
+			'icons-color'      => '',
 			'background'       => '',
 			'background-color' => '',
 			'border-color'     => '',
@@ -337,6 +338,15 @@ if ( ! function_exists( 'get_component_class_list' ) ) :
 
 			if ( ! empty( $color_value ) ) {
 				$class_list['css-class'] = $color_value;
+			}
+		}
+
+		// Heading Color.
+		if ( array_key_exists( 'heading_color', $general_setting ) ) {
+			$color_value = $general_setting['heading_color'];
+
+			if ( ! empty( $color_value ) && 'default' !== $color_value ) {
+				$class_list['heading-color'] = "text-{$color_value}";
 			}
 		}
 
@@ -358,11 +368,21 @@ if ( ! function_exists( 'get_component_class_list' ) ) :
 			}
 		}
 
-		// Section Background.
-		if ( array_key_exists( 'background', $general_setting ) ) {
-			$color_value = $general_setting['background']['color'];
+		// Icons Color.
+		if ( array_key_exists( 'icons_color', $general_setting ) ) {
+			$color_value = $general_setting['icons_color'];
 
 			if ( ! empty( $color_value ) && 'default' !== $color_value ) {
+				$class_list['icons-color'] = "text-{$color_value}";
+			}
+		}
+
+		// Section Background.
+		if ( array_key_exists( 'background', $general_setting ) ) {
+			$color_value     = $general_setting['background']['background-color'];
+			$background_type = $general_setting['background']['type'];
+
+			if ( ! empty( $color_value ) && 'default' !== $color_value && 'color' === $background_type ) {
 				$class_list['background'] = "bg-{$color_value}";
 			}
 		}

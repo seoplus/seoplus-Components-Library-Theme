@@ -8,6 +8,11 @@
 // Exit if accessed directly.
 defined( 'ABSPATH' ) || exit;
 
+// Stop if ACF not exists.
+if ( ! class_exists( 'ACF' ) ) {
+	return;
+}
+
 
 if ( ! function_exists( 'register_components_enqueue' ) ) :
 	/**
@@ -46,7 +51,7 @@ if ( ! function_exists( 'register_components_enqueue' ) ) :
 endif;
 
 
-if ( ! function_exists( 'register_header_custom_enqueue' ) ) :
+if ( ! function_exists( 'register_header_enqueue' ) ) :
 	/**
 	 * Register Custom Footer Enqueue
 	 *
@@ -54,7 +59,7 @@ if ( ! function_exists( 'register_header_custom_enqueue' ) ) :
 	 * @param array $js_deps - JavaScript Dependencies.
 	 * @return void
 	 */
-	function register_header_custom_enqueue( array $css_deps = array(), array $js_deps = array() ) : void {
+	function register_header_enqueue( array $css_deps = array(), array $js_deps = array() ) : void {
 		$post_meta = get_option( 'options_header_type' );
 
 		// Get the theme data.
@@ -82,7 +87,7 @@ if ( ! function_exists( 'register_header_custom_enqueue' ) ) :
 endif;
 
 
-if ( ! function_exists( 'register_footer_custom_enqueue' ) ) :
+if ( ! function_exists( 'register_top_banner_enqueue' ) ) :
 	/**
 	 * Register Custom Footer Enqueue
 	 *
@@ -90,7 +95,31 @@ if ( ! function_exists( 'register_footer_custom_enqueue' ) ) :
 	 * @param array $js_deps - JavaScript Dependencies.
 	 * @return void
 	 */
-	function register_footer_custom_enqueue( array $css_deps = array(), array $js_deps = array() ) : void {
+	function register_top_banner_enqueue( array $css_deps = array(), array $js_deps = array() ) : void {
+		$post_meta = get_option( 'options_top_banner_type' );
+
+		// Get the theme data.
+		$the_theme = wp_get_theme();
+		$suffix    = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min';
+
+		if ( 'disable' !== $post_meta ) {
+
+			// Register CSS.
+			wp_enqueue_style( 'top-banner', get_stylesheet_directory_uri() . "/css/components/top-banner{$suffix}.css", array(), $the_theme->get( 'Version' ) );
+		}
+	}
+endif;
+
+
+if ( ! function_exists( 'register_footer_enqueue' ) ) :
+	/**
+	 * Register Custom Footer Enqueue
+	 *
+	 * @param array $css_deps - CSS Dependencies.
+	 * @param array $js_deps - JavaScript Dependencies.
+	 * @return void
+	 */
+	function register_footer_enqueue( array $css_deps = array(), array $js_deps = array() ) : void {
 		$post_meta = get_option( 'options_footer_type' );
 
 		// Get the theme data.
@@ -113,6 +142,8 @@ if ( ! function_exists( 'register_footer_custom_enqueue' ) ) :
 			if ( file_exists( $file_dir_js ) ) {
 				wp_enqueue_script( 'footer-custom', $file_uri_js, $js_deps, $the_theme->get( 'Version' ), true );
 			}
+		} elseif ( 'footer-custom' !== $post_meta && 'disable' !== $post_meta ) {
+			wp_enqueue_style( 'footer', get_stylesheet_directory_uri() . "/css/components/footer{$suffix}.css", array(), $the_theme->get( 'Version' ) );
 		}
 	}
 endif;

@@ -39,7 +39,6 @@ function theme_enqueue_styles() {
 
 	// Components temp.
 	wp_enqueue_style( 'example', get_stylesheet_directory_uri() . "/css/components/example{$suffix}.css", array(), $the_theme->get( 'Version' ) );
-	wp_enqueue_style( 'top-banner', get_stylesheet_directory_uri() . "/css/components/top-banner{$suffix}.css", array(), $the_theme->get( 'Version' ) );
 	wp_enqueue_style( 'header-nav-basic', get_stylesheet_directory_uri() . "/css/components/header-navbar-basic{$suffix}.css", array(), $the_theme->get( 'Version' ) );
 	wp_enqueue_style( 'blockquote', get_stylesheet_directory_uri() . "/css/components/blockquote{$suffix}.css", array(), $the_theme->get( 'Version' ) );
 	wp_enqueue_style( 'card-icon', get_stylesheet_directory_uri() . "/css/components/card-icon{$suffix}.css", array(), $the_theme->get( 'Version' ) );
@@ -50,11 +49,14 @@ function theme_enqueue_styles() {
 		wp_enqueue_script( 'comment-reply' );
 	}
 
+	// Register Top Banner Styles/Scripts.
+	register_top_banner_enqueue();
+
 	// Register Custom Header Styles/Scripts.
-	register_header_custom_enqueue();
+	register_header_enqueue();
 
 	// Register Custom Footer Styles/Scripts.
-	register_footer_custom_enqueue();
+	register_footer_enqueue();
 
 	// Register Custom Footer Copyright Styles/Scripts.
 	register_footer_copyright_custom_enqueue();
