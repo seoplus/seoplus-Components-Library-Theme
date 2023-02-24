@@ -21,13 +21,13 @@ if ( ! class_exists( 'ACF' ) ) {
 	<div class="container-fluid">
 		<div class="row">
 			<div class="col-12">
-			<?php if ( $top_bar_icon ) : ?>
-				<?php echo wp_kses( $top_bar_icon, true ); ?>
+			<?php if ( $top_banner_icon ) : ?>
+				<?php echo wp_kses( $top_banner_icon, true ); ?>
 			<?php endif; ?>
 
-			<?php if ( $top_bar_message ) : ?>
+			<?php if ( $top_banner_message ) : ?>
 				<span>
-					<?php echo wp_kses( $top_bar_message, true ); ?>
+					<?php echo wp_kses( $top_banner_message, true ); ?>
 				</span>
 			<?php endif; ?>
 			</div>
