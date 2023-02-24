@@ -15,16 +15,16 @@ if ( ! class_exists( 'ACF' ) ) {
 }
 
 // ACF options.
-$top_banenr_type    = get_field( 'top_bar_type', 'option' );
-$top_bar_icon       = get_field( 'top_bar_icon_sp_select_icon', 'options' );
-$top_bar_message    = get_field( 'top_bar_message', 'options' );
-$top_bar_phone      = get_field( 'top_bar_phone_phone_number', 'options' );
-$top_bar_email      = get_field( 'top_bar_email', 'options' );
-$top_bar_phone_href = convert_phone_to_href( $top_bar_phone );
+$top_banenr_type       = get_field( 'top_banner_type', 'option' );
+$top_banner_icon       = get_field( 'top_banner_icon_sp_select_icon', 'options' );
+$top_banner_message    = get_field( 'top_banner_message', 'options' );
+$top_banner_phone      = get_field( 'top_banner_phone_phone_number', 'options' );
+$top_banner_email      = get_field( 'top_banner_email', 'options' );
+$top_banner_phone_href = convert_phone_to_href( $top_banner_phone );
 
 // ACF component settings.
-$component_field_obj = get_field_object( 'top_bar_settings', 'options' );
-$component_setting   = get_field( 'top_bar_settings', 'options' );
+$component_field_obj = get_field_object( 'top_banner_settings', 'options' );
+$component_setting   = get_field( 'top_banner_settings', 'options' );
 
 // Default variables.
 $component_extra_class  = '';
