@@ -361,7 +361,7 @@ if ( ! function_exists( 'get_component_class_list' ) ) :
 		}
 
 		// Navigation Color.
-		if ( array_key_exists( 'text_color', $general_setting ) ) {
+		if ( array_key_exists( 'navigation_color', $general_setting ) ) {
 			$color_value = $general_setting['navigation_color'];
 
 			if ( ! empty( $color_value ) && 'default' !== $color_value ) {
