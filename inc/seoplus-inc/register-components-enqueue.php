@@ -66,6 +66,9 @@ if ( ! function_exists( 'register_header_enqueue' ) ) :
 		$the_theme = wp_get_theme();
 		$suffix    = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min';
 
+		if ( 'custom' !== $post_meta && 'disable' !== $post_meta ) {
+			wp_enqueue_style( 'header-nav', get_stylesheet_directory_uri() . "/css/components/header-navbar{$suffix}.css", array(), $the_theme->get( 'Version' ) );
+		}
 		if ( 'custom' === $post_meta ) {
 			$file_dir_css = get_stylesheet_directory() . "/css/components/header-custom{$suffix}.css";
 			$file_uri_css = get_stylesheet_directory_uri() . "/css/components/header-custom{$suffix}.css";

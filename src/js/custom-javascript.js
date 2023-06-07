@@ -1,2 +1,2 @@
 // Add your custom JS here.
-console.log('Test Message');
+// console.log('Test Message');

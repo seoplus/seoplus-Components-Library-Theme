@@ -1,0 +1,6 @@
+{
+    "extends": [ "@wordpress/stylelint-config/scss" ],
+    "rules": {
+        "scss/at-extend-no-missing-placeholder": null
+    }
+}
