@@ -1,0 +1,113 @@
+@import "../base/_general_variables";
+
+@mixin header-navbar-mobile( $breakpoint, $always-mobile: false ) {
+
+	@if $always-mobile {
+		@include media-breakpoint-up(0) {
+
+			.header-navbar.navbar-expand-always {
+
+				.nav-link::before {
+					background-color: transparent !important;
+				}
+
+				.dropdown-menu {
+					border: none;
+					border-radius: none;
+				}
+			}
+		}
+	} @else {
+
+		@include media-breakpoint-down($breakpoint) {
+
+			.header-navbar.navbar-expand-#{$breakpoint} {
+
+				.nav-link::before {
+					background-color: transparent !important;
+				}
+
+				.dropdown-menu {
+					border: none;
+					border-radius: none;
+				}
+			}
+		}
+	}
+}
+
+.header-navbar {
+
+	.dropdown-toggle {
+
+		&.nav-link {
+			padding-right: $nav-link-dropdown-padding-right;
+		}
+
+		&.show::after {
+			content: $nav-link-dropdown-icon-active-menu;
+		}
+
+		&::after {
+			content: $nav-link-dropdown-icon;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			position: absolute;
+			top: 0;
+			right: 0;
+			height: 100%;
+			font-family: bootstrap-icons, sans-serif !important;
+			border: none;
+		}
+	}
+
+	.dropdown-menu {
+
+		.dropdown-item {
+			font-weight: $nav-link-font-weight;
+		}
+	}
+
+	.navbar-nav {
+
+		> .menu-item {
+			padding: $nav-link-menu-item-padding-y $nav-link-menu-item-padding-x;
+		}
+	}
+
+	.nav-link {
+		position: relative;
+
+		&::before {
+			content: "";
+			width: 100%;
+			height: 2px;
+			position: absolute;
+			left: 0;
+			bottom: 0;
+			background-color: transparent;
+			transition: $nav-link-hover-underline-transition;
+		}
+
+		&:hover {
+
+			&::before {
+				background-color: $nav-link-underline-color;
+			}
+		}
+	}
+
+	.navbar-toggler {
+
+		i {
+			color: $navbar-toggler-icon-color;
+		}
+	}
+}
+
+// Mobile Styles.
+@include header-navbar-mobile(xxl);
+@include header-navbar-mobile(xl);
+@include header-navbar-mobile(lg);
+@include header-navbar-mobile("", $always-mobile: true);

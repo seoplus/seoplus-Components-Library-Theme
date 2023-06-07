@@ -2,16 +2,11 @@
     "root": true,
     "env": {
         "browser": true,
-        // "es2021": true,
-        // "es5": true,
         "es6": true,
         "jquery": true
     },
     "extends": [
         "plugin:@automattic/wpvip/base"
-        // "plugin:@automattic/wpvip/react"
-        // "plugin:@automattic/wpvip/testing",
-        // "plugin:@automattic/wpvip/typescript"
     ],
     "parserOptions": {
         "ecmaVersion": 6,

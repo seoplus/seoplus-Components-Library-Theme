@@ -18,61 +18,63 @@
 /**
  * Tooltips styles
  */
-.tooltip-inner {
-    max-width: 1000px;
-}
-
 .tooltip-img {
-    max-width: 100%;
-    height: auto;
+	max-width: 100%;
+	height: auto;
 }
 
 .tooltip-inner {
-    color: #3c434a;
-    text-align: start;
-    background-color: #fff;
-    box-shadow: 0px 0px 3px #000;
+	max-width: 1000px;
+	color: #3c434a;
+	text-align: start;
+	background-color: #fff;
+	box-shadow: 0 0 3px #000;
 }
 
-.bs-tooltip-top .tooltip-arrow::before, 
-.bs-tooltip-auto[data-popper-placement^=top] .tooltip-arrow::before {
-    border-top-color: #b6b6b6;
-    top: 1px;
+.bs-tooltip-top .tooltip-arrow::before,
+.bs-tooltip-auto[data-popper-placement^="top"] .tooltip-arrow::before {
+	border-top-color: #b6b6b6;
+	top: 1px;
 }
 
-.bs-tooltip-end .tooltip-arrow::before, 
-.bs-tooltip-auto[data-popper-placement^=right] .tooltip-arrow::before {
-    border-right-color: #b6b6b6;
-    right: 1px;
+.bs-tooltip-end .tooltip-arrow::before,
+.bs-tooltip-auto[data-popper-placement^="right"] .tooltip-arrow::before {
+	border-right-color: #b6b6b6;
+	right: 1px;
 }
 
-.bs-tooltip-bottom .tooltip-arrow::before, 
-.bs-tooltip-auto[data-popper-placement^=bottom] .tooltip-arrow::before {
-    border-bottom-color: #b6b6b6;
-    bottom: 1px;
+.bs-tooltip-bottom .tooltip-arrow::before,
+.bs-tooltip-auto[data-popper-placement^="bottom"] .tooltip-arrow::before {
+	border-bottom-color: #b6b6b6;
+	bottom: 1px;
 }
 
-.bs-tooltip-start .tooltip-arrow::before, 
-.bs-tooltip-auto[data-popper-placement^=left] .tooltip-arrow::before {
-    border-left-color: #b6b6b6;
-    left: 1px;
+.bs-tooltip-start .tooltip-arrow::before,
+.bs-tooltip-auto[data-popper-placement^="left"] .tooltip-arrow::before {
+	border-left-color: #b6b6b6;
+	left: 1px;
 }
 
 // ACF Styles
-.acf-range-wrap input[type=number] {
-    min-width: 5em;
+.acf-range-wrap input[type="number"] {
+	min-width: 5em;
 }
 
 // ACF Remove Close Styles
 .acf-reset-clone-styles {
-    border: none;
-    padding: 0 !important;
-}
-
-.acf-reset-clone-styles .acf-clone-fields {
-    border: none !important;
+	border: none;
+	padding: 0 !important;
 }
 
 .acf-reset-clone-styles > .acf-label {
-    display: none;
+	padding: 15px 12px 0 12px;
+	margin-bottom: 0;
+}
+
+.acf-reset-clone-styles .acf-clone-fields {
+	border: none !important;
+}
+
+.acf-reset-clone-styles .acf-clone-fields .acf-field > .acf-label {
+	display: none;
 }

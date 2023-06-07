@@ -1,3 +1,3 @@
 $(document).ready(function(){
-    console.log( 'Component Ready' );
+    // console.log( 'Component Ready' );
 });

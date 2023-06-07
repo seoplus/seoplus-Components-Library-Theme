@@ -133,7 +133,8 @@ $spacers: map-merge((0: 0,
     This variable affects the `.h-*` and `.w-*` classes.
     You can now do w-25 or h-80 and have it output width: 25% or height: 80%
 */
-$sizes: () !default;
+$sizes: (
+  ) !default;
 
 $sizes: map-merge((25: 25%,
       40: 40%,
@@ -150,7 +151,7 @@ $sizes: map-merge((25: 25%,
 // Typography
 $font-family-sans-serif: 'Rubik', sans-serif !default;
 $font-family-monospace: 'Mulish', sans-serif !default;
-$body-line-height: 1.6 !default; 
+$body-line-height: 1.6 !default;
 
 $font-size-base: 1rem !default;
 $font-size-base-mobile: 1rem !default;
@@ -182,7 +183,7 @@ $font-line-height: (
   4: $h4-line-height,
   5: $h5-line-height,
   6: $h6-line-height,
-) !default;
+  ) !default;
 
 // scss-docs-start font-sizes
 $font-sizes: (
@@ -195,7 +196,7 @@ $font-sizes: (
   'default': $font-size-base,
   'small': 14px,
   'extra-small': 12px,
-) !default;
+  ) !default;
 
 $font-sizes-mobile: (
   1: $h1-font-size-mobile,
@@ -204,12 +205,11 @@ $font-sizes-mobile: (
   4: $h4-font-size-mobile,
   5: $h5-font-size-mobile,
   6: $h6-font-size-mobile,
-  default:  $font-size-base-mobile
-) !default;
+  default: $font-size-base-mobile) !default;
 
 
 // Grid columns
-$grid-gutter-width:  2.5rem !default;
+$grid-gutter-width: 2.5rem !default;
 
 // Container padding
 $container-fluid-paddings: $grid-gutter-width;
@@ -330,6 +330,27 @@ $dropdown-link-hover-color: rgba(map-get($map: $theme-colors, $key: "primary"), 
 $navbar-toggler-focus-width: none;
 
 
+// Navs
+$nav-link-color: $dark;
+// $nav-link-padding-x: 1.3rem;
+// $nav-link-padding-y: 0.5rem;
+$nav-link-font-weight: 500;
+$nav-link-dropdown-icon: "\F282";
+$nav-link-dropdown-icon-active-menu: "\F286";
+$nav-link-dropdown-padding-right: 25px;
+// $navbar-nav-link-padding-x: 1.3rem;
+$nav-link-menu-item-padding-x: 0.5rem;
+$nav-link-menu-item-padding-y: 0;
+$nav-link-underline-color: $accent;
+$nav-link-hover-underline-transition: all 0.3s ease;
+
+$dropdown-item-padding-x: 1rem;
+
+$navbar-toggler-padding-y: 0;
+$navbar-toggler-padding-x: 0.3rem;
+$navbar-toggler-font-size: 40px;
+$navbar-toggler-icon-color: $secondary;
+
 
 // Pagination
 $pagination-border-radius: 0;
@@ -391,6 +412,8 @@ $btn-alt-padding: 12px 28px;
 $btn-alt-border-radius: 8px;
 $btn-alt-border-width: 2px;
 $btn-alt-transition: none;
+$btn-alt-text-margin: 0 5px;
+$btn-alt-text-align: center;
 
 // Btn Alt Primary.
 $btn-alt-primary-color: $white;

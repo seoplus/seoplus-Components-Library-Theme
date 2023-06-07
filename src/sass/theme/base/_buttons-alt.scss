@@ -1,81 +1,87 @@
 // Alt Buttons
+
 /*
     We have no variables for alt buttons
-    Because the styles depends on the design and can be unique for each project.  
+    Because the styles depends on the design and can be unique for each project.
 */
 
 // Default styles
 .btn-alt-primary,
 .btn-alt-secondary {
-    display: inline-block;
-    font-family: $font-family-sans-serif;
-    padding: $btn-alt-padding;
-    border-radius: $btn-alt-border-radius;
-    border-width: $btn-alt-border-width;
-    border-style: solid;
-    transition: $btn-alt-transition;
+	display: inline-block;
+	font-family: $font-family-sans-serif;
+	padding: $btn-alt-padding;
+	border-radius: $btn-alt-border-radius;
+	border-width: $btn-alt-border-width;
+	border-style: solid;
+	text-align: $btn-alt-text-align;
+	transition: $btn-alt-transition;
 
-    &:hover {
-        text-decoration: none;
-    }
+	&:hover {
+		text-decoration: none;
+	}
 
-    &:focus {
-        outline: 0;
-    }
+	&:focus {
+		outline: 0;
+	}
 
-    &.is-disabled,
-    &[disabled] {
-        cursor: not-allowed;
-    }
+	&.is-disabled,
+	&[disabled] {
+		cursor: not-allowed;
+	}
+
+	span {
+		padding: $btn-alt-text-margin;
+	}
 }
 
 .btn-alt-primary {
-    display: inline-block;
-    color: $btn-alt-primary-color;
-    background-color: $btn-alt-primary-bg-color;
-    border-color: $btn-alt-primary-border-color;
+	display: inline-block;
+	color: $btn-alt-primary-color;
+	background-color: $btn-alt-primary-bg-color;
+	border-color: $btn-alt-primary-border-color;
 
-    &:hover {
-        color: $btn-alt-primary-hover-color;
-        background-color: $btn-alt-primary-hover-bg-color;
-        border-color: $btn-alt-primary-hover-border-color;
-    }
+	&:hover {
+		color: $btn-alt-primary-hover-color;
+		background-color: $btn-alt-primary-hover-bg-color;
+		border-color: $btn-alt-primary-hover-border-color;
+	}
 
-    &:focus {
-        color: $btn-alt-primary-focus-color;
-        background-color: $btn-alt-primary-focus-bg-color;
-        border-color: $btn-alt-primary-focus-border-color;
-    }
+	&:focus {
+		color: $btn-alt-primary-focus-color;
+		background-color: $btn-alt-primary-focus-bg-color;
+		border-color: $btn-alt-primary-focus-border-color;
+	}
 
-    &.is-disabled,
-    &[disabled] {
-        color: $btn-alt-primary-disabled-color;
-        background-color: $btn-alt-primary-disabled-bg-color;
-        border-color: $btn-alt-primary-disabled-border-color;
-    }
+	&.is-disabled,
+	&[disabled] {
+		color: $btn-alt-primary-disabled-color;
+		background-color: $btn-alt-primary-disabled-bg-color;
+		border-color: $btn-alt-primary-disabled-border-color;
+	}
 }
 
 .btn-alt-secondary {
-    color: $btn-alt-secondary-color;
-    background-color: $btn-alt-secondary-bg-color;
-    border-color: $btn-alt-secondary-border-color;
+	color: $btn-alt-secondary-color;
+	background-color: $btn-alt-secondary-bg-color;
+	border-color: $btn-alt-secondary-border-color;
 
-    &:hover {
-        color: $btn-alt-secondary-hover-color;
-        background-color: $btn-alt-secondary-hover-bg-color;
-        border-color: $btn-alt-secondary-hover-border-color;
-    }
+	&:hover {
+		color: $btn-alt-secondary-hover-color;
+		background-color: $btn-alt-secondary-hover-bg-color;
+		border-color: $btn-alt-secondary-hover-border-color;
+	}
 
-    &:focus {
-        color: $btn-alt-secondary-focus-color;
-        background-color: $btn-alt-secondary-focus-bg-color;
-        border-color: $btn-alt-secondary-focus-border-color;
-    }
+	&:focus {
+		color: $btn-alt-secondary-focus-color;
+		background-color: $btn-alt-secondary-focus-bg-color;
+		border-color: $btn-alt-secondary-focus-border-color;
+	}
 
-    &.is-disabled,
-    &[disabled] {
-        color: $btn-alt-secondary-disabled-color;
-        background-color: $btn-alt-secondary-disabled-bg-color;
-        border-color: $btn-alt-secondary-disabled-border-color;
-    }
+	&.is-disabled,
+	&[disabled] {
+		color: $btn-alt-secondary-disabled-color;
+		background-color: $btn-alt-secondary-disabled-bg-color;
+		border-color: $btn-alt-secondary-disabled-border-color;
+	}
 }

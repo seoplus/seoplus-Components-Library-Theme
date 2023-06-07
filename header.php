@@ -9,24 +9,8 @@
 
 // Exit if accessed directly.
 defined( 'ABSPATH' ) || exit;
-
-// $bootstrap_version = get_theme_mod( 'understrap_bootstrap_version', 'bootstrap4' );
-// $navbar_type       = get_theme_mod( 'understrap_navbar_type', 'collapse' );
-
-// Header Options Variables.
-// $header_nav_type          = get_field( 'header_type', 'options' );
-// $header_nav_logo          = get_field( 'header_logo', 'options' );
-// $header_nav_phone         = get_field( 'header_phone', 'options' );
-// $header_nav_cta_button    = get_field( 'header_cta_button', 'options' );
-// $header_start_mobile_view = get_field( 'header_start_mobile_view', 'options' );
-
-// $header_args = array(
-// 	'header_nav_logo'          => $header_nav_logo,
-// 	'header_nav_phone'         => $header_nav_phone,
-// 	'header_nav_cta_button'    => $header_nav_cta_button,
-// 	'header_start_mobile_view' => $header_start_mobile_view,
-// );
 ?>
+
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 <head>
@@ -41,10 +25,11 @@ defined( 'ABSPATH' ) || exit;
 
 
 <div class="site" id="page">
-	<!-- ******************* The Navbar Area ******************* -->
-	<?php //if ( $header_nav_type ) : ?>
+
 	<header id="wrapper-navbar">
-	<?php get_template_part( 'component-parts/top-banner' ); ?>
-		<?php //get_template_part( 'component-parts/header-nav', $header_nav_type, $header_args ); ?>
+		<?php get_template_part( 'component-parts/top-banner' ); ?>
+		<?php get_template_part( 'component-parts/header' ); ?>
 	</header><!-- #wrapper-navbar end -->
-	<?php //endif; ?>
+
+	<?php get_template_part( 'component-parts/hero-slider' ); ?>
+

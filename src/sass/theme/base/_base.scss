@@ -1,6 +1,6 @@
 // Theme Basic Settings
 body {
-    line-height: $body-line-height;
+	line-height: $body-line-height;
 }
 
 h1,
@@ -9,36 +9,38 @@ h3,
 h4,
 h5,
 h6 {
-    color: $title-color;
+	color: $title-color;
 }
 
 a {
-    &:focus {
-        color: $link-focus-color;
-        text-decoration: $link-focus-decoration;
-    }
+
+	&:focus {
+		color: $link-focus-color;
+		text-decoration: $link-focus-decoration;
+	}
 }
 
 // Container Fluid Spacing
 .container-fluid {
-    padding-left: $container-fluid-paddings;
-    padding-right: $container-fluid-paddings;
+	padding-left: $container-fluid-paddings;
+	padding-right: $container-fluid-paddings;
 }
 
 // Additional Font Weight
 .fw-medium {
-    font-weight: 500 !important;
+	font-weight: 500 !important;
 }
 
 // List Reset
 .list-reset {
-    list-style-type: none;
-    padding-left: 0;
-    margin-bottom: 0;
+	list-style-type: none;
+	padding-left: 0;
+	margin-bottom: 0;
 }
 
 @include media-breakpoint-down(xl){
-    body {
-        font-size: $font-size-base-mobile;
-    }
+
+	body {
+		font-size: $font-size-base-mobile;
+	}
 }

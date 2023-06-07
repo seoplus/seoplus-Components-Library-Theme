@@ -322,15 +322,17 @@ if ( ! function_exists( 'get_component_class_list' ) ) :
 	function get_component_class_list( array $general_setting = array() ) : array {
 		// List of settings we have.
 		$class_list = array(
-			'css-class'        => '',
-			'heading-color'    => '',
-			'text-color'       => '',
-			'links-color'      => '',
-			'icons-color'      => '',
-			'navigation-color' => '',
-			'background'       => '',
-			'background-color' => '',
-			'border-color'     => '',
+			'css-class'              => '',
+			'heading-color'          => '',
+			'text-color'             => '',
+			'links-color'            => '',
+			'icons-color'            => '',
+			'navigation-color'       => '',
+			'button-color-primary'   => '',
+			'button-color-secondary' => '',
+			'background'             => '',
+			'background-color'       => '',
+			'border-color'           => '',
 		);
 
 		// Attributes.
@@ -375,6 +377,24 @@ if ( ! function_exists( 'get_component_class_list' ) ) :
 
 			if ( ! empty( $color_value ) && 'default' !== $color_value ) {
 				$class_list['links-color'] = "text-{$color_value}";
+			}
+		}
+
+		// Button Color Primary.
+		if ( array_key_exists( 'button_color_primary', $general_setting ) ) {
+			$color_value = $general_setting['button_color_primary'];
+
+			if ( ! empty( $color_value ) && 'default' !== $color_value ) {
+				$class_list['button-color-primary'] = "btn-alt-primary-{$color_value}";
+			}
+		}
+
+		// Button Color Secondary.
+		if ( array_key_exists( 'button_color_secondary', $general_setting ) ) {
+			$color_value = $general_setting['button_color_secondary'];
+
+			if ( ! empty( $color_value ) && 'default' !== $color_value ) {
+				$class_list['button-color-secondary'] = "btn-alt-secondary-{$color_value}";
 			}
 		}
 
