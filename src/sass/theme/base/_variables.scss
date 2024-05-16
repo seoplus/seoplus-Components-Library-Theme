@@ -61,6 +61,7 @@ $white: #fff;
 $light: #F9F9F9;
 $light-secondary: #E5E8EC;
 $dark: #0E2B5C;
+$dark-black: #434343;
 $dark-secondary: #1A4999;
 $accent: #FC5546;
 $accent-secondary: #2697FF;
@@ -193,10 +194,12 @@ $font-sizes: (
   4: $h4-font-size,
   5: $h5-font-size,
   6: $h6-font-size,
+  'large': 20px,
+  'medium': 18px,
   'default': $font-size-base,
   'small': 14px,
   'extra-small': 12px,
-  ) !default;
+) !default;
 
 $font-sizes-mobile: (
   1: $h1-font-size-mobile,
@@ -205,7 +208,8 @@ $font-sizes-mobile: (
   4: $h4-font-size-mobile,
   5: $h5-font-size-mobile,
   6: $h6-font-size-mobile,
-  default: $font-size-base-mobile) !default;
+  default: $font-size-base-mobile
+) !default;
 
 
 // Grid columns
@@ -239,6 +243,26 @@ $grid-breakpoints: (
   xxl: 1400px
 );
 
+// Line Height
+$line-height: (
+  '0': 0,
+  '0-8': 0.8,
+  '0-9': 0.9,
+  '1': 1,
+  '1-1': 1.1,
+  '1-2': 1.2,
+  '1-3': 1.3,
+  '1-4': 1.4,
+  '1-5': 1.5,
+  '1-6': 1.6,
+  '1-7': 1.7,
+  '1-8': 1.8,
+  '1-9': 1.9,
+  '2': 2,
+  '2-1': 2.1,
+  '2-2': 2.2,
+);
+
 // Border Radius
 $border-radius: 10px !default;
 $border-radius-sm: 5px !default;
@@ -246,7 +270,7 @@ $border-radius-lg: 30px !default;
 // $border-radius-pill:          50rem !default;
 
 // Body
-$body-color: $primary !default;
+$body-color: $dark-black !default;
 $title-color: #0E2B5C;
 $headings-font-weight: 700;
 $headings-font-family: $font-family-monospace;
@@ -448,23 +472,3 @@ $btn-alt-secondary-focus-border-color: $accent-secondary;
 $btn-alt-secondary-disabled-color: $inactive-secondary;
 $btn-alt-secondary-disabled-bg-color: transparent;
 $btn-alt-secondary-disabled-border-color: $inactive;
-
-// Line Height
-$line-height: (
-  '0': 0,
-  '0-8': 0.8,
-  '0-9': 0.9,
-  '1': 1,
-  '1-1': 1.1,
-  '1-2': 1.2,
-  '1-3': 1.3,
-  '1-4': 1.4,
-  '1-5': 1.5,
-  '1-6': 1.6,
-  '1-7': 1.7,
-  '1-8': 1.8,
-  '1-9': 1.9,
-  '2': 2,
-  '2-1': 2.1,
-  '2-2': 2.2,
-);

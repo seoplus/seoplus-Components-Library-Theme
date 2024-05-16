@@ -81,6 +81,8 @@ $bootsctap_colors_text = __( '<p>In addition, you can use <a href="https://getbo
 			<p class="fs-4 mb-0">.fs-4 text</p>
 			<p class="fs-5 mb-0">.fs-5 text</p>
 			<p class="fs-6 mb-0">.fs-6 text</p>
+			<p class="fs-large mb-0">.fs-large text (20px)</p>
+			<p class="fs-medium mb-0">.fs-medium text (18px)</p>
 			<p class="fs-default mb-0">.fs-default text</p>
 			<p class="fs-small mb-0">.fs-sm text (14px)</p>
 			<p class="fs-extra-small mb-0">.fs-xs text (12px)</p>

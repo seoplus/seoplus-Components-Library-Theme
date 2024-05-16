@@ -67,6 +67,6 @@ if ( ! empty( $component_setting ) ) {
 ?>
 
 <?php if ( $top_banenr_type && 'disable' !== $top_banenr_type ) : ?>
-	<?php include dirname( __FILE__ ) . "/top-banner/top-banner-${top_banenr_type}.php"; ?>
+	<?php include dirname( __FILE__ ) . "/top-banner/top-banner-{$top_banenr_type}.php"; ?>
 	<?php
 endif;

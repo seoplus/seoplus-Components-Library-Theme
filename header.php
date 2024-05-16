@@ -31,5 +31,3 @@ defined( 'ABSPATH' ) || exit;
 		<?php get_template_part( 'component-parts/header' ); ?>
 	</header><!-- #wrapper-navbar end -->
 
-	<?php get_template_part( 'component-parts/hero-slider' ); ?>
-

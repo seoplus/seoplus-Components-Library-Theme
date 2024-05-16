@@ -36,18 +36,16 @@ function theme_enqueue_styles() {
 	$theme_scripts = "/js/child-theme{$suffix}.js";
 
 	// Components temp.
+	// TO-DO: Test and remove after finish QA.
 	wp_enqueue_style( 'example', get_stylesheet_directory_uri() . "/css/components/example{$suffix}.css", array(), $the_theme->get( 'Version' ) );
 	wp_enqueue_style( 'blockquote', get_stylesheet_directory_uri() . "/css/components/blockquote{$suffix}.css", array(), $the_theme->get( 'Version' ) );
 	wp_enqueue_style( 'card-icon', get_stylesheet_directory_uri() . "/css/components/card-icon{$suffix}.css", array(), $the_theme->get( 'Version' ) );
 
-
+	// Libraries.
 	wp_register_script( 'swiper-js', get_stylesheet_directory_uri() . '/libs/swiper/swiper-bundle.js', array(), $the_theme->get( 'Version' ), true );
 	wp_register_style( 'swiper-js', get_stylesheet_directory_uri() . "/libs/swiper/swiper-bundle{$suffix}.css", array(), $the_theme->get( 'Version' ) );
 	wp_register_style( 'custom-swiper-js', get_stylesheet_directory_uri() . "/css/components/swiper-js{$suffix}.css", array(), $the_theme->get( 'Version' ) );
 
-
-	wp_enqueue_script( 'hero-slider', get_stylesheet_directory_uri() . "/js/components/hero-slider{$suffix}.js", array( 'jquery', 'swiper-js' ), $the_theme->get( 'Version' ), true );
-	wp_enqueue_style( 'hero-slider', get_stylesheet_directory_uri() . "/css/components/hero-slider{$suffix}.css", array( 'swiper-js', 'custom-swiper-js' ), $the_theme->get( 'Version' ) );
 
 	wp_enqueue_script( 'jquery' );
 	wp_enqueue_script( 'child-understrap-scripts', get_stylesheet_directory_uri() . $theme_scripts, array(), $the_theme->get( 'Version' ), true );
@@ -68,5 +66,8 @@ function theme_enqueue_styles() {
 
 	// Register Custom Footer Copyright Styles/Scripts.
 	register_footer_copyright_custom_enqueue();
+
+	// Register Components Styles/Scripts.
+	register_components_enqueue( array(), array( 'jquery' ) );
 }
 add_action( 'wp_enqueue_scripts', 'theme_enqueue_styles' );

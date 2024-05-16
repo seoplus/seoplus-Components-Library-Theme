@@ -9,7 +9,6 @@
 defined( 'ABSPATH' ) || exit;
 
 if ( ! class_exists( 'ACF' ) ) {
-	echo '123';
 	exit;
 }
 

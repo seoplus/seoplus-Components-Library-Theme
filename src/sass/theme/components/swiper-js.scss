@@ -7,3 +7,11 @@
 	--swiper-navigation-size: 34px;
 	// --swiper-navigation-sides-offset: 45px;
 }
+
+
+.swiper {
+	.swiper-button-prev,
+	.swiper-button-next {
+		position: absolute;
+	}
+}

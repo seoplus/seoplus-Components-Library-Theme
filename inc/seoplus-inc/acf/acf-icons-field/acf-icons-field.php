@@ -29,8 +29,8 @@ if ( ! function_exists( 'acf_load_select_icons_choices' ) && class_exists( 'ACF'
 			foreach ( $icon_classes as $icon_class ) {
 				// @codingStandardsIgnoreLine
 				// Example: $field['choices']['value'] = 'label';
-				$option_value = "<i class='${main_class} ${icon_class}'></i>";
-				$option_label = "<i class='${main_class} ${icon_class}' style='font-size: 20px; margin-right: 5px;'></i> $icon_class";
+				$option_value = "<i class='{$main_class} {$icon_class}'></i>";
+				$option_label = "<i class='{$main_class} {$icon_class}' style='font-size: 20px; margin-right: 5px;'></i> $icon_class";
 
 				$field['choices'][ $option_value ] = $option_label;
 			}

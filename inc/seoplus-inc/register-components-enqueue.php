@@ -22,34 +22,51 @@ if ( ! function_exists( 'register_components_enqueue' ) ) :
 	 * @param array $js_deps - CSS Dependencies.
 	 * @return void
 	 */
-	function register_components_enqueue( array $css_deps = array(), array $js_deps = array() ) : void {
+	function register_components_enqueue( array $css_deps = array(), array $js_deps = array(), array $components = array() ) : void {
 		$post_meta = get_post_meta( get_the_ID() );
 
+		$components = ( ! empty( $components ) ) ? $components : get_field( 'flexible_content', get_the_ID() );
+		
 		// Get the theme data.
 		$the_theme = wp_get_theme();
 		$suffix    = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min';
 
-		foreach ( $post_meta as $key => $value ) {
-			$file_name    = "{$key}{$suffix}";
+		foreach ( $components as $key => $value ) {
+
+			$component_name = $value['acf_fc_layout'];
+			$file_name      = str_replace( '_', '-', $component_name );
+
+			// Register scripts/styles for components inside Wrapper.
+			if ( 'wrapper' === $component_name ) {
+				register_components_enqueue( [], [], $value['flexible_content'] );
+			}
+
 			$file_dir_css = get_stylesheet_directory() . "/css/components/{$file_name}.css";
 			$file_uri_css = get_stylesheet_directory_uri() . "/css/components/{$file_name}.css";
 
 			$file_dir_js = get_stylesheet_directory() . "/js/components/{$file_name}.js";
 			$file_uri_js = get_stylesheet_directory_uri() . "/js/components/{$file_name}.js";
 
+			// Add dependencies.
+			switch ( $file_name ) {
+				case 'primary-hero': // component name.
+					array_push( $css_deps, 'swiper-js', 'custom-swiper-js' ); // CSS dependencies.
+					array_push( $js_deps, 'swiper-js' ); // JS dependencies.
+					break;
+			}
+
 			// Register CSS.
 			if ( file_exists( $file_dir_css ) ) {
-				wp_enqueue_style( $key, $file_uri_css, $css_deps, $the_theme->get( 'Version' ) );
+				wp_enqueue_style( $file_name, $file_uri_css, $css_deps, $the_theme->get( 'Version' ) );
 			}
 
 			// Register JS.
 			if ( file_exists( $file_dir_js ) ) {
-				wp_enqueue_script( $key, $file_uri_js, $js_deps, $the_theme->get( 'Version' ), true );
+				wp_enqueue_script( $file_name, $file_uri_js, $js_deps, $the_theme->get( 'Version' ), true );
 			}
 		}
 	}
 endif;
-
 
 if ( ! function_exists( 'register_header_enqueue' ) ) :
 	/**

@@ -20,6 +20,9 @@ require dirname( __FILE__ ) . '/inc/seoplus-inc/enqueue.php';
 require dirname( __FILE__ ) . '/inc/seoplus-inc/component-general-styles.php';
 require dirname( __FILE__ ) . '/inc/seoplus-inc/component-header-navigation-styles.php';
 require dirname( __FILE__ ) . '/inc/seoplus-inc/acf/acf-icons-field/acf-icons-field.php';
+require dirname( __FILE__ ) . '/inc/seoplus-inc/acf/acf-default-image.php';
+require dirname( __FILE__ ) . '/inc/seoplus-inc/acf/acf-expand-collapse-toggle.php';
+require dirname( __FILE__ ) . '/inc/seoplus-inc/acf/acf-layout-title.php';
 
 /**
  * Theme Settings Functions
