@@ -5,11 +5,12 @@
 @import "assets/bootstrap5/mixins";
 @import "assets/bootstrap5/utilities";
 @import "assets/bootstrap5/utilities/api";
+// @import "assets/bootstrap5/bootstrap";
 
 @import "assets/bootstrap5/grid";
 @import "assets/bootstrap5/tooltip";
 @import "assets/bootstrap5/buttons";
-
+@import "assets/bootstrap5/root";
 
 // Optional files - If you don´t use the corresponding scripts/fonts comment em out
 @import "assets/fontawesome/font-awesome";
@@ -77,4 +78,8 @@
 
 .acf-reset-clone-styles .acf-clone-fields .acf-field > .acf-label {
 	display: none;
+}
+
+.acf-reset-clone-styles > .acf-label ~ .acf-input {
+	padding: 0 !important;
 }

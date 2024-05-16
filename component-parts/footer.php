@@ -92,7 +92,7 @@ if ( ! empty( $component_setting ) ) {
 	<?php endif; ?>
 
 
-	<?php include dirname( __FILE__ ) . "/footer/${footer_type}.php"; ?>
+	<?php include dirname( __FILE__ ) . "/footer/{$footer_type}.php"; ?>
 
 
 	<?php if ( 'footer-custom' !== $footer_type ) : ?>
@@ -107,6 +107,7 @@ if ( ! empty( $component_setting ) ) {
 									$link_url    = $social_link['link']['url'];
 									$link_target = ( $social_link['link']['target'] ) ? $social_link['link']['target'] : '_self';
 								?>
+								
 								<li class="social-list-item">
 									<a 
 										href="<?php echo esc_attr( $link_url ); ?>"

@@ -24,10 +24,10 @@ if ( ! function_exists( 'get_component_general_margin_styles' ) ) :
 
 		// Margins.
 		$margin        = $general_setting['margin'];
-		$margin_top    = ( $margin['top'] ) ? "margin-top: {$margin['top']}px !important;" : '';
-		$margin_bottom = ( $margin['bottom'] ) ? "margin-bottom: {$margin['bottom']}px !important;" : '';
-		$margin_left   = ( $margin['left'] ) ? "margin-left: {$margin['left']}px !important;" : '';
-		$margin_right  = ( $margin['right'] ) ? "margin-right: {$margin['right']}px !important;" : '';
+		$margin_top    = ( strlen( $margin['top'] ) ) ? "margin-top: {$margin['top']}px !important;" : '';
+		$margin_bottom = ( strlen( $margin['bottom'] ) ) ? "margin-bottom: {$margin['bottom']}px !important;" : '';
+		$margin_left   = ( strlen( $margin['left'] ) ) ? "margin-left: {$margin['left']}px !important;" : '';
+		$margin_right  = ( strlen( $margin['right'] ) ) ? "margin-right: {$margin['right']}px !important;" : '';
 		$margin_styles = '';
 
 		$margin_styles = $margin_top . $margin_bottom . $margin_left . $margin_right;
@@ -52,10 +52,10 @@ if ( ! function_exists( 'get_component_general_padding_styles' ) ) :
 
 		// Paddings.
 		$padding        = $general_setting['padding'];
-		$padding_top    = ( $padding['top'] ) ? "padding-top: {$padding['top']}px !important;" : '';
-		$padding_bottom = ( $padding['bottom'] ) ? "padding-bottom: {$padding['bottom']}px !important;" : '';
-		$padding_left   = ( $padding['left'] ) ? "padding-left: {$padding['left']}px !important;" : '';
-		$padding_right  = ( $padding['right'] ) ? "padding-right: {$padding['right']}px !important;" : '';
+		$padding_top    = ( strlen( $padding['top'] ) ) ? "padding-top: {$padding['top']}px !important;" : '';
+		$padding_bottom = ( strlen( $padding['bottom'] ) ) ? "padding-bottom: {$padding['bottom']}px !important;" : '';
+		$padding_left   = ( strlen( $padding['left'] ) ) ? "padding-left: {$padding['left']}px !important;" : '';
+		$padding_right  = ( strlen( $padding['right'] ) ) ? "padding-right: {$padding['right']}px !important;" : '';
 
 		$padding_styles = $padding_top . $padding_bottom . $padding_left . $padding_right;
 
@@ -81,7 +81,7 @@ if ( ! function_exists( 'get_component_general_background_styles' ) ) :
 		$background          = $general_setting['background'];
 		$background_type     = ( $background['type'] ) ? $background['type'] : '';
 		$background_gradient = ( $background['gradient'] ) ? $background['gradient'] : '';
-		$background_image    = ( $background['image'] ) ? $background['gradient'] : '';
+		$background_image    = ( $background['image'] ) ? $background['image'] : '';
 		$background_styles   = '';
 
 		if ( 'gradient' === $background_type && ! empty( $background_gradient ) ) {
@@ -90,6 +90,7 @@ if ( ! function_exists( 'get_component_general_background_styles' ) ) :
 			$background_styles .= "background: {$background_gradient} !important;";
 
 		} elseif ( 'image' === $background_type && ! empty( $background_image['url'] ) ) {
+			
 			// Background.Image.
 			$background_image_url      = ( $background_image['url'] ) ? "background-image: url({$background_image['url']['url']});" : '';
 			$background_image_position = ( $background_image['position'] ) ? "background-position: {$background_image['position']};" : '';
@@ -434,7 +435,7 @@ if ( ! function_exists( 'get_component_class_list' ) ) :
 				$class_list['border-color'] = "border-{$color_value}";
 			}
 		}
-
+		
 		return $class_list;
 	}
 endif;

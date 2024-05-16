@@ -65,5 +65,5 @@ if ( ! empty( $component_setting ) && 'custom' !== $header_nav_type && 'disable'
 }
 
 if ( $header_nav_type && 'disable' !== $header_nav_type ) {
-	include dirname( __FILE__ ) . "/header/header-${header_nav_type}.php";
+	include dirname( __FILE__ ) . "/header/header-{$header_nav_type}.php";
 }

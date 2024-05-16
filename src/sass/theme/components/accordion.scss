@@ -1,0 +1,45 @@
+@import "../base/general_variables"; 
+
+
+.accordion {
+    .accordion-item {
+        border: none;
+    }
+
+    .accordion-button {
+        position: relative;
+        color: $dark;
+        font-size: 18px;
+        font-weight: 800;
+        line-height: 1.6;
+        background-color: $light;
+        border: none;
+        box-shadow: none;
+        padding: 24px 64px 24px 24px;
+
+        &:after {
+            position: absolute;
+            top: 18px;
+            right: 20px;
+            width: 34px;
+            height: 34px;
+            content: "\f4f9";
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: bootstrap-icons !important;
+            background-image: none;
+            font-size: 24px;
+            line-height: 0;
+        }
+
+        &:not(.collapsed)::after {
+            content: "\f2e5";
+        }
+    }
+
+    .accordion-body {
+        background-color: $light;
+        padding: 0px 24px 24px 24px;
+    }
+}
