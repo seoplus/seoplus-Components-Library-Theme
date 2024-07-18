@@ -103,7 +103,7 @@ if ( ! empty( $component_setting ) ) {
 
 					<?php if ( $accordion_items ) : ?>
 						<div class="accordion mt-8 mt-xl-16" id="<?php echo esc_attr( $component_unique_class ); ?>">
-							<?php foreach ( $accordion_items as $key => $items ) : ?>
+							<?php foreach ( $accordion_items as $key => $item ) : ?>
 								<?php 
 									$accordion_item_button_class = '';
 									$accordion_item_body_class   = 'show';
@@ -124,7 +124,7 @@ if ( ! empty( $component_setting ) ) {
 											aria-expanded="false" 
 											aria-controls="<?php echo esc_attr( $component_unique_class . '-' . $key ); ?>"
 											>
-												<?php echo esc_textarea( $items['title'] ); ?>
+												<?php echo esc_textarea( $item['title'] ); ?>
 										</button>
 									</div>
 
@@ -134,7 +134,7 @@ if ( ! empty( $component_setting ) ) {
 										data-bs-parent="#<?php echo esc_attr( $component_unique_class ); ?>"
 										>
 										<div class="accordion-body">
-											<?php echo wp_kses( $items['description'], true ); ?>
+											<?php echo wp_kses( $item['description'], true ); ?>
 										</div>
 									</div>
 								</div>

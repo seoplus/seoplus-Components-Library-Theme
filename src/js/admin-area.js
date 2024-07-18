@@ -50,5 +50,28 @@ import 'bootstrap/js/dist/tooltip';
 		// Init CodeMirror.
 		// This is the default WP library that beautifies the textarea code.
 		// wp.codeEditor.initialize($('.js-code-textarea textarea'), cm_settings);
+
+
+		// Update Repeater Accordion Labels Text. 
+		function update_repeater_accordion_labels () {
+			var repeaterAccordion = $('.js-repeater-accordion-label');
+
+			repeaterAccordion.each( function() {
+				var labels = $( this ).find( '.acf-fields > .acf-field-accordion' );
+				var count  = 1;
+
+				labels.each( function() {
+					var label = $(this).find( '.acf-accordion-title label' );
+
+					label.text( label.text() + ' #' + count );
+
+					count++;
+				} );
+
+			} );
+		}
+
+		update_repeater_accordion_labels()
+		
 	} );
 }( jQuery ) );

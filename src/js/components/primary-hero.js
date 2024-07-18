@@ -1,12 +1,10 @@
-$(document).ready(() => {
-	console.log('123');
-	
-	const heroSlider = new Swiper('.js-primary-hero-slider', {
+$( document ).ready( () => {
+	const heroSlider = new Swiper( '.js-primary-hero-slider', {
 		speed:        400,
 		spaceBetween: 100,
 		autoHeight:   true,
 		loop:         true,
-		pagination: {
+		pagination:   {
 			el:   '.swiper-pagination',
 			type: 'bullets',
 		},
@@ -19,5 +17,5 @@ $(document).ready(() => {
 				// navigation: false,
 			},
 		},
-	});
-});
+	} );
+} );
