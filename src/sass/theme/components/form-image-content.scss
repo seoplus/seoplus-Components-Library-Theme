@@ -1,0 +1,22 @@
+@import "../base/_general_variables"; 
+
+.form-image-content {
+	&-form {
+		background-color: #F9F9F9;
+		box-shadow: 0 16px 40px rgb(14, 43, 92, 0.16);
+		border-radius: 16px;
+	}
+
+	&-video,
+	&-img,
+	&-content {
+		display: flex;
+		align-items: center;
+		height: 100%;
+	}
+
+	&-content {
+		flex-direction: column;
+		justify-content: center;
+	}
+}

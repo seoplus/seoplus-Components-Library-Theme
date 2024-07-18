@@ -1,0 +1,16 @@
+@import "../base/general_variables"; 
+
+
+.image-video-content {
+    &-img {
+        img {
+            border-radius: 16px;
+        }
+    }
+
+    &-video {
+        display: flex;
+        align-items: center;
+        height: 100%;
+    }
+}

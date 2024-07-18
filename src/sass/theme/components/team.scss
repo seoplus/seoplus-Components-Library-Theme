@@ -1,0 +1,125 @@
+@import "../base/_general_variables"; 
+
+.team-member {
+	position: relative;
+	height: 100%;
+	padding-bottom: 65px;
+
+	&-has-bg {
+		background-color: $light;
+		border-radius: 16px;
+
+		.team-member-info {
+			padding: 6px 24px 24px 24px;
+		}
+
+		.team-member-photo {
+			img {
+				border-radius: 16px 16px 0 0;
+			}
+		}
+
+		.team-member-contacts {
+			padding-left: 25px;
+			padding-right: 25px;
+		}
+	}
+
+	@include media-breakpoint-up(lg) {
+		&-single {
+			display: flex;
+			flex-direction: row;
+			padding-bottom: 0;
+
+			&.team-member-has-bg {
+				.team-member-photo {
+					img {
+						border-radius: 16px 0 0 16px;
+					}
+				}
+			}
+
+			.team-member-photo,
+			.team-member-info {
+				width: 50%;
+			}
+
+			.team-member-info {
+				display: flex;
+				flex-direction: column;
+				justify-content: center;
+				padding: 24px 40px 24px 40px;
+			}
+
+			.team-member-contacts {
+				position: static;
+				padding-left: 0;
+				padding-right: 0;
+			}
+
+			.team-member-photo {
+				img {
+					border-radius: 16px;
+				}
+			}
+		}
+	}
+
+	&-photo {
+		img {
+			border-radius: 16px;
+		}
+	}
+
+	&-name {
+		font-size: 32px;
+		font-family: $font-family-monospace;
+		color: $dark;
+		font-weight: 700;
+	}
+
+	&-position {
+		font-weight: 700;
+		color: $dark;
+	}
+
+	&-contacts {
+		position: absolute;
+		bottom: 15px;
+		left: 0;
+		width: 100%;
+		ul {
+			list-style-type: none;
+			display: flex;
+			align-items: center;
+			flex-wrap: wrap;
+			padding: 0;
+			margin: 0;
+		}
+
+		a {
+			color: $dark;
+			margin-right: 14px;
+			font-size: 25px;
+
+			&:hover {
+				opacity: 0.6;
+			}
+		}
+	}
+}
+
+
+@include media-breakpoint-up(lg) {
+	.team-content {
+		& > .row > [class^='col-']:nth-of-type(even) .team-member-single {
+			flex-direction: row-reverse;
+
+			&.team-member-has-bg {
+				.team-member-photo img {
+					border-radius: 0 16px 16px 0;
+				}
+			}
+		}
+	}
+}

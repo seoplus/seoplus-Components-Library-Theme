@@ -72,3 +72,9 @@ if ( function_exists( 'acf_add_options_page' ) ) {
 	);
 
 }
+
+
+/**
+ * Register Image Sizes.
+ */
+add_image_size( 'post-item', 600, 420, true );
