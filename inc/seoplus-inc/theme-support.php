@@ -71,6 +71,14 @@ if ( function_exists( 'acf_add_options_page' ) ) {
 		)
 	);
 
+	acf_add_options_sub_page(
+		array(
+			'page_title'  => 'Theme Popups Settings',
+			'menu_title'  => 'Popups',
+			'parent_slug' => 'theme-general-settings',
+		)
+	);
+
 }
 
 
@@ -78,3 +86,73 @@ if ( function_exists( 'acf_add_options_page' ) ) {
  * Register Image Sizes.
  */
 add_image_size( 'post-item', 600, 420, true );
+
+
+/**
+ * Quote Length.
+ *
+ * @param [type] $length - length of the quote.
+ * @return string.
+ */
+function custom_excerpt_length( $length ) {
+	$quote_length = 32;
+
+	return $quote_length;
+}
+add_filter( 'excerpt_length', 'custom_excerpt_length' );
+
+/**
+ * Deregister Default Widgets.
+ *
+ * @return void
+ */
+function deregister_default_widgets() {
+	unregister_sidebar( 'right-sidebar' );
+	unregister_sidebar( 'left-sidebar' );
+	unregister_sidebar( 'hero' );
+	unregister_sidebar( 'herocanvas' );
+	unregister_sidebar( 'statichero' );
+	unregister_sidebar( 'footerfull' );
+}
+add_action( 'widgets_init', 'deregister_default_widgets', 11 );
+
+
+/**
+ * Register Custom Sidebar.
+ *
+ * @return void
+ */
+function register_custom_sidebar() {
+	register_sidebar(
+		array(
+			'name'          => __( 'Blog Sidebar', 'understrap' ),
+			'id'            => 'blog-sidebar',
+			'before_widget' => '<div id="%1$s" class="widget %2$s">',
+			'after_widget'  => '</div>',
+			'before_title'  => '<h3 class="widget-title">',
+			'after_title'   => '</h3>',
+		)
+	);
+}
+add_action( 'widgets_init', 'register_custom_sidebar' );
+
+
+if ( ! function_exists( 'understrap_all_excerpts_get_more_link' ) ) {
+	/**
+	 * Adds a custom read more link to all excerpts, manually or automatically generated
+	 *
+	 * @param string $post_excerpt Posts's excerpt.
+	 *
+	 * @return string
+	 */
+	function understrap_all_excerpts_get_more_link( $post_excerpt ) {
+		if ( ! is_admin() && $post_excerpt != '' && get_post_type() != 'projects' ) {
+			$post_excerpt = substr( $post_excerpt, 0, 200 );
+			$post_excerpt = substr( $post_excerpt, 0, strrpos( $post_excerpt, ' ' ) );
+			$post_excerpt = $post_excerpt . '...';
+		}
+		return $post_excerpt;
+	}
+}
+
+add_filter( 'wp_trim_excerpt', 'understrap_all_excerpts_get_more_link' );

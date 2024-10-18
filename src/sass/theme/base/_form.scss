@@ -1,0 +1,313 @@
+@import "../base/general_variables";
+
+.custom-gravity-form {
+	::placeholder {
+		color: $inactive-secondary;
+	}
+
+	.gform-body .gform_fields {
+		input[type=color],
+		input[type=date],
+		input[type=datetime-local],
+		input[type=datetime],
+		input[type=email],
+		input[type=month],
+		input[type=number],
+		input[type=password],
+		input[type=search],
+		input[type=tel],
+		input[type=text],
+		input[type=time],
+		input[type=url],
+		input[type=week],
+		select,
+		textarea {
+			font-size: 16px;
+		}
+	}
+
+	label,
+	legend {
+		font-family: $font-family-monospace;
+		display: block;
+		color: $dark;
+		margin-bottom: 5px !important;
+		font-weight: 500;
+	}
+
+	input,
+	textarea,
+	select {
+		width: 100%;
+		border: 1px solid $inactive-secondary;
+		border-radius: 8px;
+		padding: 8px 16px !important;
+		transition: all 0.3s ease;
+
+		&:focus {
+			outline: none;
+			border-color: $dark;
+		}
+	}
+
+	input {
+		height: 48px;
+	}
+
+	select {
+		height: 48px;
+	}
+
+	textarea {
+		min-height: 153px;
+		padding-top: 14px !important;
+	}
+
+	.gfield_required {
+		span.gfield_required_text {
+			color: $accent-secondary;
+			font-size: 18px;
+		}
+	}
+
+	[type="file"] {
+		padding: 8px !important;
+
+		&:not(:disabled):not([readonly]) {
+			cursor: pointer;
+		}
+	}
+
+	[type="file"] ~ .gfield_description.gform_fileupload_rules {
+		padding-top: 0;
+		color: $dark-black;
+		font-size: 12px;
+	}
+
+	.gfield--type-checkbox,
+	.gfield--type-radio,
+	.gfield--type-consent {
+
+		.gchoice,
+		.ginput_container_consent {
+			display: flex;
+			margin-top: 8px;
+
+			input {
+				width: 24px;
+				height: 24px;
+				margin-right: 10px;
+				accent-color: $dark;
+			}
+
+			label {
+				color: $dark;
+			}
+		}
+
+		legend.gform-field-label {
+			margin-bottom: 5px !important;
+		}
+	}
+
+	.gform_button {
+		@extend .btn-alt-primary;
+	}
+
+	.validation_message {
+		background: rgb(220, 53, 69, 0.2) !important;
+		border-color: #DC3545;
+		padding: 8px !important;
+		font-size: 12px !important;
+		border-radius: 4px;
+		color: #DC3545;
+	}
+
+	.ginput_container_multiselect {
+		select {
+			min-height: 153px;
+			padding: 0 !important;
+		}
+
+		option {
+			padding: 8px 16px;
+		}
+	}
+
+	.ginput_complex {
+		label {
+			padding-top: 2px;
+		}
+	}
+
+	.ginput_container_time {
+		max-width: 80px !important;
+		min-width: 80px !important;
+	}
+
+	.gform_validation_errors {
+		outline: none !important;
+		box-shadow: none !important;
+	}
+
+	@include media-breakpoint-down(md) {
+		.gfield.gfield--width-half {
+			grid-column: span 12 !important;
+		}
+	}
+}
+
+.input-group {
+	input[type="file"] {
+		height: 40px;
+	}
+
+	.input-group-text {
+		border-radius: 8px 0 0 8px;
+		color: $accent-secondary;
+		font-size: 24px;
+	}
+
+	.input-group-text ~ input[type="text"],
+	.input-group-text ~ input[type="number"],
+	.input-group-text ~ input[type="email"],
+	.input-group-text ~ input[type="password"] {
+		border-radius: 0 8px 8px 0 !important;
+	}
+
+	input[type="text"],
+	input[type="number"],
+	input[type="email"],
+	input[type="password"],
+	input[type="file"] {
+		height: 50px;
+		border-radius: 8px !important;
+	}
+
+	input[type="file"] {
+		border-radius: 8px !important;
+		line-height: 2;
+	}
+}
+
+.form-select {
+	height: 50px;
+	border-radius: 8px !important;
+	box-shadow: none !important;
+}
+
+.form-label {
+	font-family: $font-family-monospace;
+	display: block;
+	color: $dark;
+	margin-bottom: 5px;
+	font-weight: 700;
+}
+
+.form-check-label {
+	color: $dark;
+}
+
+.form-label-required-text {
+	font-size: 18px;
+	color: $accent-secondary;
+}
+
+.form-check {
+	.form-check-input {
+		height: 24px;
+		width: 24px;
+		box-shadow: none;
+	}
+
+	.form-check-label {
+		margin-top: 4px;
+	}
+}
+
+
+.btn-check + label {
+	border: 1px solid #9ca1ba;
+	padding: 8px 16px;
+	color: $dark-black;
+	border-radius: 10px;
+	cursor: pointer;
+}
+
+.btn-check:checked + label,
+.btn-check:active + label {
+	background-color: $dark;
+	color: $white;
+    border-color: $dark;
+}
+
+.btn-check:disabled + label {
+	// color: $inactive-secondary;
+    // background-color: $inactive;
+    // border-color: $inactive;
+
+	color: $inactive-secondary;
+    background-color: transparent;
+    border-color: $inactive;
+	cursor: not-allowed;
+}
+
+.invalid-feedback {
+	border: 1px solid #c02b0a;
+	background: rgba(220, 53, 69, .2);
+	padding: 8px;
+    font-size: 12px;
+    border-radius: 4px;
+	color: #DC3545;
+}
+
+.select2 {
+	&.select2-container--default  {
+		width: 100% !important;
+
+		.select2-selection--single,
+		.select2-selection__rendered {
+			height: 50px;
+			border-radius: 10px;
+		}
+
+		.select2-selection__rendered {
+			display: flex !important;
+			align-items: center !important;
+		}
+
+		.select2-selection--single .select2-selection__rendered {
+			padding-left: 12px;
+		}
+	}
+
+	&-container--default {
+		.select2-results__option--highlighted.select2-results__option--selectable {
+			background-color: $dark;
+		}
+
+		.select2-search__field {
+			&:focus-visible {
+				outline: none !important;
+			}
+		}
+
+		.select2-selection__arrow {
+			top: 14px !important;
+			right: 8px !important;
+			font-size: 14px;
+
+			&:after {
+				content: "\f282";
+				border: none !important;
+				display: inline-block;
+				font-family: bootstrap-icons !important;
+				color: $dark !important;
+			}
+
+			b {
+				display: none !important;
+			}
+		}
+	}
+}

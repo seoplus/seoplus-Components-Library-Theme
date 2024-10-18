@@ -644,6 +644,218 @@ $bootsctap_colors_text = __( '<p>In addition, you can use <a href="https://getbo
 			</nav>
 		</div>
 	</div>
+
+	<div class="row mt-10">
+		<div class="col-12">
+			<h2>Gravity Forms</h2>
+			<p>
+				You should add custom CSS class <span>.custom-gravity-form</span>
+			</p>
+		</div>
+
+		<div class="col-12">
+			<?php echo do_shortcode( '[gravityform id="4" title="false"]' ); ?>
+		</div>
+	</div>
+
+	<div class="row my-10">
+		<div class="col-12">
+			<h2>Bootstrap Forms</h2>
+
+			<p>
+				We use Bootstrap, so you can take advantage of its form layouts.
+			</p>
+
+			<p class="mb-0">
+				Documentation: 
+				<a href="https://getbootstrap.com/docs/5.3/forms/overview/" target="_blank">Bootstrap</a>
+			</p>
+		</div>
+
+		<div class="col-12">
+			<form class="row g-3 mt-5 needs-validation" novalidate>
+				<div class="col-md-6">
+					<label for="inputName" class="form-label">
+						First Name
+						<span class="form-label-required-text">*</span>
+					</label>
+
+					<input type="text" class="form-control" id="inputName" required>
+
+					<div class="invalid-feedback">
+						Please choose a Name.
+					</div>
+				</div>
+
+				<div class="col-md-6">
+					<label for="inputLastName" class="form-label">
+						Last Name
+						<span class="form-label-required-text">*</span>
+					</label>
+
+					<input type="text" class="form-control" id="inputLastName" required>
+
+					<div class="invalid-feedback">
+						Please choose a Last Name.
+					</div>
+				</div>
+
+				<div class="col-md-6">
+					<label for="inputEmail4" class="form-label">Email</label>
+					<input type="email" class="form-control" id="inputEmail4">
+				</div>
+
+				<div class="col-md-6">
+					<label for="inputPassword4" class="form-label">Password</label>
+					<input type="password" class="form-control" id="inputPassword4">
+				</div>
+
+				<div class="col-md-12">
+					<label for="inputState" class="form-label">Select an Option</label>
+					<select id="inputState" class="form-select">
+						<option selected>Choose...</option>
+						<option>Option 1</option>
+						<option>Option 2</option>
+						<option>Option 3</option>
+						<option>Option 4</option>
+					</select>
+				</div>
+
+
+				<div class="col-md-12">
+					<label for="select2" class="form-label">Select2</label>
+
+					<select class="js-select2" name="select2" id="select2">
+						<option selected>Choose...</option>
+						<option value="Option 1">Option 1</option>
+						<option value="Option 2">Option 2</option>
+						<option value="Option 3">Option 3</option>
+						<option value="Option 4">Option 4</option>
+					</select>
+				</div>
+
+				<div class="col-md-12">
+					<label 
+						for="textarea" 
+						class="form-label"
+						>
+						Example textarea
+					</label>
+
+					<textarea class="form-control" id="textarea" rows="4"></textarea>
+				</div>
+
+				<div class="col-md-12">
+					<div class="form-group">
+						<label for="date" class="form-label">Select Date:</label>
+						<input type="text" class="form-control js-form-date">
+					</div>
+				</div>
+
+				<div class="col-md-6">
+					<label for="inputCity" class="form-label">City</label>
+					<input type="text" class="form-control" id="inputCity">
+				</div>
+
+				<div class="col-md-4">
+					<label for="inputState" class="form-label">State</label>
+					<select id="inputState" class="form-select">
+						<option selected>Choose...</option>
+						<option>...</option>
+					</select>
+				</div>
+
+				<div class="col-md-2">
+					<label for="inputZip" class="form-label">Zip</label>
+					<input type="text" class="form-control" id="inputZip">
+				</div>
+
+				<div class="mb-3">
+					<label for="formFile" class="form-label">
+						Default file input example
+					</label>
+					<input class="form-control" type="file" id="formFile">
+				</div>
+
+				<div class="col-12">
+					<div class="form-check">
+						<input class="form-check-input me-2" type="radio" id="gridCheck1" name="radio-test">
+						<label class="form-check-label" for="gridCheck1">
+							Option 1
+						</label>
+					</div>
+
+					<div class="form-check">
+						<input class="form-check-input me-2" type="radio" id="gridCheck2" name="radio-test">
+						<label class="form-check-label" for="gridCheck2">
+							Option 2
+						</label>
+					</div>
+
+					<div class="form-check">
+						<input class="form-check-input me-2" type="radio" id="gridCheck3" name="radio-test">
+						<label class="form-check-label" for="gridCheck3">
+							Option 3
+						</label>
+					</div>
+				</div>
+
+				<div class="col-12 mt-5">
+					<label class="form-label">
+						Radio toggle buttons
+					</label>
+
+					<div class="form-check px-0">
+						<input type="radio" class="btn-check" name="options" id="option1" autocomplete="off" checked>
+						<label class="btn-check-label" for="option1">Checked</label>
+
+						<input type="radio" class="btn-check" name="options" id="option2" autocomplete="off">
+						<label class="btn-check-label" for="option2">Radio</label>
+
+						<input type="radio" class="btn-check" name="options" id="option4" autocomplete="off">
+						<label class="btn-check-label" for="option4">Radio</label>
+
+						<input type="radio" class="btn-check" name="options" id="option3" autocomplete="off" disabled>
+						<label class="btn-check-label" for="option3">Disabled</label>
+					</div>
+				</div>
+
+				<div class="col-12 mt-5">
+					<label class="form-label">
+					Checkbox toggle buttons
+					</label>
+
+					<div class="form-check px-0">
+						<input type="checkbox" class="btn-check" id="btn-check" autocomplete="off">
+						<label class="btn-check-label" for="btn-check">Checkbox</label>
+
+						<input type="checkbox" class="btn-check" id="btn-check-2" autocomplete="off">
+						<label class="btn-check-label" for="btn-check-2">Checkbox</label>
+
+						<input type="checkbox" class="btn-check" id="btn-check-3" autocomplete="off">
+						<label class="btn-check-label" for="btn-check-3">Checkbox</label>
+
+						<input type="checkbox" class="btn-check" id="btn-check-4" autocomplete="off" disabled>
+						<label class="btn-check-label" for="btn-check-4">Disabled</label>
+					</div>
+				</div>
+
+				<div class="col-12 mt-4">
+					<div class="form-check">
+						<input class="form-check-input me-2" type="checkbox" id="gridCheck">
+						<label class="form-check-label" for="gridCheck">
+							I agree to the privacy policy.
+						</label>
+					</div>
+				</div>
+
+				<div class="col-12">
+					<button type="submit" class="btn btn-alt-primary py-2 w-100">Sign in</button>
+				</div>
+			</form>
+		</div>
+	</div>
+
 </div>
 
 <?php

@@ -16,6 +16,7 @@ require dirname( __FILE__ ) . '/inc/seoplus-inc/theme-functions.php';
 require dirname( __FILE__ ) . '/inc/seoplus-inc/register-components-enqueue.php';
 require dirname( __FILE__ ) . '/inc/seoplus-inc/admin/ajax-footer-templates.php';
 require dirname( __FILE__ ) . '/inc/seoplus-inc/admin/admin-area-enqueue.php';
+require dirname( __FILE__ ) . '/inc/seoplus-inc/gravity-form.php';
 require dirname( __FILE__ ) . '/inc/seoplus-inc/enqueue.php';
 require dirname( __FILE__ ) . '/inc/seoplus-inc/component-general-styles.php';
 require dirname( __FILE__ ) . '/inc/seoplus-inc/component-header-navigation-styles.php';
@@ -23,6 +24,7 @@ require dirname( __FILE__ ) . '/inc/seoplus-inc/acf/acf-icons-field/acf-icons-fi
 require dirname( __FILE__ ) . '/inc/seoplus-inc/acf/acf-default-image.php';
 require dirname( __FILE__ ) . '/inc/seoplus-inc/acf/acf-expand-collapse-toggle.php';
 require dirname( __FILE__ ) . '/inc/seoplus-inc/acf/acf-layout-title.php';
+require dirname( __FILE__ ) . '/inc/seoplus-inc/acf/acf-google-maps.php';
 
 /**
  * Theme Settings Functions

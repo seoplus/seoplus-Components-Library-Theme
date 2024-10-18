@@ -1,0 +1,21 @@
+/* stylelint-disable selector-class-pattern */
+.addtoany {
+
+	&_list {
+		display: inline-block !important;
+		padding: 8px 6px 6px 6px !important;
+		background: $light;
+		border: 1px solid #e5e8ec;
+		border-radius: 8px;
+	}
+
+	&_shortcode {
+
+		.addtoany_share {
+
+			.a2a_svg {
+				background-color: $dark !important;
+			}
+		}
+	}
+}

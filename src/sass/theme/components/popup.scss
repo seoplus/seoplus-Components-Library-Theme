@@ -1,0 +1,88 @@
+@import "../base/_general_variables";
+
+.popup {
+
+	&-wrap {
+		border-radius: 16px;
+		background-color: $light;
+		box-shadow: 0 16px 40px rgba(14, 43, 92, 0.16);
+		overflow: hidden;
+		padding: 0;
+		max-width: 1320px;
+		width: 100%;
+
+		.f-button.is-close-btn {
+			--f-button-width: 34px;
+			--f-button-height: 34px;
+			--f-button-border-radius: 50%;
+			--f-button-color: #fff;
+			--f-button-hover-color: #fff;
+			--f-button-bg: #0e2b5c;
+			--f-button-hover-bg: #2697ff;
+			--f-button-active-bg: #2697ff;
+			--f-button-svg-width: 18px;
+			--f-button-svg-height: 18px;
+
+			top: 17px;
+			right: 17px;
+			border: 2px solid $light;
+
+			&:focus {
+				border-color: #2697ff;
+			}
+		}
+	}
+
+	&-sm {
+		max-width: 720px;
+
+		.popup-content,
+		.popup-form {
+			padding: 64px 40px;
+		}
+	}
+
+	&-image {
+		width: 100%;
+		height: auto;
+	}
+
+	&-content {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		height: 100%;
+
+		&-title {
+			font-size: 28px;
+			font-weight: 700;
+			color: $dark;
+			font-family: $font-family-monospace;
+		}
+
+		&-links {
+			display: flex;
+			flex-wrap: wrap;
+		}
+	}
+
+	&-content,
+	&-form {
+		padding: 64px;
+	}
+
+	@include media-breakpoint-down(xl) {
+		&-wrap {
+			max-width: 600px;
+		}
+
+		&-content,
+		&-form {
+			padding: 48px 24px 24px 24px;
+		}
+
+		&-image {
+			display: none;
+		}
+	}
+}

@@ -26,7 +26,11 @@ if ( ! function_exists( 'register_components_enqueue' ) ) :
 		$post_meta = get_post_meta( get_the_ID() );
 
 		$components = ( ! empty( $components ) ) ? $components : get_field( 'flexible_content', get_the_ID() );
-		
+	
+		if ( ! isset( $components ) ) {
+			return;
+		}
+
 		// Get the theme data.
 		$the_theme = wp_get_theme();
 		$suffix    = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min';

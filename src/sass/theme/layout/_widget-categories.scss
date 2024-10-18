@@ -1,0 +1,16 @@
+@import "../base/general_variables";
+
+.widget_categories {
+
+	.wp-block-categories-list {
+		padding-left: 20px;
+
+		a {
+			color: $dark;
+		}
+
+		li {
+			margin-bottom: 10px;
+		}
+	}
+}

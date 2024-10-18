@@ -5,53 +5,34 @@
  * @package Understrap
  */
 
-$acf_field                = ( isset( $args['acf-field'] ) ) ? $args['acf-field'] : '';
-$conten_title_description = ( isset( $acf_field['cards_title_description'] ) ) ? $acf_field['cards_title_description'] : '';
-$content_position         = ( isset( $conten_title_description['content_position'] ) ) ? $conten_title_description['content_position'] : '';
-$section_title            = ( isset( $conten_title_description['title'] ) ) ? $conten_title_description['title'] : '';
-$section_title_tag        = ( isset( $conten_title_description['title_tag'] ) ) ? $conten_title_description['title_tag'] : '';
-$section_description      = ( isset( $conten_title_description['description'] ) ) ? $conten_title_description['description'] : '';
-$card_items               = ( isset( $acf_field['cards_items'] ) ) ? $acf_field['cards_items'] : '';
-$cards_layout             = ( isset( $acf_field['cards_layout'] ) ) ? $acf_field['cards_layout'] : '';
-$cards_cards_per_row      = ( isset( $acf_field['cards_cards_per_row'] ) ) ? $acf_field['cards_cards_per_row'] : '';
+$acf_field = ( isset( $args['acf-field'] ) ) ? $args['acf-field'] : '';
 
-$cta_buttons              = ( isset( $acf_field['cards_cta_buttons'] ) ) ? $acf_field['cards_cta_buttons'] : '';
-$buttons_alignment        = ( isset( $cta_buttons['cta_buttons_alignment'] ) ) ? $cta_buttons['cta_buttons_alignment'] : '';
-$primary_link             = ( isset( $cta_buttons['cta_button_primary'] ) ) ? $cta_buttons['cta_button_primary']['cta_button']['link'] : '';
-$primary_link_title       = ( ! empty( $primary_link ) ) ? $primary_link['title'] : '';
-$primary_link_url         = ( ! empty( $primary_link ) ) ? $primary_link['url'] : '';
-$primary_link_target      = ( ! empty( $primary_link ) ) ? $primary_link['target'] : '_self';
-$secondary_link           = ( isset( $cta_buttons['cta_button_secondary'] ) ) ? $cta_buttons['cta_button_secondary']['cta_button']['link'] : '';
-$secondary_link_title     = ( ! empty( $secondary_link ) ) ? $secondary_link['title'] : '';
-$secondary_link_url       = ( ! empty( $secondary_link ) ) ? $secondary_link['url'] : '';
-$secondary_link_target    = ( ! empty( $secondary_link ) ) ? $secondary_link['target'] : '_self';
+$card_items          = ( isset( $acf_field['cards_items'] ) ) ? $acf_field['cards_items'] : '';
+$cards_layout        = ( isset( $acf_field['cards_layout'] ) ) ? $acf_field['cards_layout'] : '';
+$cards_cards_per_row = ( isset( $acf_field['cards_cards_per_row'] ) ) ? $acf_field['cards_cards_per_row'] : '';
 
-$extra_class              = ( isset( $args['class'] ) ) ? $args['class'] : '';
-$page_id                  = ( isset( $args['page-id'] ) ) ? $args['page-id'] : '';
-$unique_key               = ( isset( $args['unique-key'] ) ) ? $args['unique-key'] : '';
-$content_layout_class     = 'col-12';
-$content_position_class   = '';
-$buttons_position_class   = '';
-$cards_layout_item_class  = '';
-$cards_item_class         = '';
+$extra_class             = ( isset( $args['class'] ) ) ? $args['class'] : '';
+$page_id                 = ( isset( $args['page-id'] ) ) ? $args['page-id'] : '';
+$unique_key              = ( isset( $args['unique-key'] ) ) ? $args['unique-key'] : '';
+$content_layout_class    = 'col-12';
+$content_position_class  = '';
+$buttons_position_class  = '';
+$cards_layout_item_class = '';
+$cards_item_class        = '';
 
 // ACF component settings.
 $component_setting = ( isset( $acf_field['additional_settings'] ) ) ? $acf_field['additional_settings'] : '';
 
 // Default variables.
-$component_extra_class  = '';
-$component_extra_id     = '';
-$component_id           = '';
-$component_unique_class = '';
-$component_class_list   = '';
+$component_extra_class   = '';
+$component_extra_id      = '';
+$component_id            = '';
+$component_unique_class  = '';
+$component_class_list    = '';
+$component_spacing_class = '';
 
-if ( $content_position && 'center' === $content_position ) {
-	$content_layout_class    = 'col-xl-8';
-	$content_position_class .= ' text-center';
-}
-
-if ( $buttons_alignment && 'center' === $buttons_alignment ) {
-	$buttons_position_class .= ' justify-content-center';
+if ( isset( $acf_field['section_title_description']['title'] ) || isset( $acf_field['section_title_description']['description'] ) ) {
+	$component_spacing_class .= ' mt-6';
 }
 
 switch ( $cards_layout ) {
@@ -120,54 +101,11 @@ if ( ! empty( $component_setting ) ) {
 		id="<?php echo esc_attr( $component_extra_id ); ?>"
 		>
 
-		<div class="container">
-			<?php if ( $conten_title_description ) : ?>
-				<div class="row">
-					<div class="<?php echo esc_attr( $content_layout_class ); ?> m-auto">
-						<div class="<?php echo esc_attr( $content_position_class ); ?>">
-							<?php if ( $section_title ) : ?>
-								<<?php echo esc_attr( $section_title_tag ); ?> class="section-title fs-2 <?php echo esc_attr( $class_list_arr['heading-color'] ); ?>">
-									<?php echo esc_textarea( $section_title ); ?>
-								</<?php echo esc_attr( $section_title_tag ); ?>>
-							<?php endif; ?>
+		<?php require dirname( __FILE__ ) . '/block-title-description-buttons.php'; ?>
 
-							<?php if ( $section_description ) : ?>
-								<div class="section-description mt-8 <?php echo esc_attr( $class_list_arr['text-color'] ); ?>">
-									<?php echo wp_kses( $section_description, true ); ?>
-								</div>
-							<?php endif; ?>
-
-							<?php if ( $primary_link_url || $secondary_link_url ) : ?>
-								<div class="section-links d-flex flex-wrap mt-8 <?php echo esc_attr( $buttons_position_class ); ?>">
-
-									<?php if ( $primary_link_url ) : ?>	
-										<a 
-											href="<?php echo esc_url( $primary_link_url ); ?>" 
-											class="btn-alt-primary mb-3 me-md-2 w-100 w-md-auto order-1 order-md-0""
-											target="<?php echo esc_attr( $primary_link_target ); ?>"
-											>
-											<span><?php echo esc_textarea( $primary_link_title ); ?></span>
-										</a>
-									<?php endif; ?>
-
-									<?php if ( $secondary_link_url ) : ?>
-										<a 
-											href="<?php echo esc_url( $secondary_link_url ); ?>" 
-											class="btn-alt-secondary mb-3 me-md-2 w-100 w-md-auto order-0 order-md-1"
-											target="<?php echo esc_attr( $secondary_link_target ); ?>"
-											>
-											<span><?php echo esc_textarea( $secondary_link_title ); ?></span>
-										</a>
-									<?php endif; ?>
-								</div>
-							<?php endif; ?>
-						</div>
-					</div>
-				</div>
-			<?php endif; ?>
-
+		<div class="container <?php echo esc_attr( $component_spacing_class ); ?>">
 			<?php if ( $card_items ) : ?>
-				<div class="row mt-6">
+				<div class="row">
 					<?php foreach ( $card_items as $key => $item ) : ?>
 
 						<?php 
