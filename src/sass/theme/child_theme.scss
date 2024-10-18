@@ -5,19 +5,29 @@
 @import "base/variables";
 
 // Base Styles
+@import "base/base";
 @import "base/link-decoration";
 @import "base/buttons";
 @import "base/buttons-alt";
 @import "base/button-tag";
 @import "base/social-list";
 @import "base/headings-line-height";
+@import "base/form";
+@import "base/pagination";
 
 // Default Components
 @import "components/pagination";
 @import "components/slider-images";
+@import "components/popup";
+@import "components/card";
 
-// Theme Basic Settings
-@import "base/base";  
+// Default Layout
+@import "layout/blog";
+@import "layout/single-post";
+@import "layout/widget-search";
+@import "layout/widget-categories";
+@import "layout/addtoany";
+@import "layout/breadcrumbs";
 
 // SASS Bootstrap Functions
 @import "functions";

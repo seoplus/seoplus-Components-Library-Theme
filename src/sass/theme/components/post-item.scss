@@ -1,0 +1,51 @@
+@import "../base/general_variables"; 
+
+.post-item {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	transition: all 0.3s ease;
+
+	&:hover {
+		cursor: pointer;
+		text-decoration: none;
+		opacity: 0.8;
+	}
+
+	&-image {
+
+		img {
+			width: 100%;
+			height: auto;
+			border-radius: 20px;
+		}
+	}
+
+	&-title {
+		font-size: 32px;
+		font-family: $font-family-monospace;
+		font-weight: 700;
+		color: $dark;
+		line-height: 1.2;
+	}
+
+	&-excerpt {
+		color: $dark-black;
+	}
+
+	&-has-bg {
+		background-color: $light;
+		border-radius: 20px;
+
+		.post-item-image {
+
+			img {
+				border-radius: 20px 20px 0 0;
+			}
+		}
+
+		.post-item-content {
+			padding: 8px 24px 24px 24px;
+		}
+	}
+}

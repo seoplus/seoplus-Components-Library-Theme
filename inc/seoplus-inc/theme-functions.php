@@ -51,3 +51,16 @@ if ( ! function_exists( 'get_understrap_container_spacer' ) ) {
 		return $container_spacer;
 	}
 }
+
+if ( ! function_exists( 'get_images_path' ) ) {
+	/**
+	 * Get path to the images folder.
+	 *
+	 * @return string
+	 */
+	function get_images_path() {
+		$image_path = get_stylesheet_directory_uri() . '/images/';
+
+		return $image_path;
+	}
+}

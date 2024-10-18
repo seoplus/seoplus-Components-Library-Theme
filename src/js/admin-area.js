@@ -71,7 +71,59 @@ import 'bootstrap/js/dist/tooltip';
 			} );
 		}
 
-		update_repeater_accordion_labels()
+		update_repeater_accordion_labels();
+
+
+		function formatOption(option) {
+
+			console.log('Test 1');
+			if (!option.id) {
+				return option.text;
+			}
+			var $option = $(option.element).data('html');
+			
+			return $($option);
+		}
+		
+		function formatSelection(option) {
+			//console.log('Test: ' + $(option.element).text() );
+
+			var $option = $(option.element).data('html');
+			return $($option);
+		}
+
+		$('[data-name="sp_select_icon"] select').select2({
+			templateResult: formatOption,
+			templateSelection: formatSelection,
+			escapeMarkup: function(markup) {
+				return markup;
+			}
+		});
+
+		if ( typeof acf !== 'undefined' ) {
+
+			// Wysiwyg Block Height.
+			acf.add_action(
+				'wysiwyg_tinymce_init',
+				function( ed, id, mceInit , $field ) {
+		
+					// Set height of wysiwyg on frontend.
+					var minHeight = 100;
+					var mceHeight = $( ed.iframeElement ).contents().find( 'html' ).height();
+		
+					if ( ( mceHeight < minHeight ) && mceHeight < 500 ) {
+						mceHeight = minHeight;
+					} 
+
+					if ( mceHeight > 600 ) {
+						mceHeight = 600;
+					}
+		
+					$( ed.iframeElement ).css( 'height', mceHeight + 'px' );
+					$( ed.iframeElement ).css( 'min-height', 'initial' );
+				}
+			);
+		}
 		
 	} );
 }( jQuery ) );

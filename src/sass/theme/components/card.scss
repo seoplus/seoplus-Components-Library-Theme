@@ -1,0 +1,78 @@
+@import "../base/general_variables";
+
+.card {
+
+	a {
+		transition: all 0.3s ease;
+
+		&:hover {
+			cursor: pointer;
+			text-decoration: none;
+			opacity: 0.7;
+		}
+	}
+
+	.card-title {
+		font-size: 32px;
+		color: $dark;;
+		font-family: $font-family-monospace;
+		font-weight: 700;
+		line-height: 1.2;
+
+		a {
+			color: $dark;
+		}
+	}
+
+	&-default {
+		border: none;
+
+		.card-body {
+			position: relative;
+			padding: 16px 0;
+		}
+
+		.card-img,
+		.card-img-top {
+			border-radius: 20px;
+		}
+
+		.card-title {
+			font-size: 32px;
+			font-family: $font-family-monospace;
+			font-weight: 700;
+			color: $dark;
+			line-height: 1.2;
+		}
+
+		.card-link {
+			position: absolute;
+			bottom: 0;
+			left: 0;
+		}
+
+		.card-footer {
+			padding: 0;
+			background-color: transparent;
+		}
+	}
+
+	&-has-bg {
+		overflow: hidden;
+
+		.card-body {
+			background-color: $light;
+			padding-bottom: 0;
+		}
+
+		.card-link {
+			position: absolute;
+			bottom: 24px;
+			left: 24px;
+		}
+
+		.card-footer {
+			padding-bottom: 24px;
+		}
+	}
+}

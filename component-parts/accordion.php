@@ -27,6 +27,7 @@ $secondary_link_target    = ( ! empty( $secondary_link ) ) ? $secondary_link['ta
 $extra_class              = ( isset( $args['class'] ) ) ? $args['class'] : '';
 $page_id                  = ( isset( $args['page-id'] ) ) ? $args['page-id'] : '';
 $unique_key               = ( isset( $args['unique-key'] ) ) ? $args['unique-key'] : '';
+$accordion_wrap_class     = '';
 $content_position_class   = '';
 $buttons_position_class   = '';
 
@@ -46,6 +47,10 @@ if ( $content_position && 'center' === $content_position ) {
 
 if ( $buttons_alignment && 'center' === $buttons_alignment ) {
 	$buttons_position_class .= ' justify-content-center';
+}
+
+if ( $section_title || $section_description ) {
+	$accordion_wrap_class .= ' mt-8 mt-xl-16';
 }
 
 if ( ! empty( $component_setting ) ) {
@@ -102,7 +107,7 @@ if ( ! empty( $component_setting ) ) {
 					<?php endif; ?>
 
 					<?php if ( $accordion_items ) : ?>
-						<div class="accordion mt-8 mt-xl-16" id="<?php echo esc_attr( $component_unique_class ); ?>">
+						<div class="accordion <?php echo esc_attr( $accordion_wrap_class ); ?>" id="<?php echo esc_attr( $component_unique_class ); ?>">
 							<?php foreach ( $accordion_items as $key => $item ) : ?>
 								<?php 
 									$accordion_item_button_class = '';

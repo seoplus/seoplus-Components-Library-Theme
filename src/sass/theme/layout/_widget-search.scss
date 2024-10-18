@@ -1,0 +1,22 @@
+@import "../base/general_variables";
+@import "../base/buttons-alt";
+
+
+.widget_search {
+
+	.wp-block-search {
+
+		&__label {
+			color: $dark;
+			font-weight: 700;
+			font-family: $font-family-monospace;
+		}
+
+		&__button {
+			@extend .btn-alt-secondary;
+
+			padding-left: 16px;
+			padding-right: 16px;
+		}
+	}
+}

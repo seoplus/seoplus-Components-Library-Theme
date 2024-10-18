@@ -24,6 +24,11 @@
 	height: auto;
 }
 
+.tooltip-img-md {
+	max-width: 600px;
+	height: auto;
+}
+
 .tooltip-inner {
 	max-width: 1000px;
 	color: #3c434a;
@@ -82,4 +87,14 @@
 
 .acf-reset-clone-styles > .acf-label ~ .acf-input {
 	padding: 0 !important;
+}
+
+.acf-hide-collapse-btns {
+	a.toggle-flex-fields {
+		display: none !important;
+
+		& ~ p {
+			display: none !important;
+		}
+	}
 }

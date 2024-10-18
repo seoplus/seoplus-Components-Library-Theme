@@ -93,7 +93,7 @@ $theme-colors: (
   "info" : $info,
   "inactive" : $inactive,
   "inactive-secondary": $inactive-secondary,
-  ) !default;
+) !default;
 
 /* Create Custom "Colour Matrix" to use within the bootstrap utility classes
 ----------------------------------------------------------------------------- */
@@ -472,3 +472,18 @@ $btn-alt-secondary-focus-border-color: $accent-secondary;
 $btn-alt-secondary-disabled-color: $inactive-secondary;
 $btn-alt-secondary-disabled-bg-color: transparent;
 $btn-alt-secondary-disabled-border-color: $inactive;
+
+
+// Form.
+$input-line-height: 2.1;
+$input-border-color: $inactive-secondary;
+$input-color: #000;
+$input-focus-box-shadow: none;
+$input-focus-border-color: $dark;
+
+// Card.
+$card-spacer-y: 24px;
+$card-spacer-x: 24px;
+$card-border-radius: 20px;
+$card-border-width: 0;
+$card-cap-bg: $light;

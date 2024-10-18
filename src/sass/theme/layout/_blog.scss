@@ -1,0 +1,33 @@
+.blog {
+
+	.pagination {
+		border-top: 2px solid rgb(14, 43, 92, 0.2);
+	}
+
+	.blog-sidebar-has-bg {
+		border: 1px solid $inactive;
+		background-color: #fff;
+		padding:20px 24px 24px 24px;
+		background-color: $light;
+		border-radius: 10px;
+	}
+
+	@include media-breakpoint-down(lg) {
+		.blog-items-wrap {
+			order: 1;
+		}
+
+		.blog-sidebar-wrap {
+			display: none !important;
+			margin-top: 40px;
+			order: 2;
+		}
+	}
+
+	.blog-has-sidebar-mobile {
+
+		.blog-sidebar-wrap {
+			display: block !important;
+		}
+	}
+}

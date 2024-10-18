@@ -1,0 +1,37 @@
+// Bootstrap Pagination.
+.pagination {
+
+	.page-item {
+		margin: 0 3px;
+
+		span,
+		a {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: 35px;
+			height: 35px;
+			border-radius: 4px;
+			font-size: 18px;
+			line-height: 1;
+		}
+
+		&:not(:first-child) .page-link {
+			margin-left: 4px;
+		}
+	}
+
+	.dots {
+		border: none;
+		width: initial;
+
+		&:hover {
+			background-color: initial;
+		}
+	}
+
+	.prev,
+	.next {
+		font-size: 16px;
+	}
+}
