@@ -8,13 +8,13 @@
 $acf_field          = ( isset( $args['acf-field'] ) ) ? $args['acf-field'] : '';
 $hero_content_type  = ( isset( $acf_field['hero_type'] ) ) ? $acf_field['hero_type'] : '';
 $hero_slider_slides = ( isset( $acf_field['hero_slider_slides'] ) ) ? $acf_field['hero_slider_slides'] : '';
-$hero_content       = ( isset( $acf_field['hero_content'] ) ) ? $acf_field['hero_content'] : '';
+$hero_content       = ( isset( $acf_field['content'] ) ) ? $acf_field['content'] : '';
 $extra_class        = ( isset( $args['class'] ) ) ? $args['class'] : '';
 $page_id            = ( isset( $args['page-id'] ) ) ? $args['page-id'] : '';
 $unique_key         = ( isset( $args['unique-key'] ) ) ? $args['unique-key'] : '';
 
 // ACF component settings.
-$component_setting = ( isset( $acf_field['additional_settings'] ) ) ? $acf_field['additional_settings'] : '';
+$component_setting = ( isset( $acf_field['additional_setting'] ) ) ? $acf_field['additional_setting'] : '';
 
 // Default variables.
 $component_extra_class  = '';
@@ -55,6 +55,7 @@ if ( ! empty( $component_setting ) ) {
 		id="<?php echo esc_attr( $component_extra_id ); ?>"
 		>
 		<div class="swiper-wrapper">
+
 			<?php foreach ( $hero_slider_slides as $key => $slide ) : ?>
 				<?php 
 					get_template_part( 

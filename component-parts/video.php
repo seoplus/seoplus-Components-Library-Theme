@@ -8,9 +8,10 @@
 $acf_field = ( isset( $args['acf-field'] ) ) ? $args['acf-field'] : '';
 
 // Video Content.
-$video_iframe     = ( isset( $acf_field['video_iframe'] ) ) ? $acf_field['video_iframe'] : '';
-$video_width      = ( isset( $acf_field['video_desktop_width'] ) ) ? $acf_field['video_desktop_width'] : '';
-$video_full_width = ( isset( $acf_field['video_desktop_full_width'] ) ) ? $acf_field['video_desktop_full_width'] : '';
+$video            = ( isset( $acf_field['video'] ) ) ? $acf_field['video'] : '';
+$video_iframe     = ( isset( $video['iframe'] ) ) ? $video['iframe'] : '';
+$video_width      = ( isset( $video['desktop_width'] ) ) ? $video['desktop_width'] : '';
+$video_full_width = ( isset( $video['desktop_full_width'] ) ) ? $video['desktop_full_width'] : '';
 
 $extra_class = ( isset( $args['class'] ) ) ? $args['class'] : '';
 $page_id     = ( isset( $args['page-id'] ) ) ? $args['page-id'] : '';

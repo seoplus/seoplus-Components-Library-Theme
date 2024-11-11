@@ -27,11 +27,12 @@ $image_video_secondary_link_url    = ( ! empty( $image_video_secondary_link ) ) 
 $image_video_secondary_link_target = ( ! empty( $image_video_secondary_link ) ) ? $image_video_secondary_link['target'] : '_self';
 
 // Image/Video.
-$image_video_content_type = ( isset( $acf_field['image_video_content_type'] ) ) ? $acf_field['image_video_content_type'] : '';
-$image_video_image        = ( isset( $acf_field['image_video_image'] ) ) ? $acf_field['image_video_image'] : '';
+$image_video_group        = ( isset( $acf_field['image_video'] ) ) ? $acf_field['image_video'] : '';
+$image_video_content_type = ( isset( $image_video_group['content_type'] ) ) ? $image_video_group['content_type'] : '';
+$image_video_image        = ( isset( $image_video_group['image'] ) ) ? $image_video_group['image'] : '';
 $image_video_image_url    = ( ! empty( $image_video_image ) ) ? $image_video_image['url'] : '';
 $image_video_image_alt    = ( ! empty( $image_video_image ) ) ? $image_video_image['alt'] : '';
-$image_video_video        = ( isset( $acf_field['image_video_video'] ) ) ? $acf_field['image_video_video'] : '';
+$image_video_video        = ( isset( $image_video_group['video'] ) ) ? $image_video_group['video'] : '';
 
 
 // Extra Classes.

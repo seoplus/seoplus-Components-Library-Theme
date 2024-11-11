@@ -14,4 +14,3 @@ $container = get_theme_mod( 'understrap_container_type' );
 <div class="<?php echo esc_attr( $container ); ?>">
 	Here should be your code.
 </div><!-- .container(-fluid) -->
-

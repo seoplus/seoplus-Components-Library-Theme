@@ -72,6 +72,7 @@ if ( ! function_exists( 'register_components_enqueue' ) ) :
 	}
 endif;
 
+
 if ( ! function_exists( 'register_header_enqueue' ) ) :
 	/**
 	 * Register Custom Footer Enqueue

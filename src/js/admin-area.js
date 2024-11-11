@@ -53,30 +53,61 @@ import 'bootstrap/js/dist/tooltip';
 
 
 		// Update Repeater Accordion Labels Text. 
-		function update_repeater_accordion_labels () {
-			var repeaterAccordion = $('.js-repeater-accordion-label');
+		/**
+		 * 
+		 * @param {*} repeaterClass - Class of the repeater element. 
+		 * @param {*} customText - Custom text format. Example: Slide {$count} - {$plain_text}. Where {$count} is the number of the slide and {$plain_text} is the default text of the label.
+		 * @returns void.
+		 */
+		function update_repeater_accordion_labels(repeaterClass, customText = '') {
+			var repeaterSlides = $(repeaterClass);
 
-			repeaterAccordion.each( function() {
-				var labels = $( this ).find( '.acf-fields > .acf-field-accordion' );
-				var count  = 1;
-
-				labels.each( function() {
-					var label = $(this).find( '.acf-accordion-title label' );
-
-					label.text( label.text() + ' #' + count );
-
-					count++;
-				} );
-
-			} );
+			// Check if repeaterClass is empty or the element doesn't exist.
+			if (!repeaterClass || repeaterSlides.length === 0) {
+				return;
+			}
+		
+			// Loop through each component.
+			repeaterSlides.each(function () {
+				var accordionItems = $(this).find('.acf-row');
+				var count = 1;
+		
+				// Loop through each accordion label.
+				accordionItems.each(function () {
+					var labels = $(this).find('.acf-accordion-title label');
+		
+					// Loop through each label.
+					labels.each(function () {
+						// Skip 'Team Member' labels
+						if ($(this).text() === 'Team Member') {
+							return;
+						}
+		
+						// Use the custom text format if provided.
+						if (customText) {
+							var plainText = $(this).text();
+							var newText = customText
+								.replace('{$plain_text}', plainText)
+								.replace('{$count}', count);
+							$(this).text(newText);
+						} else {
+							// Default text format if no custom text is provided
+							$(this).text($(this).text() + ' #' + count);
+						}
+		
+						count++;
+					});
+				});
+			});
 		}
+		
 
-		update_repeater_accordion_labels();
+		update_repeater_accordion_labels('.js-repeater-accordion-label');
+		update_repeater_accordion_labels('.js-repeater-hero-slider-label', 'Slide {$count} - {$plain_text}');
 
 
 		function formatOption(option) {
 
-			console.log('Test 1');
 			if (!option.id) {
 				return option.text;
 			}

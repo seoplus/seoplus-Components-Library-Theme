@@ -8,8 +8,10 @@
 $acf_field = ( isset( $args['acf-field'] ) ) ? $args['acf-field'] : '';
 
 $card_items          = ( isset( $acf_field['cards_items'] ) ) ? $acf_field['cards_items'] : '';
-$cards_layout        = ( isset( $acf_field['cards_layout'] ) ) ? $acf_field['cards_layout'] : '';
-$cards_cards_per_row = ( isset( $acf_field['cards_cards_per_row'] ) ) ? $acf_field['cards_cards_per_row'] : '';
+
+$cards_settings      = ( isset( $acf_field['cards_settings'] ) ) ? $acf_field['cards_settings'] : '';
+$cards_layout        = ( isset( $cards_settings['cards_layout'] ) ) ? $cards_settings['cards_layout'] : '';
+$cards_cards_per_row = ( isset( $cards_settings['cards_cards_per_row'] ) ) ? $cards_settings['cards_cards_per_row'] : '';
 
 $extra_class             = ( isset( $args['class'] ) ) ? $args['class'] : '';
 $page_id                 = ( isset( $args['page-id'] ) ) ? $args['page-id'] : '';

@@ -8,10 +8,11 @@
 $acf_field = ( isset( $args['acf-field'] ) ) ? $args['acf-field'] : '';
 
 $slider_items                 = ( isset( $acf_field['slider_testimonials_items'] ) ) ? $acf_field['slider_testimonials_items'] : '';
-$slider_items_type            = ( isset( $acf_field['slider_testimonials_type'] ) ) ? $acf_field['slider_testimonials_type'] : '';
-$slider_slides_number_desktop = ( isset( $acf_field['slider_testimonials_slides_number_desktop'] ) ) ? $acf_field['slider_testimonials_slides_number_desktop'] : '2';
-$slider_slides_number_tablet  = ( isset( $acf_field['slider_testimonials_slides_number_tablet'] ) ) ? $acf_field['slider_testimonials_slides_number_tablet'] : '2';
-$slider_slides_number_mobile  = ( isset( $acf_field['slider_testimonials_slides_number_mobile'] ) ) ? $acf_field['slider_testimonials_slides_number_mobile'] : '1';
+$slider_settings              = ( isset( $acf_field['slider_testimonials'] ) ) ? $acf_field['slider_testimonials'] : '';
+$slider_items_type            = ( isset( $slider_settings['type'] ) ) ? $slider_settings['type'] : '';
+$slider_slides_number_desktop = ( isset( $slider_settings['slides_number_desktop'] ) ) ? $slider_settings['slides_number_desktop'] : '2';
+$slider_slides_number_tablet  = ( isset( $slider_settings['slides_number_tablet'] ) ) ? $slider_settings['slides_number_tablet'] : '2';
+$slider_slides_number_mobile  = ( isset( $slider_settings['slides_number_mobile'] ) ) ? $slider_settings['slides_number_mobile'] : '1';
 
 $extra_class            = ( isset( $args['class'] ) ) ? $args['class'] : '';
 $page_id                = ( isset( $args['page-id'] ) ) ? $args['page-id'] : '';

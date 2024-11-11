@@ -8,9 +8,10 @@
 $acf_field = ( isset( $args['acf-field'] ) ) ? $args['acf-field'] : '';
 
 // Team Content.
-$team_members_per_row = ( isset( $acf_field['team_members_per_row'] ) ) ? $acf_field['team_members_per_row'] : '';
-$team_members_type    = ( isset( $acf_field['team_members_type'] ) ) ? $acf_field['team_members_type'] : '';
-$team_members_list    = ( isset( $acf_field['team_members_list'] ) ) ? $acf_field['team_members_list'] : '';
+$team_members         = ( isset( $acf_field['team_members'] ) ) ? $acf_field['team_members'] : '';
+$team_members_per_row = ( isset( $team_members['per_row'] ) ) ? $team_members['per_row'] : '';
+$team_members_type    = ( isset( $team_members['type'] ) ) ? $team_members['type'] : '';
+$team_members_list    = ( isset( $team_members['list'] ) ) ? $team_members['list'] : '';
 $default_image        = get_field( 'default_image', 'options' );
 
 // Extra Classes.

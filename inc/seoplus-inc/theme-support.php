@@ -1,16 +1,6 @@
 <?php
 
 /**
- * Load the child theme's text domain
- */
-function add_child_theme_textdomain() {
-	load_child_theme_textdomain( 'understrap-child', get_stylesheet_directory() . '/languages' );
-}
-add_action( 'after_setup_theme', 'add_child_theme_textdomain' );
-
-
-
-/**
  * Overrides the theme_mod to default to Bootstrap 5
  *
  * This function uses the `theme_mod_{$name}` hook and
@@ -25,26 +15,27 @@ function understrap_default_bootstrap_version( $current_mod ) {
 add_filter( 'theme_mod_understrap_bootstrap_version', 'understrap_default_bootstrap_version', 20 );
 
 
-
-/**
- * Loads javascript for showing customizer warning dialog.
- */
-function understrap_child_customize_controls_js() {
-	wp_enqueue_script(
-		'understrap_child_customizer',
-		get_stylesheet_directory_uri() . '/js/customizer-controls.js',
-		array( 'customize-preview' ),
-		'20130508',
-		true
-	);
+if ( function_exists( 'understrap_child_customize_controls_js' ) ) {
+	/**
+	 * Loads javascript for showing customizer warning dialog.
+	 */
+	function understrap_child_customize_controls_js() {
+		wp_enqueue_script(
+			'understrap_child_customizer',
+			get_stylesheet_directory_uri() . '/js/customizer-controls.js',
+			array( 'customize-preview' ),
+			'20130508',
+			true
+		);
+	}
 }
 add_action( 'customize_controls_enqueue_scripts', 'understrap_child_customize_controls_js' );
 
-/**
- * ACF Register Options Page.
- */
-if ( function_exists( 'acf_add_options_page' ) ) {
 
+if ( function_exists( 'acf_add_options_page' ) ) {
+	/**
+	 * ACF Register Options Page.
+	 */
 	acf_add_options_page(
 		array(
 			'page_title' => 'Theme General Settings',
@@ -78,7 +69,6 @@ if ( function_exists( 'acf_add_options_page' ) ) {
 			'parent_slug' => 'theme-general-settings',
 		)
 	);
-
 }
 
 
@@ -88,51 +78,58 @@ if ( function_exists( 'acf_add_options_page' ) ) {
 add_image_size( 'post-item', 600, 420, true );
 
 
-/**
- * Quote Length.
- *
- * @param [type] $length - length of the quote.
- * @return string.
- */
-function custom_excerpt_length( $length ) {
-	$quote_length = 32;
+if ( ! function_exists( 'custom_excerpt_length' ) ) {
+	/**
+	 * Quote Length.
+	 *
+	 * @param [type] $length - length of the quote.
+	 * @return string.
+	 */
+	function custom_excerpt_length( $length ) {
+		$quote_length = 32;
 
-	return $quote_length;
+		return $quote_length;
+	}
 }
 add_filter( 'excerpt_length', 'custom_excerpt_length' );
 
-/**
- * Deregister Default Widgets.
- *
- * @return void
- */
-function deregister_default_widgets() {
-	unregister_sidebar( 'right-sidebar' );
-	unregister_sidebar( 'left-sidebar' );
-	unregister_sidebar( 'hero' );
-	unregister_sidebar( 'herocanvas' );
-	unregister_sidebar( 'statichero' );
-	unregister_sidebar( 'footerfull' );
+
+if ( ! function_exists( 'deregister_default_widgets' ) ) {
+	/**
+	 * Deregister Default Widgets.
+	 *
+	 * @return void
+	 */
+	function deregister_default_widgets() {
+		unregister_sidebar( 'right-sidebar' );
+		unregister_sidebar( 'left-sidebar' );
+		unregister_sidebar( 'hero' );
+		unregister_sidebar( 'herocanvas' );
+		unregister_sidebar( 'statichero' );
+		unregister_sidebar( 'footerfull' );
+	}
 }
 add_action( 'widgets_init', 'deregister_default_widgets', 11 );
 
 
-/**
- * Register Custom Sidebar.
- *
- * @return void
- */
-function register_custom_sidebar() {
-	register_sidebar(
-		array(
-			'name'          => __( 'Blog Sidebar', 'understrap' ),
-			'id'            => 'blog-sidebar',
-			'before_widget' => '<div id="%1$s" class="widget %2$s">',
-			'after_widget'  => '</div>',
-			'before_title'  => '<h3 class="widget-title">',
-			'after_title'   => '</h3>',
-		)
-	);
+if ( ! function_exists( 'register_custom_sidebar' ) ) {
+	/**
+	 * Register Custom Sidebar.
+	 *
+	 * @return void
+	 */
+	function register_custom_sidebar() {
+		register_sidebar(
+			array(
+				'name'          => __( 'Blog Sidebar', 'understrap' ),
+				'id'            => 'blog-sidebar',
+				'before_widget' => '<div id="%1$s" class="widget %2$s">',
+				'after_widget'  => '</div>',
+				'before_title'  => '<h3 class="widget-title">',
+				'after_title'   => '</h3>',
+			)
+		);
+	}
 }
 add_action( 'widgets_init', 'register_custom_sidebar' );
 
@@ -154,5 +151,4 @@ if ( ! function_exists( 'understrap_all_excerpts_get_more_link' ) ) {
 		return $post_excerpt;
 	}
 }
-
 add_filter( 'wp_trim_excerpt', 'understrap_all_excerpts_get_more_link' );

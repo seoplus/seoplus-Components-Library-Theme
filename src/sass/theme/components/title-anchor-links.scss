@@ -17,10 +17,6 @@
 			break-inside: avoid;
 			width: 95%;
 			padding: 16px 0;
-
-			// &:not(:nth-child(2)):not(:first-child) {
-			// 	border-top: 1px solid rgba(14, 43, 92, 0.2);
-			// }
 		}
 
 		a {
@@ -74,10 +70,11 @@
 			display: none;
 		}
 	}
+
 	@include media-breakpoint-down(lg) {
 		&-list {
 			display: none;
-	
+
 			li {
 				width: 100%;
 			}

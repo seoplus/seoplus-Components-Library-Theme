@@ -7,10 +7,11 @@
 
 $acf_field = ( isset( $args['acf-field'] ) ) ? $args['acf-field'] : '';
 
-$tab_type               = ( isset( $acf_field['tab_type'] ) ) ? $acf_field['tab_type'] : '';
-$tab_nav_number_desktop = ( isset( $acf_field['tab_nav_number_desktop'] ) ) ? $acf_field['tab_nav_number_desktop'] : '3';
-$tab_nav_number_tablet  = ( isset( $acf_field['tab_nav_number_tablet'] ) ) ? $acf_field['tab_nav_number_tablet'] : '2';
-$tab_nav_number_mobile  = ( isset( $acf_field['tab_nav_number_mobile'] ) ) ? $acf_field['tab_nav_number_mobile'] : '1';
+$tab_settings           = ( isset( $acf_field['tab'] ) ) ? $acf_field['tab'] : '';
+$tab_type               = ( isset( $tab_settings['type'] ) ) ? $tab_settings['type'] : '';
+$tab_nav_number_desktop = ( isset( $tab_settings['nav_number_desktop'] ) ) ? $tab_settings['nav_number_desktop'] : '3';
+$tab_nav_number_tablet  = ( isset( $tab_settings['nav_number_tablet'] ) ) ? $tab_settings['nav_number_tablet'] : '2';
+$tab_nav_number_mobile  = ( isset( $tab_settings['nav_number_mobile'] ) ) ? $tab_settings['nav_number_mobile'] : '1';
 $tab_items              = ( isset( $acf_field['tab_items'] ) ) ? $acf_field['tab_items'] : '';
 
 $extra_class = ( isset( $args['class'] ) ) ? $args['class'] : '';

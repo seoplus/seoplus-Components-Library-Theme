@@ -7,9 +7,10 @@
 
 $acf_field             = ( isset( $args['acf-field'] ) ) ? $args['acf-field'] : '';
 $content_type          = ( isset( $acf_field['content_type'] ) ) ? $acf_field['content_type'] : '';
-$section_title_tag     = ( isset( $acf_field['title_tag'] ) ) ? $acf_field['title_tag'] : 'h2';
-$section_title         = ( isset( $acf_field['title'] ) ) ? $acf_field['title'] : '';
-$description           = ( isset( $acf_field['content'] ) ) ? $acf_field['content'] : '';
+$section_content       = ( isset( $acf_field['content'] ) ) ? $acf_field['content'] : '';
+$section_title_tag     = ( isset( $section_content['title_tag'] ) ) ? $section_content['title_tag'] : 'h2';
+$section_title         = ( isset( $section_content['title'] ) ) ? $section_content['title'] : '';
+$description           = ( isset( $section_content['content'] ) ) ? $section_content['content'] : '';
 $image                 = ( ! empty( $acf_field['image'] ) ) ? $acf_field['image'] : '';
 $primary_link          = ( isset( $acf_field['cta_button_primary'] ) ) ? $acf_field['cta_button_primary']['cta_button']['link'] : '';
 $primary_link_title    = ( ! empty( $primary_link ) ) ? $primary_link['title'] : '';
@@ -23,6 +24,7 @@ $form_shortcode        = ( isset( $acf_field['form_shortcode'] ) ) ? $acf_field[
 $extra_class           = ( isset( $args['class'] ) ) ? $args['class'] : '';
 $page_id               = ( isset( $args['page-id'] ) ) ? $args['page-id'] : '1';
 $unique_key            = ( isset( $args['unique-key'] ) ) ? $args['unique-key'] : '1';
+
 
 // ACF component settings.
 $component_setting = $acf_field['additional_settings'];
@@ -59,7 +61,6 @@ if ( ! empty( $component_setting ) ) {
 	// Component ID.
 	$component_extra_id = get_component_general_css_id( $component_setting );
 }
-
 ?>
 
 <?php if ( $acf_field ) : ?>
@@ -111,11 +112,11 @@ if ( ! empty( $component_setting ) ) {
 
 				<?php
 					// Content Type: Image.
-					if ( 'image' === $content_type && ! empty( $image ) ) :
+				if ( 'image' === $content_type && ! empty( $image ) ) :
 					?>
 					<div class="col-12 col-xl-6 order-0 order-xl-1 primary-hero-item-image-wrap">
 						<img 
-							src="<?php echo esc_url( $image['url']); ?>" 
+							src="<?php echo esc_url( $image['url'] ); ?>" 
 							alt="<?php echo esc_textarea( $image['alt'] ); ?>" 
 							class="w-100 h-auto"
 							>
@@ -124,11 +125,11 @@ if ( ! empty( $component_setting ) ) {
 
 				<?php
 					// Content Type: Image.
-					if ( 'form' === $content_type && ! empty( $form_shortcode ) ) :
+				if ( 'form' === $content_type && ! empty( $form_shortcode ) ) :
 					?>
 					<div class="col-12 col-xl-6 order-2 mt-2 mt-xl-0">
 						<div class="primary-hero-item-form-wrap py-5 px-8">
-							<?php echo do_shortcode( $form_shortcode ); ?>
+						<?php echo do_shortcode( $form_shortcode ); ?>
 						</div>
 					</div>
 				<?php endif; ?>

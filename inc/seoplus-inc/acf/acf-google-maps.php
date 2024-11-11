@@ -1,5 +1,10 @@
 <?php
-// Method 1: Filter.
+/**
+ * Add Google Maps API key to ACF Google Maps field.
+ *
+ * @param array $api Google Maps API key.
+ * @return array
+ */
 function my_acf_google_map_api( $api ){
 	$google_maps_api_key = get_field( 'google_maps_api_key', 'options' );
 
@@ -8,7 +13,9 @@ function my_acf_google_map_api( $api ){
 }
 add_filter( 'acf/fields/google_map/api', 'my_acf_google_map_api' );
 
-// Method 2: Setting.
+/**
+ * Add Google Maps API key to ACF Google Maps field.
+ */
 function my_acf_init() {
 	$google_maps_api_key = get_field( 'google_maps_api_key', 'options' );
 
