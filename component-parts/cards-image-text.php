@@ -96,7 +96,6 @@ if ( ! empty( $component_setting ) ) {
 	$component_extra_id = get_component_general_css_id( $component_setting );
 }
 ?>
-
 <?php if ( $acf_field ) : ?>
 	<div 
 		class="cards-image-text-wrap py-18 <?php echo esc_attr( $extra_class . ' ' . $component_class_list ); ?>" 
@@ -111,13 +110,50 @@ if ( ! empty( $component_setting ) ) {
 					<?php foreach ( $card_items as $key => $item ) : ?>
 
 						<?php 
-							$card_image     = ( ! empty( $item['image'] ) ) ? $item['image'] : get_field( 'default_image', 'options' );
-							$card_image_url = ( isset( $card_image['sizes'] ) ) ? $card_image['sizes']['post-item'] : '';
-							$card_image_alt = ( isset( $card_image ) ) ? $card_image['alt'] : '';
-							$card_title     = $item['title'] ?: 'Lorem ipsum dolor sit amet consectetur.';
-							$card_text      = $item['text'] ?: 'Lorem ipsum dolor sit amet consectetur. Etiam enim leo sem sit vehicula aliquam sed. Leo facilisi nunc vel risus. Ultrices elit diam non mattis. Ut pretium scelerisque pellentesque lorem diam aliquet vestibulum erat ipsum.';
-							$card_link      = $item['link'];
+							$card_type = ( ! empty( $item['type'] ) ) ? $item['type'] : '';
+
+							if ( 'Custom' === $card_type ) {
+								$card_image     = ( ! empty( $item['image'] ) ) ? $item['image'] : get_field( 'default_image', 'options' );
+								$card_image_url = ( isset( $card_image['sizes'] ) ) ? $card_image['sizes']['post-item'] : '';
+								$card_image_alt = ( isset( $card_image ) ) ? $card_image['alt'] : '';
+								$card_title_tag = ( isset( $item['title_tag'] ) ) ? $item['title_tag'] : 'h3';
+								$card_title     = $item['title'] ?: 'Lorem ipsum dolor sit amet consectetur.';
+								$card_text      = $item['text'] ?: 'Lorem ipsum dolor sit amet consectetur. Etiam enim leo sem sit vehicula aliquam sed. Leo facilisi nunc vel risus. Ultrices elit diam non mattis. Ut pretium scelerisque pellentesque lorem diam aliquet vestibulum erat ipsum.';
+								$card_link      = $item['link'];
+							} else if ( 'Service Post' === $card_type || 'Blog Post' === $card_type ) {
+
+								// Get Post ID.
+								if ( 'Service Post' === $card_type ) {
+									$post_id = $item['service_page'];
+								} elseif ( 'Blog Post' === $card_type  ) {
+									$post_id = $item['blog_post'];
+								}
+
+								$card_image_url = '';
+								$card_image_alt = '';
+								$card_title_tag = ( isset( $item['title_tag'] ) ) ? $item['title_tag'] : 'h3';
+								$card_title     = get_the_title( $post_id );
+								$card_text      = '';
+								$card_link      = array(
+									'title'  => $item['link_text'] ?: __( 'Ream More', 'understrap' ),
+									'url'    => get_permalink( $post_id ),
+									'target' => '_self',
+								);
+
+								// Get Excerpt.
+								$card_text  = get_the_excerpt( $post_id );
+								$card_text  = preg_replace( '/<a\b[^>]*>(.*?)<\/a>/i', '', $card_text );
+								$card_text  = str_replace( '[...]', '...', $card_text );
+								$card_text  = wp_strip_all_tags( $card_text );
+
+								if ( has_post_thumbnail( $post_id ) ) {
+									$thumbnail_id   = get_post_thumbnail_id( $post_id );
+									$card_image_url = wp_get_attachment_image_src( $thumbnail_id, 'post-item' )[0];
+									$card_image_alt = get_post_meta( $thumbnail_id, '_wp_attachment_image_alt', true );
+								}
+							}
 						?>
+
 						<div class="<?php echo esc_attr( $cards_layout_item_class ); ?> mt-8">
 							<div class="cards-image-text <?php echo esc_attr( $cards_item_class ); ?>">
 								<div class="cards-image-text-image">
@@ -129,9 +165,9 @@ if ( ! empty( $component_setting ) ) {
 
 								<div class="cards-image-text-content-wrap">
 									<?php if ( $card_title ) : ?>
-										<div class="cards-image-text-title mt-3 lh-1-2">
+										<<?php echo esc_attr( $card_title_tag ); ?> class="cards-image-text-title mt-3 lh-1-2">
 											<?php echo wp_kses( $card_title, true ); ?>
-										</div>
+										</<?php echo esc_attr( $card_title_tag ); ?>>
 									<?php endif; ?>
 
 									<?php if ( $card_text ) : ?>

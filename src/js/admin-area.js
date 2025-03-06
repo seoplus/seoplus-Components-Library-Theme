@@ -1,56 +1,81 @@
 import 'bootstrap/js/dist/tooltip';
 
-( function( $ ) {
-	$( document ).ready( () => {
+(function ($) {
+	$(document).ready(() => {
 		// Tooltip
-		$( document ).on( 'mouseover', '[data-bs-toggle="tooltip"]', function() {
-			$( this ).tooltip( { html: true } );
-			$( this ).tooltip( 'show' );
-		} );
+		$(document).on('mouseover', '[data-bs-toggle="tooltip"]', function () {
+			$(this).tooltip({ html: true });
+			$(this).tooltip('show');
+		});
 		// $( "[data-bs-toggle='tooltip']" ).tooltip( { html: true } );
 
 		// Admin Area. Get Footer Default Templates Code
-		$( '.js-fill-default-options' ).on( 'click', function() {
+		$('.js-fill-default-options').on('click', function () {
 			// eslint-disable-next-line
-			var footer_type = $( this ).data( 'template' );
-			var acf_fields_wrap = $( this ).parents( '.js-fill-default-options-wrap' );
+			var footer_type = $(this).data('template');
+			var acf_fields_wrap = $(this).parents('.js-fill-default-options-wrap');
 			var confirm_text = 'Your code will be replaced with the default one.\nConfirm your action.';
 			var error_text = 'Something went wrong. \nPlease, check the console or talk with the administrator.';
 
-			if ( ! footer_type ) {
+			if (!footer_type) {
 				return;
 			}
-			if ( confirm( confirm_text ) == false ) {
+			if (confirm(confirm_text) == false) {
 				return;
 			}
 
-			jQuery.ajax( {
-				url:   ajaxurl,
+			jQuery.ajax({
+				url: ajaxurl,
 				nonce: admin.nonce,
-				type:  'post',
-				data:  {
-					action:        'get_default_options_template',
+				type: 'post',
+				data: {
+					action: 'get_default_options_template',
 					'footer-type': footer_type,
 				},
-				success( response ) {
-					if ( response ) {
-						var acf_textarea = acf_fields_wrap.find( '.acf-input textarea' );
+				success(response) {
+					if (response) {
+						var acf_textarea = acf_fields_wrap.find('.acf-input textarea');
 
-						acf_textarea.val( response );
+						acf_textarea.val(response);
 					} else {
-						alert( error_text );
+						alert(error_text);
 					}
 				},
-				error( error ) {
-					console.log( 'Error' );
+				error(error) {
+					console.log('Error');
 				},
-			} );
-		} );
+			});
+		});
 
 		// Init CodeMirror.
-		// This is the default WP library that beautifies the textarea code.
-		// wp.codeEditor.initialize($('.js-code-textarea textarea'), cm_settings);
+		function initCodeMirror() {
+			if ( typeof wp !== 'undefined' && wp.codeEditor ) {
+				$('.js-code-textarea textarea').each(function () {
+					if ( !$(this).data('codemirror-initialized') ) {
+						wp.codeEditor.initialize(this, {
+							codemirror: {
+								lineNumbers: true,
+								mode:        'htmlmixed',
+								theme:       'default',
+							},
+						});
+						$(this).data('codemirror-initialized', true);
+					}
+				});
+			}
+		}
 
+		initCodeMirror();
+
+		// Reinitialize when a new flexible content layout is added
+		if ( typeof acf !== 'undefined' ) {
+			acf.addAction('append', function ($el) {
+				var $newTextarea = $el.find('.js-code-textarea textarea');
+				if ($newTextarea.length) {
+					initCodeMirror($newTextarea);
+				}
+			});
+		}
 
 		// Update Repeater Accordion Labels Text. 
 		/**
@@ -66,23 +91,23 @@ import 'bootstrap/js/dist/tooltip';
 			if (!repeaterClass || repeaterSlides.length === 0) {
 				return;
 			}
-		
+
 			// Loop through each component.
 			repeaterSlides.each(function () {
 				var accordionItems = $(this).find('.acf-row');
 				var count = 1;
-		
+
 				// Loop through each accordion label.
 				accordionItems.each(function () {
 					var labels = $(this).find('.acf-accordion-title label');
-		
+
 					// Loop through each label.
 					labels.each(function () {
 						// Skip 'Team Member' labels
 						if ($(this).text() === 'Team Member') {
 							return;
 						}
-		
+
 						// Use the custom text format if provided.
 						if (customText) {
 							var plainText = $(this).text();
@@ -94,13 +119,13 @@ import 'bootstrap/js/dist/tooltip';
 							// Default text format if no custom text is provided
 							$(this).text($(this).text() + ' #' + count);
 						}
-		
+
 						count++;
 					});
 				});
 			});
 		}
-		
+
 
 		update_repeater_accordion_labels('.js-repeater-accordion-label');
 		update_repeater_accordion_labels('.js-repeater-hero-slider-label', 'Slide {$count} - {$plain_text}');
@@ -112,10 +137,10 @@ import 'bootstrap/js/dist/tooltip';
 				return option.text;
 			}
 			var $option = $(option.element).data('html');
-			
+
 			return $($option);
 		}
-		
+
 		function formatSelection(option) {
 			//console.log('Test: ' + $(option.element).text() );
 
@@ -126,35 +151,35 @@ import 'bootstrap/js/dist/tooltip';
 		$('[data-name="sp_select_icon"] select').select2({
 			templateResult: formatOption,
 			templateSelection: formatSelection,
-			escapeMarkup: function(markup) {
+			escapeMarkup: function (markup) {
 				return markup;
 			}
 		});
 
-		if ( typeof acf !== 'undefined' ) {
+		if (typeof acf !== 'undefined') {
 
 			// Wysiwyg Block Height.
 			acf.add_action(
 				'wysiwyg_tinymce_init',
-				function( ed, id, mceInit , $field ) {
-		
+				function (ed, id, mceInit, $field) {
+
 					// Set height of wysiwyg on frontend.
 					var minHeight = 100;
-					var mceHeight = $( ed.iframeElement ).contents().find( 'html' ).height();
-		
-					if ( ( mceHeight < minHeight ) && mceHeight < 500 ) {
-						mceHeight = minHeight;
-					} 
+					var mceHeight = $(ed.iframeElement).contents().find('html').height();
 
-					if ( mceHeight > 600 ) {
+					if ((mceHeight < minHeight) && mceHeight < 500) {
+						mceHeight = minHeight;
+					}
+
+					if (mceHeight > 600) {
 						mceHeight = 600;
 					}
-		
-					$( ed.iframeElement ).css( 'height', mceHeight + 'px' );
-					$( ed.iframeElement ).css( 'min-height', 'initial' );
+
+					$(ed.iframeElement).css('height', mceHeight + 'px');
+					$(ed.iframeElement).css('min-height', 'initial');
 				}
 			);
 		}
-		
-	} );
-}( jQuery ) );
+
+	});
+}(jQuery));

@@ -9,7 +9,6 @@ $acf_field = ( isset( $args['acf-field'] ) ) ? $args['acf-field'] : '';
 
 // Image Content.
 $image_video             = ( isset( $acf_field['image_video_content_title_description'] ) ) ? $acf_field['image_video_content_title_description'] : '';
-$image_video_position    = ( isset( $acf_field['image_video_content_position'] ) ) ? $acf_field['image_video_content_position'] : '';
 $image_video_title       = ( isset( $image_video['title'] ) ) ? $image_video['title'] : '';
 $image_video_title_tag   = ( isset( $image_video['title_tag'] ) ) ? $image_video['title_tag'] : '';
 $image_video_description = ( isset( $image_video['description'] ) ) ? $image_video['description'] : '';
@@ -29,6 +28,7 @@ $image_video_secondary_link_target = ( ! empty( $image_video_secondary_link ) ) 
 // Image/Video.
 $image_video_group        = ( isset( $acf_field['image_video'] ) ) ? $acf_field['image_video'] : '';
 $image_video_content_type = ( isset( $image_video_group['content_type'] ) ) ? $image_video_group['content_type'] : '';
+$image_video_position     = ( isset( $image_video_group['content_position'] ) ) ? $image_video_group['content_position'] : '';
 $image_video_image        = ( isset( $image_video_group['image'] ) ) ? $image_video_group['image'] : '';
 $image_video_image_url    = ( ! empty( $image_video_image ) ) ? $image_video_image['url'] : '';
 $image_video_image_alt    = ( ! empty( $image_video_image ) ) ? $image_video_image['alt'] : '';

@@ -7,8 +7,9 @@
 
 $acf_field = ( isset( $args['acf-field'] ) ) ? $args['acf-field'] : '';
 
-$logo_grid_type   = ( isset( $acf_field['logo_grid_type'] ) ) ? $acf_field['logo_grid_type'] : '';
-$logo_grid_images = ( isset( $acf_field['logo_grid_images'] ) ) ? $acf_field['logo_grid_images'] : '';
+$logo_grid        = ( isset( $acf_field['logo_grid'] ) ) ? $acf_field['logo_grid'] : '';
+$logo_grid_type   = ( isset( $logo_grid['type'] ) ) ? $logo_grid['type'] : '';
+$logo_grid_images = ( isset( $logo_grid['images'] ) ) ? $logo_grid['images'] : '';
 
 $extra_class = ( isset( $args['class'] ) ) ? $args['class'] : '';
 $page_id     = ( isset( $args['page-id'] ) ) ? $args['page-id'] : '';

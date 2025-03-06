@@ -110,12 +110,26 @@ if ( ! empty( $component_setting ) ) {
 						<div class="accordion <?php echo esc_attr( $accordion_wrap_class ); ?>" id="<?php echo esc_attr( $component_unique_class ); ?>">
 							<?php foreach ( $accordion_items as $key => $item ) : ?>
 								<?php 
+									$accordion_item_type         = $item['type'] ?: '';
+									$accordion_item_title        = '';
+									$accordion_item_description  = '';
 									$accordion_item_button_class = '';
 									$accordion_item_body_class   = 'show';
+
 
 									if ( 0 !== $key ) {
 										$accordion_item_button_class = 'collapsed';
 										$accordion_item_body_class   = 'collapse';
+									}
+
+									if ( 'Custom' === $accordion_item_type ) {
+										$accordion_item_title       = $item['title'];
+										$accordion_item_description = $item['description'];
+									} else if ( 'FAQ Item' === $accordion_item_type ) {
+										$post_id                    = $item['faq_item'];
+										$post_item                  = get_post( $post_id );
+										$accordion_item_title       = get_the_title( $post_id );
+										$accordion_item_description = apply_filters( 'the_content', $post_item->post_content );
 									}
 								?>
 
@@ -129,7 +143,7 @@ if ( ! empty( $component_setting ) ) {
 											aria-expanded="false" 
 											aria-controls="<?php echo esc_attr( $component_unique_class . '-' . $key ); ?>"
 											>
-												<?php echo esc_textarea( $item['title'] ); ?>
+												<?php echo esc_textarea( $accordion_item_title ); ?>
 										</button>
 									</div>
 
@@ -139,7 +153,7 @@ if ( ! empty( $component_setting ) ) {
 										data-bs-parent="#<?php echo esc_attr( $component_unique_class ); ?>"
 										>
 										<div class="accordion-body">
-											<?php echo wp_kses( $item['description'], true ); ?>
+											<?php echo wp_kses( $accordion_item_description, true ); ?>
 										</div>
 									</div>
 								</div>
