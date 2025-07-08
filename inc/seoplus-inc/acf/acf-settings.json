@@ -18,7 +18,8 @@
                     "id": ""
                 },
                 "placement": "left",
-                "endpoint": 0
+                "endpoint": 0,
+                "selected": 0
             },
             {
                 "key": "field_63c05953b8036",
@@ -175,6 +176,27 @@
                 "endpoint": 0
             },
             {
+                "key": "field_67cf262f42658",
+                "label": "FAQ schema",
+                "name": "faq_schema",
+                "aria-label": "",
+                "type": "true_false",
+                "instructions": "Generate the FAQ schema for schema.org",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "message": "",
+                "default_value": 0,
+                "allow_in_bindings": 0,
+                "ui_on_text": "",
+                "ui_off_text": "",
+                "ui": 1
+            },
+            {
                 "key": "field_6643716986a84",
                 "label": "Accordion Items",
                 "name": "accordion_items",
@@ -216,6 +238,30 @@
                         "parent_repeater": "field_6643716986a84"
                     },
                     {
+                        "key": "field_67a22d00ab4f1",
+                        "label": "Type",
+                        "name": "type",
+                        "aria-label": "",
+                        "type": "button_group",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "choices": {
+                            "Custom": "Custom",
+                            "FAQ Item": "FAQ Item"
+                        },
+                        "default_value": "",
+                        "return_format": "value",
+                        "allow_null": 0,
+                        "layout": "horizontal",
+                        "parent_repeater": "field_6643716986a84"
+                    },
+                    {
                         "key": "field_664376bd14327",
                         "label": "Title",
                         "name": "title",
@@ -223,7 +269,15 @@
                         "type": "text",
                         "instructions": "",
                         "required": 0,
-                        "conditional_logic": 0,
+                        "conditional_logic": [
+                            [
+                                {
+                                    "field": "field_67a22d00ab4f1",
+                                    "operator": "==",
+                                    "value": "Custom"
+                                }
+                            ]
+                        ],
                         "wrapper": {
                             "width": "",
                             "class": "",
@@ -237,6 +291,33 @@
                         "parent_repeater": "field_6643716986a84"
                     },
                     {
+                        "key": "field_67a22ef62a21c",
+                        "label": "Title",
+                        "name": "",
+                        "aria-label": "",
+                        "type": "message",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": [
+                            [
+                                {
+                                    "field": "field_67a22d00ab4f1",
+                                    "operator": "==",
+                                    "value": "FAQ Item"
+                                }
+                            ]
+                        ],
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "message": "Uses the Title from the selected FAQ Post.",
+                        "new_lines": "wpautop",
+                        "esc_html": 0,
+                        "parent_repeater": "field_6643716986a84"
+                    },
+                    {
                         "key": "field_664376c514328",
                         "label": "Description",
                         "name": "description",
@@ -244,7 +325,15 @@
                         "type": "wysiwyg",
                         "instructions": "",
                         "required": 0,
-                        "conditional_logic": 0,
+                        "conditional_logic": [
+                            [
+                                {
+                                    "field": "field_67a22d00ab4f1",
+                                    "operator": "==",
+                                    "value": "Custom"
+                                }
+                            ]
+                        ],
                         "wrapper": {
                             "width": "",
                             "class": "",
@@ -255,6 +344,70 @@
                         "toolbar": "basic",
                         "media_upload": 0,
                         "delay": 0,
+                        "parent_repeater": "field_6643716986a84"
+                    },
+                    {
+                        "key": "field_67a22f212a21d",
+                        "label": "Description",
+                        "name": "",
+                        "aria-label": "",
+                        "type": "message",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": [
+                            [
+                                {
+                                    "field": "field_67a22d00ab4f1",
+                                    "operator": "==",
+                                    "value": "FAQ Item"
+                                }
+                            ]
+                        ],
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "message": "Uses the Content from the selected FAQ Post.",
+                        "new_lines": "wpautop",
+                        "esc_html": 0,
+                        "parent_repeater": "field_6643716986a84"
+                    },
+                    {
+                        "key": "field_67a22dfbab4f2",
+                        "label": "FAQ Item",
+                        "name": "faq_item",
+                        "aria-label": "",
+                        "type": "post_object",
+                        "instructions": "",
+                        "required": 1,
+                        "conditional_logic": [
+                            [
+                                {
+                                    "field": "field_67a22d00ab4f1",
+                                    "operator": "==",
+                                    "value": "FAQ Item"
+                                }
+                            ]
+                        ],
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "post_type": [
+                            "faq"
+                        ],
+                        "post_status": [
+                            "publish"
+                        ],
+                        "taxonomy": "",
+                        "return_format": "id",
+                        "multiple": 0,
+                        "allow_null": 0,
+                        "bidirectional": 0,
+                        "ui": 1,
+                        "bidirectional_target": [],
                         "parent_repeater": "field_6643716986a84"
                     }
                 ]
@@ -332,7 +485,8 @@
                     "id": ""
                 },
                 "placement": "top",
-                "endpoint": 0
+                "endpoint": 0,
+                "selected": 0
             },
             {
                 "key": "field_6643716986a92",
@@ -365,6 +519,28 @@
                     "field_63d2afe429fc9"
                 ],
                 "display": "group",
+                "layout": "block",
+                "prefix_label": 0,
+                "prefix_name": 0
+            },
+            {
+                "key": "field_686c12b061f86",
+                "label": "",
+                "name": "css_class_default",
+                "aria-label": "",
+                "type": "clone",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "clone": [
+                    "group_686c008bd6bd5"
+                ],
+                "display": "seamless",
                 "layout": "block",
                 "prefix_label": 0,
                 "prefix_name": 0
@@ -555,6 +731,27 @@
                         "return_format": "value",
                         "allow_null": 0,
                         "layout": "horizontal"
+                    },
+                    {
+                        "key": "field_68682a63d1fe9",
+                        "label": "Equal Height",
+                        "name": "cards_equal_height",
+                        "aria-label": "",
+                        "type": "true_false",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "message": "",
+                        "default_value": 1,
+                        "allow_in_bindings": 0,
+                        "ui_on_text": "",
+                        "ui_off_text": "",
+                        "ui": 1
                     }
                 ]
             },
@@ -618,6 +815,162 @@
                         "parent_repeater": "field_666c8a8601f0d"
                     },
                     {
+                        "key": "field_6867f71128587",
+                        "label": "Column Settings",
+                        "name": "",
+                        "aria-label": "",
+                        "type": "tab",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "placement": "top",
+                        "endpoint": 0,
+                        "selected": 0,
+                        "parent_repeater": "field_666c8a8601f0d"
+                    },
+                    {
+                        "key": "field_67a10173ffcae",
+                        "label": "Type",
+                        "name": "type",
+                        "aria-label": "",
+                        "type": "button_group",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "choices": {
+                            "Custom": "Custom",
+                            "Service Post": "Service Post",
+                            "Blog Post": "Blog Post",
+                            "CPT Post": "CPT Post"
+                        },
+                        "default_value": "",
+                        "return_format": "value",
+                        "allow_null": 0,
+                        "allow_in_bindings": 1,
+                        "layout": "horizontal",
+                        "parent_repeater": "field_666c8a8601f0d"
+                    },
+                    {
+                        "key": "field_67a107b4b6df3",
+                        "label": "Service Page",
+                        "name": "service_page",
+                        "aria-label": "",
+                        "type": "post_object",
+                        "instructions": "",
+                        "required": 1,
+                        "conditional_logic": [
+                            [
+                                {
+                                    "field": "field_67a10173ffcae",
+                                    "operator": "==",
+                                    "value": "Service Post"
+                                }
+                            ]
+                        ],
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "post_type": [
+                            "services"
+                        ],
+                        "post_status": [
+                            "publish"
+                        ],
+                        "taxonomy": "",
+                        "return_format": "id",
+                        "multiple": 0,
+                        "allow_null": 0,
+                        "bidirectional": 0,
+                        "ui": 1,
+                        "bidirectional_target": [],
+                        "parent_repeater": "field_666c8a8601f0d"
+                    },
+                    {
+                        "key": "field_67a107f1b6df4",
+                        "label": "Blog Post",
+                        "name": "blog_post",
+                        "aria-label": "",
+                        "type": "post_object",
+                        "instructions": "",
+                        "required": 1,
+                        "conditional_logic": [
+                            [
+                                {
+                                    "field": "field_67a10173ffcae",
+                                    "operator": "==",
+                                    "value": "Blog Post"
+                                }
+                            ]
+                        ],
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "post_type": [
+                            "post"
+                        ],
+                        "post_status": [
+                            "publish"
+                        ],
+                        "taxonomy": "",
+                        "return_format": "id",
+                        "multiple": 0,
+                        "allow_null": 0,
+                        "bidirectional": 0,
+                        "ui": 1,
+                        "bidirectional_target": [],
+                        "parent_repeater": "field_666c8a8601f0d"
+                    },
+                    {
+                        "key": "field_68682f32f3e8d",
+                        "label": "CPT Post",
+                        "name": "cpt_post",
+                        "aria-label": "",
+                        "type": "post_object",
+                        "instructions": "",
+                        "required": 1,
+                        "conditional_logic": [
+                            [
+                                {
+                                    "field": "field_67a10173ffcae",
+                                    "operator": "==",
+                                    "value": "CPT Post"
+                                }
+                            ]
+                        ],
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "post_type": "",
+                        "post_status": [
+                            "publish"
+                        ],
+                        "taxonomy": "",
+                        "return_format": "id",
+                        "multiple": 0,
+                        "allow_null": 0,
+                        "allow_in_bindings": 1,
+                        "bidirectional": 0,
+                        "ui": 1,
+                        "bidirectional_target": [],
+                        "parent_repeater": "field_666c8a8601f0d"
+                    },
+                    {
                         "key": "field_666c92468cdba",
                         "label": "Image",
                         "name": "image",
@@ -625,7 +978,15 @@
                         "type": "image",
                         "instructions": "Recommendation: choose images with the same size.",
                         "required": 0,
-                        "conditional_logic": 0,
+                        "conditional_logic": [
+                            [
+                                {
+                                    "field": "field_67a10173ffcae",
+                                    "operator": "==",
+                                    "value": "Custom"
+                                }
+                            ]
+                        ],
                         "wrapper": {
                             "width": "",
                             "class": "",
@@ -641,7 +1002,119 @@
                         "max_height": "",
                         "max_size": "",
                         "mime_types": "",
+                        "allow_in_bindings": 1,
                         "preview_size": "thumbnail",
+                        "parent_repeater": "field_666c8a8601f0d"
+                    },
+                    {
+                        "key": "field_67a1031eac545",
+                        "label": "Image",
+                        "name": "",
+                        "aria-label": "",
+                        "type": "message",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": [
+                            [
+                                {
+                                    "field": "field_67a10173ffcae",
+                                    "operator": "==",
+                                    "value": "Service Post"
+                                }
+                            ]
+                        ],
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "message": "The image will be taken from the Service Post page.",
+                        "new_lines": "wpautop",
+                        "esc_html": 0,
+                        "parent_repeater": "field_666c8a8601f0d"
+                    },
+                    {
+                        "key": "field_67a103a8ac546",
+                        "label": "Image",
+                        "name": "",
+                        "aria-label": "",
+                        "type": "message",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": [
+                            [
+                                {
+                                    "field": "field_67a10173ffcae",
+                                    "operator": "==",
+                                    "value": "Blog Post"
+                                }
+                            ]
+                        ],
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "message": "The image will be taken from the Blog Post page.",
+                        "new_lines": "wpautop",
+                        "esc_html": 0,
+                        "parent_repeater": "field_666c8a8601f0d"
+                    },
+                    {
+                        "key": "field_6868301e13973",
+                        "label": "Image",
+                        "name": "",
+                        "aria-label": "",
+                        "type": "message",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": [
+                            [
+                                {
+                                    "field": "field_67a10173ffcae",
+                                    "operator": "==",
+                                    "value": "Blog Post"
+                                }
+                            ]
+                        ],
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "message": "The image will be taken from the Custom Post Type post.",
+                        "new_lines": "wpautop",
+                        "esc_html": 0,
+                        "parent_repeater": "field_666c8a8601f0d"
+                    },
+                    {
+                        "key": "field_67a0f6773125a",
+                        "label": "Title Tag",
+                        "name": "title_tag",
+                        "aria-label": "",
+                        "type": "select",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "choices": {
+                            "h1": "H1",
+                            "h2": "H2",
+                            "h3": "H3",
+                            "h4": "H4",
+                            "div": "No tag"
+                        },
+                        "default_value": "h3",
+                        "return_format": "value",
+                        "multiple": 0,
+                        "allow_null": 0,
+                        "ui": 0,
+                        "ajax": 0,
+                        "placeholder": "",
                         "parent_repeater": "field_666c8a8601f0d"
                     },
                     {
@@ -652,7 +1125,15 @@
                         "type": "text",
                         "instructions": "",
                         "required": 0,
-                        "conditional_logic": 0,
+                        "conditional_logic": [
+                            [
+                                {
+                                    "field": "field_67a10173ffcae",
+                                    "operator": "==",
+                                    "value": "Custom"
+                                }
+                            ]
+                        ],
                         "wrapper": {
                             "width": "",
                             "class": "",
@@ -666,6 +1147,87 @@
                         "parent_repeater": "field_666c8a8601f0d"
                     },
                     {
+                        "key": "field_67a103ecac547",
+                        "label": "Title",
+                        "name": "",
+                        "aria-label": "",
+                        "type": "message",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": [
+                            [
+                                {
+                                    "field": "field_67a10173ffcae",
+                                    "operator": "==",
+                                    "value": "Service Post"
+                                }
+                            ]
+                        ],
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "message": "Uses the Title from the selected Service Post.",
+                        "new_lines": "wpautop",
+                        "esc_html": 0,
+                        "parent_repeater": "field_666c8a8601f0d"
+                    },
+                    {
+                        "key": "field_67a10474ac548",
+                        "label": "Title",
+                        "name": "",
+                        "aria-label": "",
+                        "type": "message",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": [
+                            [
+                                {
+                                    "field": "field_67a10173ffcae",
+                                    "operator": "==",
+                                    "value": "Blog Post"
+                                }
+                            ]
+                        ],
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "message": "Uses the Title from the selected Blog Post.",
+                        "new_lines": "wpautop",
+                        "esc_html": 0,
+                        "parent_repeater": "field_666c8a8601f0d"
+                    },
+                    {
+                        "key": "field_6868305313974",
+                        "label": "Title",
+                        "name": "",
+                        "aria-label": "",
+                        "type": "message",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": [
+                            [
+                                {
+                                    "field": "field_67a10173ffcae",
+                                    "operator": "==",
+                                    "value": "CPT Post"
+                                }
+                            ]
+                        ],
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "message": "Uses the Title from the selected Custom Post Type post.",
+                        "new_lines": "wpautop",
+                        "esc_html": 0,
+                        "parent_repeater": "field_666c8a8601f0d"
+                    },
+                    {
                         "key": "field_666c925c8cdbc",
                         "label": "Text",
                         "name": "text",
@@ -673,7 +1235,15 @@
                         "type": "textarea",
                         "instructions": "",
                         "required": 0,
-                        "conditional_logic": 0,
+                        "conditional_logic": [
+                            [
+                                {
+                                    "field": "field_67a10173ffcae",
+                                    "operator": "==",
+                                    "value": "Custom"
+                                }
+                            ]
+                        ],
                         "wrapper": {
                             "width": "",
                             "class": "",
@@ -687,11 +1257,146 @@
                         "parent_repeater": "field_666c8a8601f0d"
                     },
                     {
+                        "key": "field_67a104d3ac549",
+                        "label": "Text",
+                        "name": "",
+                        "aria-label": "",
+                        "type": "message",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": [
+                            [
+                                {
+                                    "field": "field_67a10173ffcae",
+                                    "operator": "==",
+                                    "value": "Service Post"
+                                }
+                            ]
+                        ],
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "message": "Uses the Excerpt field from the selected Service Post. If empty, text is auto-generated from the page content.",
+                        "new_lines": "wpautop",
+                        "esc_html": 0,
+                        "parent_repeater": "field_666c8a8601f0d"
+                    },
+                    {
+                        "key": "field_67a105d2ac54a",
+                        "label": "Text",
+                        "name": "",
+                        "aria-label": "",
+                        "type": "message",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": [
+                            [
+                                {
+                                    "field": "field_67a10173ffcae",
+                                    "operator": "==",
+                                    "value": "Blog Post"
+                                }
+                            ]
+                        ],
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "message": "Uses the Excerpt field from the selected Blog Post. If empty, text is auto-generated from the page content.",
+                        "new_lines": "wpautop",
+                        "esc_html": 0,
+                        "parent_repeater": "field_666c8a8601f0d"
+                    },
+                    {
+                        "key": "field_6868308a13975",
+                        "label": "Text",
+                        "name": "",
+                        "aria-label": "",
+                        "type": "message",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": [
+                            [
+                                {
+                                    "field": "field_67a10173ffcae",
+                                    "operator": "==",
+                                    "value": "CPT Post"
+                                }
+                            ]
+                        ],
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "message": "Uses the Excerpt field from the selected Custom Post Type post. If empty, text is auto-generated from the page content.",
+                        "new_lines": "wpautop",
+                        "esc_html": 0,
+                        "parent_repeater": "field_666c8a8601f0d"
+                    },
+                    {
                         "key": "field_666c92758cdbd",
                         "label": "Link",
                         "name": "link",
                         "aria-label": "",
                         "type": "link",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": [
+                            [
+                                {
+                                    "field": "field_67a10173ffcae",
+                                    "operator": "==",
+                                    "value": "Custom"
+                                }
+                            ]
+                        ],
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "return_format": "array",
+                        "parent_repeater": "field_666c8a8601f0d"
+                    },
+                    {
+                        "key": "field_67a10680ac54b",
+                        "label": "Link Text",
+                        "name": "link_text",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": [
+                            [
+                                {
+                                    "field": "field_67a10173ffcae",
+                                    "operator": "!=",
+                                    "value": "Custom"
+                                }
+                            ]
+                        ],
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "placeholder": "Read More",
+                        "prepend": "",
+                        "append": "",
+                        "parent_repeater": "field_666c8a8601f0d"
+                    },
+                    {
+                        "key": "field_6867f74028588",
+                        "label": "Column Layout Settings",
+                        "name": "",
+                        "aria-label": "",
+                        "type": "tab",
                         "instructions": "",
                         "required": 0,
                         "conditional_logic": 0,
@@ -700,7 +1405,34 @@
                             "class": "",
                             "id": ""
                         },
-                        "return_format": "array",
+                        "placement": "top",
+                        "endpoint": 0,
+                        "selected": 0,
+                        "parent_repeater": "field_666c8a8601f0d"
+                    },
+                    {
+                        "key": "field_6867f7e23fe31",
+                        "label": "&nbsp;",
+                        "name": "column_additional_settings",
+                        "aria-label": "",
+                        "type": "clone",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "acf-column-image-text-additional-settings",
+                            "id": ""
+                        },
+                        "clone": [
+                            "field_63d2af31c1fb2",
+                            "field_63d2af51c1fb3",
+                            "field_63d2afe429fc9"
+                        ],
+                        "display": "group",
+                        "layout": "block",
+                        "prefix_label": 0,
+                        "prefix_name": 0,
                         "parent_repeater": "field_666c8a8601f0d"
                     }
                 ]
@@ -738,7 +1470,8 @@
                     "id": ""
                 },
                 "placement": "top",
-                "endpoint": 0
+                "endpoint": 0,
+                "selected": 0
             },
             {
                 "key": "field_666c8a8601f14",
@@ -771,6 +1504,28 @@
                     "field_63d2afe429fc9"
                 ],
                 "display": "group",
+                "layout": "block",
+                "prefix_label": 0,
+                "prefix_name": 0
+            },
+            {
+                "key": "field_686c16b605fb8",
+                "label": "",
+                "name": "css_class_default",
+                "aria-label": "",
+                "type": "clone",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "clone": [
+                    "group_686c008bd6bd5"
+                ],
+                "display": "seamless",
                 "layout": "block",
                 "prefix_label": 0,
                 "prefix_name": 0
@@ -814,7 +1569,8 @@
                     "id": ""
                 },
                 "placement": "left",
-                "endpoint": 0
+                "endpoint": 0,
+                "selected": 0
             },
             {
                 "key": "field_65f323e2b4a0b",
@@ -851,7 +1607,8 @@
                     "id": ""
                 },
                 "placement": "left",
-                "endpoint": 0
+                "endpoint": 0,
+                "selected": 0
             },
             {
                 "key": "field_63efd6a361d66",
@@ -1071,7 +1828,8 @@
                     "id": ""
                 },
                 "placement": "left",
-                "endpoint": 0
+                "endpoint": 0,
+                "selected": 0
             },
             {
                 "key": "field_63d2b0ecec2c1",
@@ -1472,7 +2230,8 @@
                     "id": ""
                 },
                 "placement": "left",
-                "endpoint": 0
+                "endpoint": 0,
+                "selected": 0
             },
             {
                 "key": "field_63ee6537f8d73",
@@ -1521,7 +2280,8 @@
                     "id": ""
                 },
                 "placement": "left",
-                "endpoint": 0
+                "endpoint": 0,
+                "selected": 0
             },
             {
                 "key": "field_6402492205c1e",
@@ -1558,7 +2318,8 @@
                     "id": ""
                 },
                 "placement": "left",
-                "endpoint": 0
+                "endpoint": 0,
+                "selected": 0
             },
             {
                 "key": "field_63d2a9a60f606",
@@ -1787,7 +2548,8 @@
                     "id": ""
                 },
                 "placement": "left",
-                "endpoint": 0
+                "endpoint": 0,
+                "selected": 0
             },
             {
                 "key": "field_63d2bafe02aae",
@@ -1952,7 +2714,8 @@
                     "id": ""
                 },
                 "placement": "left",
-                "endpoint": 0
+                "endpoint": 0,
+                "selected": 0
             },
             {
                 "key": "field_63d2ab3cd8615",
@@ -2001,7 +2764,8 @@
                     "id": ""
                 },
                 "placement": "left",
-                "endpoint": 0
+                "endpoint": 0,
+                "selected": 0
             },
             {
                 "key": "field_63d2af51c1fb3",
@@ -2042,6 +2806,51 @@
                 "prepend": "",
                 "append": "",
                 "maxlength": ""
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "options_page",
+                    "operator": "==",
+                    "value": "theme-general-settings"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": false,
+        "description": "",
+        "show_in_rest": 0
+    },
+    {
+        "key": "group_686c008bd6bd5",
+        "title": "Component: Default CSS Class",
+        "fields": [
+            {
+                "key": "field_686c008bd8f90",
+                "label": "Default CSS Class",
+                "name": "css_class_default",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "acf-field-hidden-1",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "allow_in_bindings": 1,
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
             }
         ],
         "location": [
@@ -2462,7 +3271,8 @@
                     "id": ""
                 },
                 "placement": "top",
-                "endpoint": 0
+                "endpoint": 0,
+                "selected": 0
             },
             {
                 "key": "field_667ebab0e412d",
@@ -2753,7 +3563,8 @@
                     "id": ""
                 },
                 "placement": "top",
-                "endpoint": 0
+                "endpoint": 0,
+                "selected": 0
             },
             {
                 "key": "field_667ebab0e415b",
@@ -2786,6 +3597,28 @@
                     "field_63d2afe429fc9"
                 ],
                 "display": "group",
+                "layout": "block",
+                "prefix_label": 0,
+                "prefix_name": 0
+            },
+            {
+                "key": "field_686c1879d2e97",
+                "label": "",
+                "name": "css_class_default",
+                "aria-label": "",
+                "type": "clone",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "clone": [
+                    "group_686c008bd6bd5"
+                ],
+                "display": "seamless",
                 "layout": "block",
                 "prefix_label": 0,
                 "prefix_name": 0
@@ -2970,9 +3803,32 @@
                     "field_65f323e2b4a0b",
                     "field_63d2af31c1fb2",
                     "field_63d2af51c1fb3",
-                    "field_63d2afe429fc9"
+                    "field_63d2afe429fc9",
+                    "field_686bcfc349ffc"
                 ],
                 "display": "group",
+                "layout": "block",
+                "prefix_label": 0,
+                "prefix_name": 0
+            },
+            {
+                "key": "field_686bfa31728c5",
+                "label": "",
+                "name": "css_class_default",
+                "aria-label": "",
+                "type": "clone",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "clone": [
+                    "group_686c008bd6bd5"
+                ],
+                "display": "seamless",
                 "layout": "block",
                 "prefix_label": 0,
                 "prefix_name": 0
@@ -2984,6 +3840,170 @@
                     "param": "post_type",
                     "operator": "==",
                     "value": "page"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": false,
+        "description": "",
+        "show_in_rest": 0
+    },
+    {
+        "key": "group_6797cd206079b",
+        "title": "Component: HTML Code",
+        "fields": [
+            {
+                "key": "field_6797cd206267f",
+                "label": "Section Settings",
+                "name": "",
+                "aria-label": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0,
+                "selected": 0
+            },
+            {
+                "key": "field_6797cd2062691",
+                "label": "Code Settings",
+                "name": "",
+                "aria-label": "",
+                "type": "accordion",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "open": 1,
+                "multi_expand": 1,
+                "endpoint": 0
+            },
+            {
+                "key": "field_6797cd2062695",
+                "label": "Code",
+                "name": "html_code",
+                "aria-label": "",
+                "type": "textarea",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "js-code-textarea",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "rows": "",
+                "placeholder": "",
+                "new_lines": ""
+            },
+            {
+                "key": "field_6797cd2062698",
+                "label": "",
+                "name": "",
+                "aria-label": "",
+                "type": "accordion",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "open": 0,
+                "multi_expand": 0,
+                "endpoint": 1
+            },
+            {
+                "key": "field_6797cd206269c",
+                "label": "Layout Settings",
+                "name": "",
+                "aria-label": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0,
+                "selected": 0
+            },
+            {
+                "key": "field_6797cd20626a0",
+                "label": "",
+                "name": "additional_settings",
+                "aria-label": "",
+                "type": "clone",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "clone": [
+                    "field_65f32338673fd",
+                    "field_65f323e2b4a0b",
+                    "field_63d2af31c1fb2",
+                    "field_63d2af51c1fb3",
+                    "field_63d2afe429fc9"
+                ],
+                "display": "group",
+                "layout": "block",
+                "prefix_label": 0,
+                "prefix_name": 0
+            },
+            {
+                "key": "field_686c1bc294055",
+                "label": "",
+                "name": "css_class_default",
+                "aria-label": "",
+                "type": "clone",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "clone": [
+                    "group_686c008bd6bd5"
+                ],
+                "display": "seamless",
+                "layout": "block",
+                "prefix_label": 0,
+                "prefix_name": 0
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "post"
                 }
             ]
         ],
@@ -3016,7 +4036,8 @@
                     "id": ""
                 },
                 "placement": "top",
-                "endpoint": 0
+                "endpoint": 0,
+                "selected": 0
             },
             {
                 "key": "field_6674784e5b001",
@@ -3301,7 +4322,8 @@
                     "id": ""
                 },
                 "placement": "top",
-                "endpoint": 0
+                "endpoint": 0,
+                "selected": 0
             },
             {
                 "key": "field_6674784e5b028",
@@ -3334,6 +4356,28 @@
                     "field_63d2afe429fc9"
                 ],
                 "display": "group",
+                "layout": "block",
+                "prefix_label": 0,
+                "prefix_name": 0
+            },
+            {
+                "key": "field_686c17d043a63",
+                "label": "",
+                "name": "css_class_default",
+                "aria-label": "",
+                "type": "clone",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "clone": [
+                    "group_686c008bd6bd5"
+                ],
+                "display": "seamless",
                 "layout": "block",
                 "prefix_label": 0,
                 "prefix_name": 0
@@ -3596,6 +4640,28 @@
                     "field_63d2afe429fc9"
                 ],
                 "display": "group",
+                "layout": "block",
+                "prefix_label": 0,
+                "prefix_name": 0
+            },
+            {
+                "key": "field_686c1a6375743",
+                "label": "",
+                "name": "css_class_default",
+                "aria-label": "",
+                "type": "clone",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "clone": [
+                    "group_686c008bd6bd5"
+                ],
+                "display": "seamless",
                 "layout": "block",
                 "prefix_label": 0,
                 "prefix_name": 0
@@ -4142,6 +5208,28 @@
                 "layout": "block",
                 "prefix_label": 0,
                 "prefix_name": 0
+            },
+            {
+                "key": "field_686c1acbb5449",
+                "label": "",
+                "name": "css_class_default",
+                "aria-label": "",
+                "type": "clone",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "clone": [
+                    "group_686c008bd6bd5"
+                ],
+                "display": "seamless",
+                "layout": "block",
+                "prefix_label": 0,
+                "prefix_name": 0
             }
         ],
         "location": [
@@ -4150,6 +5238,241 @@
                     "param": "post_type",
                     "operator": "==",
                     "value": "page"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": false,
+        "description": "",
+        "show_in_rest": 0
+    },
+    {
+        "key": "group_6797a4fb424cb",
+        "title": "Component: Shortcode",
+        "fields": [
+            {
+                "key": "field_6797a4fb44d3c",
+                "label": "Section Settings",
+                "name": "",
+                "aria-label": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0,
+                "selected": 0
+            },
+            {
+                "key": "field_6797a4fb44d41",
+                "label": "Section Settings",
+                "name": "",
+                "aria-label": "",
+                "type": "accordion",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "open": 1,
+                "multi_expand": 1,
+                "endpoint": 0
+            },
+            {
+                "key": "field_6797a4fb44d45",
+                "label": "Title Description",
+                "name": "section_title_description",
+                "aria-label": "",
+                "type": "clone",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "clone": [
+                    "group_664371d25b3a0"
+                ],
+                "display": "group",
+                "layout": "row",
+                "prefix_label": 0,
+                "prefix_name": 1
+            },
+            {
+                "key": "field_6797a4fb44d49",
+                "label": "CTA Buttons",
+                "name": "section_cta_buttons",
+                "aria-label": "",
+                "type": "clone",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "clone": [
+                    "group_6643799ba513e"
+                ],
+                "display": "group",
+                "layout": "row",
+                "prefix_label": 0,
+                "prefix_name": 1
+            },
+            {
+                "key": "field_6797a5cf1ce28",
+                "label": "Shortcode Settings",
+                "name": "",
+                "aria-label": "",
+                "type": "accordion",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "open": 1,
+                "multi_expand": 1,
+                "endpoint": 0
+            },
+            {
+                "key": "field_6797a69c1ce29",
+                "label": "Shortcode",
+                "name": "shortcode",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Example: [gravityform id=\"1\" title=\"false\"]",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_6797a4fb44d4c",
+                "label": "",
+                "name": "",
+                "aria-label": "",
+                "type": "accordion",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "open": 0,
+                "multi_expand": 0,
+                "endpoint": 1
+            },
+            {
+                "key": "field_6797a4fb44d50",
+                "label": "Layout Settings",
+                "name": "",
+                "aria-label": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0,
+                "selected": 0
+            },
+            {
+                "key": "field_6797a4fb44d54",
+                "label": "",
+                "name": "additional_settings",
+                "aria-label": "",
+                "type": "clone",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "clone": [
+                    "field_65f32338673fd",
+                    "field_65f323e2b4a0b",
+                    "field_63d2b06fec2bc",
+                    "field_63efd6a361d66",
+                    "field_63d2b07fec2be",
+                    "field_63d2b0d3ec2c0",
+                    "field_63d2b0ecec2c1",
+                    "field_63d2b7032b422",
+                    "field_63d2a9940f605",
+                    "field_63d2a9a60f606",
+                    "field_63d2aab68524b",
+                    "field_63d2af31c1fb2",
+                    "field_63d2af51c1fb3",
+                    "field_63d2afe429fc9"
+                ],
+                "display": "group",
+                "layout": "block",
+                "prefix_label": 0,
+                "prefix_name": 0
+            },
+            {
+                "key": "field_686c1b791ba66",
+                "label": "",
+                "name": "css_class_default",
+                "aria-label": "",
+                "type": "clone",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "clone": [
+                    "group_686c008bd6bd5"
+                ],
+                "display": "seamless",
+                "layout": "block",
+                "prefix_label": 0,
+                "prefix_name": 0
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "post"
                 }
             ]
         ],
@@ -4588,7 +5911,8 @@
                     "id": ""
                 },
                 "placement": "top",
-                "endpoint": 0
+                "endpoint": 0,
+                "selected": 0
             },
             {
                 "key": "field_666b14f922801",
@@ -4621,6 +5945,28 @@
                     "field_63d2afe429fc9"
                 ],
                 "display": "group",
+                "layout": "block",
+                "prefix_label": 0,
+                "prefix_name": 0
+            },
+            {
+                "key": "field_686c15a6f7c02",
+                "label": "",
+                "name": "css_class_default",
+                "aria-label": "",
+                "type": "clone",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "clone": [
+                    "group_686c008bd6bd5"
+                ],
+                "display": "seamless",
                 "layout": "block",
                 "prefix_label": 0,
                 "prefix_name": 0
@@ -5195,6 +6541,28 @@
                 "layout": "block",
                 "prefix_label": 0,
                 "prefix_name": 0
+            },
+            {
+                "key": "field_686c19a9195d7",
+                "label": "",
+                "name": "css_class_default",
+                "aria-label": "",
+                "type": "clone",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "clone": [
+                    "group_686c008bd6bd5"
+                ],
+                "display": "seamless",
+                "layout": "block",
+                "prefix_label": 0,
+                "prefix_name": 0
             }
         ],
         "location": [
@@ -5235,7 +6603,8 @@
                     "id": ""
                 },
                 "placement": "top",
-                "endpoint": 0
+                "endpoint": 0,
+                "selected": 0
             },
             {
                 "key": "field_66969452be749",
@@ -5672,7 +7041,8 @@
                     "id": ""
                 },
                 "placement": "top",
-                "endpoint": 0
+                "endpoint": 0,
+                "selected": 0
             },
             {
                 "key": "field_66969452be774",
@@ -5705,6 +7075,28 @@
                     "field_63d2afe429fc9"
                 ],
                 "display": "group",
+                "layout": "block",
+                "prefix_label": 0,
+                "prefix_name": 0
+            },
+            {
+                "key": "field_686c18ebcb004",
+                "label": "",
+                "name": "css_class_default",
+                "aria-label": "",
+                "type": "clone",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "clone": [
+                    "group_686c008bd6bd5"
+                ],
+                "display": "seamless",
                 "layout": "block",
                 "prefix_label": 0,
                 "prefix_name": 0
@@ -6184,6 +7576,28 @@
                 "layout": "block",
                 "prefix_label": 0,
                 "prefix_name": 0
+            },
+            {
+                "key": "field_686c1958666e0",
+                "label": "",
+                "name": "css_class_default",
+                "aria-label": "",
+                "type": "clone",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "clone": [
+                    "group_686c008bd6bd5"
+                ],
+                "display": "seamless",
+                "layout": "block",
+                "prefix_label": 0,
+                "prefix_name": 0
             }
         ],
         "location": [
@@ -6192,6 +7606,203 @@
                     "param": "post_type",
                     "operator": "==",
                     "value": "page"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": false,
+        "description": "",
+        "show_in_rest": 0
+    },
+    {
+        "key": "group_6793dc4845095",
+        "title": "Component: Title \/ Description",
+        "fields": [
+            {
+                "key": "field_6793de5c60d16",
+                "label": "Section Settings",
+                "name": "",
+                "aria-label": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0,
+                "selected": 0
+            },
+            {
+                "key": "field_6793e4006d8d8",
+                "label": "Section Settings",
+                "name": "",
+                "aria-label": "",
+                "type": "accordion",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "open": 1,
+                "multi_expand": 1,
+                "endpoint": 0
+            },
+            {
+                "key": "field_6793e75fe8c52",
+                "label": "Title Description",
+                "name": "section_title_description",
+                "aria-label": "",
+                "type": "clone",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "clone": [
+                    "group_664371d25b3a0"
+                ],
+                "display": "group",
+                "layout": "row",
+                "prefix_label": 0,
+                "prefix_name": 1
+            },
+            {
+                "key": "field_6793e83be8c53",
+                "label": "CTA Buttons",
+                "name": "section_cta_buttons",
+                "aria-label": "",
+                "type": "clone",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "clone": [
+                    "group_6643799ba513e"
+                ],
+                "display": "group",
+                "layout": "row",
+                "prefix_label": 0,
+                "prefix_name": 1
+            },
+            {
+                "key": "field_6793e40c6d8d9",
+                "label": "",
+                "name": "",
+                "aria-label": "",
+                "type": "accordion",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "open": 0,
+                "multi_expand": 0,
+                "endpoint": 1
+            },
+            {
+                "key": "field_6793de9d60d18",
+                "label": "Layout Settings",
+                "name": "",
+                "aria-label": "",
+                "type": "tab",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "placement": "top",
+                "endpoint": 0,
+                "selected": 0
+            },
+            {
+                "key": "field_6793dee160d19",
+                "label": "",
+                "name": "additional_settings",
+                "aria-label": "",
+                "type": "clone",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "clone": [
+                    "field_65f32338673fd",
+                    "field_65f323e2b4a0b",
+                    "field_63d2b06fec2bc",
+                    "field_63efd6a361d66",
+                    "field_63d2b07fec2be",
+                    "field_63d2b0d3ec2c0",
+                    "field_63d2b0ecec2c1",
+                    "field_63d2b7032b422",
+                    "field_63d2a9940f605",
+                    "field_63d2a9a60f606",
+                    "field_63d2aab68524b",
+                    "field_63d2af31c1fb2",
+                    "field_63d2af51c1fb3",
+                    "field_63d2afe429fc9"
+                ],
+                "display": "group",
+                "layout": "block",
+                "prefix_label": 0,
+                "prefix_name": 0
+            },
+            {
+                "key": "field_686c1b2cd4e82",
+                "label": "",
+                "name": "css_class_default",
+                "aria-label": "",
+                "type": "clone",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "clone": [
+                    "group_686c008bd6bd5"
+                ],
+                "display": "seamless",
+                "layout": "block",
+                "prefix_label": 0,
+                "prefix_name": 0
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "post"
                 }
             ]
         ],
@@ -6660,6 +8271,28 @@
                     "field_63d2afe429fc9"
                 ],
                 "display": "group",
+                "layout": "block",
+                "prefix_label": 0,
+                "prefix_name": 0
+            },
+            {
+                "key": "field_686c1a06e57bb",
+                "label": "",
+                "name": "css_class_default",
+                "aria-label": "",
+                "type": "clone",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "clone": [
+                    "group_686c008bd6bd5"
+                ],
+                "display": "seamless",
                 "layout": "block",
                 "prefix_label": 0,
                 "prefix_name": 0
@@ -10034,7 +11667,8 @@
                             "id": ""
                         },
                         "placement": "left",
-                        "endpoint": 0
+                        "endpoint": 0,
+                        "selected": 0
                     },
                     {
                         "key": "field_64064f000553e",
@@ -10723,7 +12357,8 @@
                     "id": ""
                 },
                 "placement": "left",
-                "endpoint": 0
+                "endpoint": 0,
+                "selected": 0
             },
             {
                 "key": "field_66731e2a6e723",
@@ -11702,6 +13337,102 @@
                         ],
                         "min": "",
                         "max": ""
+                    },
+                    "layout_6793dcc9e0bb5": {
+                        "key": "layout_6793dcc9e0bb5",
+                        "name": "title_description",
+                        "label": "Title \/ Description",
+                        "display": "block",
+                        "sub_fields": [
+                            {
+                                "key": "field_6793dd3be0bb8",
+                                "label": "Title \/ Description",
+                                "name": "title_description",
+                                "aria-label": "",
+                                "type": "clone",
+                                "instructions": "",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "clone": [
+                                    "group_6793dc4845095"
+                                ],
+                                "display": "seamless",
+                                "layout": "block",
+                                "prefix_label": 0,
+                                "prefix_name": 0
+                            }
+                        ],
+                        "min": "",
+                        "max": ""
+                    },
+                    "layout_6797b969223b4": {
+                        "key": "layout_6797b969223b4",
+                        "name": "shortcode",
+                        "label": "Shortcode",
+                        "display": "block",
+                        "sub_fields": [
+                            {
+                                "key": "field_6797b969223b6",
+                                "label": "Shortcode",
+                                "name": "shortcode",
+                                "aria-label": "",
+                                "type": "clone",
+                                "instructions": "",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "clone": [
+                                    "group_6797a4fb424cb"
+                                ],
+                                "display": "seamless",
+                                "layout": "block",
+                                "prefix_label": 0,
+                                "prefix_name": 0
+                            }
+                        ],
+                        "min": "",
+                        "max": ""
+                    },
+                    "layout_6797cc10050f0": {
+                        "key": "layout_6797cc10050f0",
+                        "name": "html_code",
+                        "label": "HTML Code",
+                        "display": "block",
+                        "sub_fields": [
+                            {
+                                "key": "field_6797cc10050f2",
+                                "label": "Code",
+                                "name": "html_code",
+                                "aria-label": "",
+                                "type": "clone",
+                                "instructions": "",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "clone": [
+                                    "group_6797cd206079b"
+                                ],
+                                "display": "seamless",
+                                "layout": "block",
+                                "prefix_label": 0,
+                                "prefix_name": 0
+                            }
+                        ],
+                        "min": "",
+                        "max": ""
                     }
                 },
                 "min": "",
@@ -12156,5 +13887,173 @@
         "active": true,
         "description": "",
         "show_in_rest": 0
+    },
+    {
+        "key": "post_type_67a0fe58ec116",
+        "title": "FAQ",
+        "menu_order": 0,
+        "active": true,
+        "post_type": "faq",
+        "advanced_configuration": true,
+        "import_source": "",
+        "import_date": "",
+        "labels": {
+            "name": "FAQ",
+            "singular_name": "FAQ",
+            "menu_name": "FAQ",
+            "all_items": "All FAQs",
+            "edit_item": "Edit FAQ",
+            "view_item": "View FAQ",
+            "view_items": "View FAQs",
+            "add_new_item": "Add New FAQ",
+            "add_new": "Add New FAQ",
+            "new_item": "New FAQ",
+            "parent_item_colon": "Parent FAQ:",
+            "search_items": "Search FAQs",
+            "not_found": "No faq found",
+            "not_found_in_trash": "No faq found in Trash",
+            "archives": "FAQ Archives",
+            "attributes": "FAQ Attributes",
+            "featured_image": "",
+            "set_featured_image": "",
+            "remove_featured_image": "",
+            "use_featured_image": "",
+            "insert_into_item": "Insert into faq",
+            "uploaded_to_this_item": "Uploaded to this faq",
+            "filter_items_list": "Filter faq list",
+            "filter_by_date": "Filter faq by date",
+            "items_list_navigation": "FAQ list navigation",
+            "items_list": "FAQ list",
+            "item_published": "FAQ published.",
+            "item_published_privately": "FAQ published privately.",
+            "item_reverted_to_draft": "FAQ reverted to draft.",
+            "item_scheduled": "FAQ scheduled.",
+            "item_updated": "FAQ updated.",
+            "item_link": "FAQ Link",
+            "item_link_description": "A link to a faq."
+        },
+        "description": "",
+        "public": true,
+        "hierarchical": false,
+        "exclude_from_search": false,
+        "publicly_queryable": true,
+        "show_ui": true,
+        "show_in_menu": true,
+        "admin_menu_parent": "",
+        "show_in_admin_bar": true,
+        "show_in_nav_menus": true,
+        "show_in_rest": false,
+        "rest_base": "",
+        "rest_namespace": "wp\/v2",
+        "rest_controller_class": "WP_REST_Posts_Controller",
+        "menu_position": "",
+        "menu_icon": "dashicons-editor-help",
+        "rename_capabilities": false,
+        "singular_capability_name": "post",
+        "plural_capability_name": "posts",
+        "supports": [
+            "title",
+            "editor"
+        ],
+        "taxonomies": "",
+        "has_archive": false,
+        "has_archive_slug": "",
+        "rewrite": {
+            "permalink_rewrite": "post_type_key",
+            "with_front": "1",
+            "feeds": "0",
+            "pages": "1"
+        },
+        "query_var": "post_type_key",
+        "query_var_name": "",
+        "can_export": true,
+        "delete_with_user": false,
+        "register_meta_box_cb": "",
+        "enter_title_here": ""
+    },
+    {
+        "key": "post_type_67a0fd8021f08",
+        "title": "Services",
+        "menu_order": 0,
+        "active": true,
+        "post_type": "services",
+        "advanced_configuration": true,
+        "import_source": "",
+        "import_date": "",
+        "labels": {
+            "name": "Services",
+            "singular_name": "Service",
+            "menu_name": "Services",
+            "all_items": "All Services",
+            "edit_item": "Edit Service",
+            "view_item": "View Service",
+            "view_items": "View Services",
+            "add_new_item": "Add New Service",
+            "add_new": "Add New Service",
+            "new_item": "New Service",
+            "parent_item_colon": "Parent Service:",
+            "search_items": "Search Services",
+            "not_found": "No services found",
+            "not_found_in_trash": "No services found in Trash",
+            "archives": "Service Archives",
+            "attributes": "Service Attributes",
+            "featured_image": "",
+            "set_featured_image": "",
+            "remove_featured_image": "",
+            "use_featured_image": "",
+            "insert_into_item": "Insert into service",
+            "uploaded_to_this_item": "Uploaded to this service",
+            "filter_items_list": "Filter services list",
+            "filter_by_date": "Filter services by date",
+            "items_list_navigation": "Services list navigation",
+            "items_list": "Services list",
+            "item_published": "Service published.",
+            "item_published_privately": "Service published privately.",
+            "item_reverted_to_draft": "Service reverted to draft.",
+            "item_scheduled": "Service scheduled.",
+            "item_updated": "Service updated.",
+            "item_link": "Service Link",
+            "item_link_description": "A link to a service."
+        },
+        "description": "",
+        "public": true,
+        "hierarchical": false,
+        "exclude_from_search": false,
+        "publicly_queryable": true,
+        "show_ui": true,
+        "show_in_menu": true,
+        "admin_menu_parent": "",
+        "show_in_admin_bar": true,
+        "show_in_nav_menus": true,
+        "show_in_rest": true,
+        "rest_base": "",
+        "rest_namespace": "wp\/v2",
+        "rest_controller_class": "WP_REST_Posts_Controller",
+        "menu_position": "",
+        "menu_icon": "dashicons-clipboard",
+        "rename_capabilities": false,
+        "singular_capability_name": "post",
+        "plural_capability_name": "posts",
+        "supports": [
+            "title",
+            "editor",
+            "excerpt",
+            "thumbnail"
+        ],
+        "taxonomies": "",
+        "has_archive": false,
+        "has_archive_slug": "",
+        "rewrite": {
+            "permalink_rewrite": "post_type_key",
+            "with_front": "1",
+            "feeds": "0",
+            "pages": "1"
+        },
+        "query_var": "post_type_key",
+        "query_var_name": "",
+        "can_export": true,
+        "delete_with_user": false,
+        "register_meta_box_cb": "",
+        "enter_title_here": ""
     }
 ]
