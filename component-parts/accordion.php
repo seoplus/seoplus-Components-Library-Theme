@@ -13,6 +13,7 @@ $section_title_tag        = ( isset( $conten_title_description['title_tag'] ) ) 
 $section_description      = ( isset( $conten_title_description['description'] ) ) ? $conten_title_description['description'] : '';
 $accordion_items          = ( isset( $acf_field['accordion_items'] ) ) ? $acf_field['accordion_items'] : '';
 $accordion_cta_buttons    = ( isset( $acf_field['accordion_cta_buttons'] ) ) ? $acf_field['accordion_cta_buttons'] : '';
+$faq_schema               = ( isset( $acf_field['faq_schema'] ) ) ? $acf_field['faq_schema'] : '';
 
 $buttons_alignment        = ( isset( $accordion_cta_buttons['cta_buttons_alignment'] ) ) ? $accordion_cta_buttons['cta_buttons_alignment'] : '';
 $primary_link             = ( isset( $accordion_cta_buttons['cta_button_primary'] ) ) ? $accordion_cta_buttons['cta_button_primary']['cta_button']['link'] : '';
@@ -38,7 +39,7 @@ $component_setting = ( isset( $acf_field['additional_settings'] ) ) ? $acf_field
 $component_extra_class  = '';
 $component_extra_id     = '';
 $component_id           = '';
-$component_unique_class = '';
+$component_unique_class = $acf_field['css_class_default'] ?? '';
 $component_class_list   = '';
 
 if ( $content_position && 'center' === $content_position ) {
@@ -55,17 +56,13 @@ if ( $section_title || $section_description ) {
 
 if ( ! empty( $component_setting ) ) {
 
-	// Create unique class.
-	$page_id_md5            = substr( md5( $page_id ), 0, 5 );
-	$component_unique_class = "component-{$page_id_md5}-{$unique_key}";
-
 	// Register component styles.
 	register_component_general_styles( $component_setting, $component_unique_class );
 
 	// Component colors classes.
-	$class_list_arr        = get_component_class_list( $component_setting );
+	$class_list_arr         = get_component_class_list( $component_setting );
 	$background_color_class = $class_list_arr['background'];
-	$component_extra_class = $class_list_arr['css-class'];
+	$component_extra_class  = $class_list_arr['css-class'];
 
 	// Generate classes list.
 	$component_class_list = array(
@@ -110,12 +107,26 @@ if ( ! empty( $component_setting ) ) {
 						<div class="accordion <?php echo esc_attr( $accordion_wrap_class ); ?>" id="<?php echo esc_attr( $component_unique_class ); ?>">
 							<?php foreach ( $accordion_items as $key => $item ) : ?>
 								<?php 
+									$accordion_item_type         = $item['type'] ?: '';
+									$accordion_item_title        = '';
+									$accordion_item_description  = '';
 									$accordion_item_button_class = '';
 									$accordion_item_body_class   = 'show';
+
 
 									if ( 0 !== $key ) {
 										$accordion_item_button_class = 'collapsed';
 										$accordion_item_body_class   = 'collapse';
+									}
+
+									if ( 'Custom' === $accordion_item_type ) {
+										$accordion_item_title       = $item['title'];
+										$accordion_item_description = $item['description'];
+									} else if ( 'FAQ Item' === $accordion_item_type ) {
+										$post_id                    = $item['faq_item'];
+										$post_item                  = get_post( $post_id );
+										$accordion_item_title       = get_the_title( $post_id );
+										$accordion_item_description = apply_filters( 'the_content', $post_item->post_content );
 									}
 								?>
 
@@ -129,7 +140,7 @@ if ( ! empty( $component_setting ) ) {
 											aria-expanded="false" 
 											aria-controls="<?php echo esc_attr( $component_unique_class . '-' . $key ); ?>"
 											>
-												<?php echo esc_textarea( $item['title'] ); ?>
+												<?php echo esc_textarea( $accordion_item_title ); ?>
 										</button>
 									</div>
 
@@ -139,7 +150,7 @@ if ( ! empty( $component_setting ) ) {
 										data-bs-parent="#<?php echo esc_attr( $component_unique_class ); ?>"
 										>
 										<div class="accordion-body">
-											<?php echo wp_kses( $item['description'], true ); ?>
+											<?php echo wp_kses( $accordion_item_description, true ); ?>
 										</div>
 									</div>
 								</div>
@@ -175,5 +186,49 @@ if ( ! empty( $component_setting ) ) {
 			</div><!-- .row -->
 		</div><!-- .container -->
 	</div><!-- .accordion-wrap -->
-<?php endif; ?>
 
+	<?php if ( $faq_schema ) : ?>
+		<?php if ( $accordion_items ) : ?>
+			<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "FAQPage",
+				"mainEntity": [ 
+				<?php foreach ( $accordion_items as $key => $item ) : ?>
+					<?php 
+						$accordion_item_type        = $item['type'] ?: '';
+						$accordion_item_title       = '';
+						$accordion_item_description = '';
+						$accordion_last_key         = array_key_last( $accordion_items );
+						$is_last                    = false;
+						
+						if ( $key === $accordion_last_key ) {
+							$is_last = true;
+						}
+
+						if ( 'Custom' === $accordion_item_type ) {
+							$accordion_item_title       = $item['title'];
+							$accordion_item_description = $item['description'];
+						} else if ( 'FAQ Item' === $accordion_item_type ) {
+							$post_id                    = $item['faq_item'];
+							$post_item                  = get_post( $post_id );
+							$accordion_item_title       = get_the_title( $post_id );
+							$accordion_item_description = apply_filters( 'the_content', $post_item->post_content );
+						}
+					?>
+					{
+						"@type": "Question",
+						"name": "<?php echo strip_tags( $accordion_item_title ); ?>",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "<?php echo preg_replace('/[\r\n]+/', ' ', strip_tags( $accordion_item_description )); ?>"
+						}
+					}<?php if ( ! $is_last ) echo ','; ?>
+				<?php endforeach; ?>
+				]<?php if ( ! $is_last ) echo ','; ?>
+			}
+			</script>
+		<?php endif; ?>
+	<?php endif; ?>
+
+<?php endif; ?>

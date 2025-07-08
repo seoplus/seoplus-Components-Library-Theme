@@ -7,29 +7,32 @@
 
 $acf_field = ( isset( $args['acf-field'] ) ) ? $args['acf-field'] : '';
 
-$map_type             = ( isset( $acf_field['map_type'] ) ) ? $acf_field['map_type'] : '';
-$map_text_position    = ( isset( $acf_field['map_text_position'] ) ) ? $acf_field['map_text_position'] : '';
+$map                  = ( isset( $acf_field['map'] ) ) ? $acf_field['map'] : '';
+$map_type             = ( isset( $map['type'] ) ) ? $map['type'] : '';
+$map_text_position    = ( isset( $map['text_position'] ) ) ? $map['text_position'] : '';
 $map_marker_position  = '';
-$map_format           = ( isset( $acf_field['map_format'] ) ) ? $acf_field['map_format'] : '';
-$map_google_api       = ( isset( $acf_field['map_google_api'] ) ) ? $acf_field['map_google_api'] : '';
+$map_format           = ( isset( $map['format'] ) ) ? $map['format'] : '';
+$map_google_api       = ( isset( $map['google_api'] ) ) ? $map['google_api'] : '';
 $default_map_image    = get_images_path() . 'default-map.jpg';
 $default_map_image_bg = get_images_path() . 'default-map-bg.jpg';
-$map_image            = ( isset( $acf_field['map_image'] ) ) ? $acf_field['map_image'] : '';
+$map_image            = ( isset( $map['image'] ) ) ? $map['image'] : '';
 $map_image_url        = ( isset( $map_image['url'] ) ) ? $map_image['url'] : $default_map_image;
 $map_image_alt        = ( isset( $map_image['alt'] ) ) ? $map_image['alt'] : '';
-$map_image_bg         = ( isset( $acf_field['map_image_background'] ) ) ? $acf_field['map_image_background'] : '';
+$map_image_bg         = ( isset( $map['image_background'] ) ) ? $map['image_background'] : '';
 $map_image_bg_url     = ( isset( $map_image_bg['url'] ) ) ? $map_image_bg['url'] : $map_image_bg;
 $map_image_bg_alt     = ( isset( $map_image_bg['alt'] ) ) ? $map_image_bg['alt'] : '';
-$map_title            = ( isset( $acf_field['map_title'] ) ) ? $acf_field['map_title'] : '';
-$map_description      = ( isset( $acf_field['map_description'] ) ) ? $acf_field['map_description'] : '';
-$map_address          = ( isset( $acf_field['map_address'] ) ) ? $acf_field['map_address'] : '';
-$map_contacts         = ( isset( $acf_field['map_contacts'] ) ) ? $acf_field['map_contacts'] : '';
+$map_content          = ( isset( $acf_field['map_content'] ) ) ? $acf_field['map_content'] : '';
+$map_title            = ( isset( $map_content['map_title'] ) ) ? $map_content['map_title'] : '';
+$map_description      = ( isset( $map_content['map_description'] ) ) ? $map_content['map_description'] : '';
+$map_address          = ( isset( $map_content['map_address'] ) ) ? $map_content['map_address'] : '';
+$map_contacts         = ( isset( $map_content['map_contacts'] ) ) ? $map_content['map_contacts'] : '';
 
-$primary_link          = ( isset( $acf_field['cta_button_primary'] ) ) ? $acf_field['cta_button_primary']['cta_button']['link'] : '';
+$map_buttons           = ( isset( $acf_field['map_buttons'] ) ) ? $acf_field['map_buttons'] : '';
+$primary_link          = ( isset( $map_buttons['cta_button_primary'] ) ) ? $map_buttons['cta_button_primary']['cta_button']['link'] : '';
 $primary_link_title    = ( ! empty( $primary_link ) ) ? $primary_link['title'] : '';
 $primary_link_url      = ( ! empty( $primary_link ) ) ? $primary_link['url'] : '';
 $primary_link_target   = ( ! empty( $primary_link ) ) ? $primary_link['target'] : '_self';
-$secondary_link        = ( isset( $acf_field['cta_button_secondary'] ) ) ? $acf_field['cta_button_secondary']['cta_button']['link'] : '';
+$secondary_link        = ( isset( $map_buttons['cta_button_secondary'] ) ) ? $map_buttons['cta_button_secondary']['cta_button']['link'] : '';
 $secondary_link_title  = ( ! empty( $secondary_link ) ) ? $secondary_link['title'] : '';
 $secondary_link_url    = ( ! empty( $secondary_link ) ) ? $secondary_link['url'] : '';
 $secondary_link_target = ( ! empty( $secondary_link ) ) ? $secondary_link['target'] : '_self';
@@ -45,7 +48,7 @@ $component_setting = ( isset( $acf_field['additional_settings'] ) ) ? $acf_field
 $component_extra_class   = '';
 $component_extra_id      = '';
 $component_id            = '';
-$component_unique_class  = '';
+$component_unique_class  = $acf_field['css_class_default'] ?? '';
 $component_class_list    = '';
 $component_spacing_class = '';
 $extra_class_map         = '';
@@ -66,10 +69,6 @@ if ( 'map-right' === $map_text_position && 'default' === $map_type ) {
 
 // Component settings.
 if ( ! empty( $component_setting ) ) {
-
-	// Create unique class.
-	$page_id_md5            = substr( md5( $page_id ), 0, 5 );
-	$component_unique_class = "component-{$page_id_md5}-{$unique_key}";
 
 	// Register component styles.
 	register_component_general_styles( $component_setting, $component_unique_class );

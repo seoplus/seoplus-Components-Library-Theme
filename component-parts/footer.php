@@ -107,7 +107,7 @@ if ( ! empty( $component_setting ) ) {
 									$link_url    = $social_link['link']['url'];
 									$link_target = ( $social_link['link']['target'] ) ? $social_link['link']['target'] : '_self';
 								?>
-								
+
 								<li class="social-list-item">
 									<a 
 										href="<?php echo esc_attr( $link_url ); ?>"

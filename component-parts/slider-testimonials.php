@@ -8,10 +8,11 @@
 $acf_field = ( isset( $args['acf-field'] ) ) ? $args['acf-field'] : '';
 
 $slider_items                 = ( isset( $acf_field['slider_testimonials_items'] ) ) ? $acf_field['slider_testimonials_items'] : '';
-$slider_items_type            = ( isset( $acf_field['slider_testimonials_type'] ) ) ? $acf_field['slider_testimonials_type'] : '';
-$slider_slides_number_desktop = ( isset( $acf_field['slider_testimonials_slides_number_desktop'] ) ) ? $acf_field['slider_testimonials_slides_number_desktop'] : '2';
-$slider_slides_number_tablet  = ( isset( $acf_field['slider_testimonials_slides_number_tablet'] ) ) ? $acf_field['slider_testimonials_slides_number_tablet'] : '2';
-$slider_slides_number_mobile  = ( isset( $acf_field['slider_testimonials_slides_number_mobile'] ) ) ? $acf_field['slider_testimonials_slides_number_mobile'] : '1';
+$slider_settings              = ( isset( $acf_field['slider_testimonials'] ) ) ? $acf_field['slider_testimonials'] : '';
+$slider_items_type            = ( isset( $slider_settings['type'] ) ) ? $slider_settings['type'] : '';
+$slider_slides_number_desktop = ( isset( $slider_settings['slides_number_desktop'] ) ) ? $slider_settings['slides_number_desktop'] : '2';
+$slider_slides_number_tablet  = ( isset( $slider_settings['slides_number_tablet'] ) ) ? $slider_settings['slides_number_tablet'] : '2';
+$slider_slides_number_mobile  = ( isset( $slider_settings['slides_number_mobile'] ) ) ? $slider_settings['slides_number_mobile'] : '1';
 
 $extra_class            = ( isset( $args['class'] ) ) ? $args['class'] : '';
 $page_id                = ( isset( $args['page-id'] ) ) ? $args['page-id'] : '';
@@ -24,7 +25,7 @@ $component_setting = ( isset( $acf_field['additional_settings'] ) ) ? $acf_field
 $component_extra_class   = '';
 $component_extra_id      = '';
 $component_id            = '';
-$component_unique_class  = '';
+$component_unique_class  = $acf_field['css_class_default'] ?? '';
 $component_class_list    = '';
 $component_spacing_class = '';
 $slide_layout_item_class = '';
@@ -41,10 +42,6 @@ switch ( $slider_items_type ) {
 
 // Component settings.
 if ( ! empty( $component_setting ) ) {
-
-	// Create unique class.
-	$page_id_md5            = substr( md5( $page_id ), 0, 5 );
-	$component_unique_class = "component-{$page_id_md5}-{$unique_key}";
 
 	// Register component styles.
 	register_component_general_styles( $component_setting, $component_unique_class );

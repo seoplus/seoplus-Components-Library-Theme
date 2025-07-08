@@ -7,10 +7,11 @@
 
 $acf_field = ( isset( $args['acf-field'] ) ) ? $args['acf-field'] : '';
 
-$tab_type               = ( isset( $acf_field['tab_type'] ) ) ? $acf_field['tab_type'] : '';
-$tab_nav_number_desktop = ( isset( $acf_field['tab_nav_number_desktop'] ) ) ? $acf_field['tab_nav_number_desktop'] : '3';
-$tab_nav_number_tablet  = ( isset( $acf_field['tab_nav_number_tablet'] ) ) ? $acf_field['tab_nav_number_tablet'] : '2';
-$tab_nav_number_mobile  = ( isset( $acf_field['tab_nav_number_mobile'] ) ) ? $acf_field['tab_nav_number_mobile'] : '1';
+$tab_settings           = ( isset( $acf_field['tab'] ) ) ? $acf_field['tab'] : '';
+$tab_type               = ( isset( $tab_settings['type'] ) ) ? $tab_settings['type'] : '';
+$tab_nav_number_desktop = ( isset( $tab_settings['nav_number_desktop'] ) ) ? $tab_settings['nav_number_desktop'] : '3';
+$tab_nav_number_tablet  = ( isset( $tab_settings['nav_number_tablet'] ) ) ? $tab_settings['nav_number_tablet'] : '2';
+$tab_nav_number_mobile  = ( isset( $tab_settings['nav_number_mobile'] ) ) ? $tab_settings['nav_number_mobile'] : '1';
 $tab_items              = ( isset( $acf_field['tab_items'] ) ) ? $acf_field['tab_items'] : '';
 
 $extra_class = ( isset( $args['class'] ) ) ? $args['class'] : '';
@@ -24,7 +25,7 @@ $component_setting = ( isset( $acf_field['additional_settings'] ) ) ? $acf_field
 $component_extra_class   = '';
 $component_extra_id      = '';
 $component_id            = '';
-$component_unique_class  = '';
+$component_unique_class  = $acf_field['css_class_default'] ?? '';
 $component_class_list    = '';
 $component_spacing_class = '';
 
@@ -34,10 +35,6 @@ if ( isset( $acf_field['section_title_description']['title'] ) || isset( $acf_fi
 
 // Component settings.
 if ( ! empty( $component_setting ) ) {
-
-	// Create unique class.
-	$page_id_md5            = substr( md5( $page_id ), 0, 5 );
-	$component_unique_class = "component-{$page_id_md5}-{$unique_key}";
 
 	// Register component styles.
 	register_component_general_styles( $component_setting, $component_unique_class );

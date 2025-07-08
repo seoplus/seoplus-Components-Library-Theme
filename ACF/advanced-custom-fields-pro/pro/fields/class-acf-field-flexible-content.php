@@ -1367,7 +1367,7 @@ if ( ! class_exists( 'acf_field_flexible_content' ) ) :
 
 			// prepend order
 			$order = is_numeric( $i ) ? $i + 1 : 0;
-			$title = '<span class="acf-fc-layout-order">' . $order . '</span> ' . acf_esc_html( $title );
+			$title = '<span class="acf-fc-layout-order">' . $order . '123</span> ' . acf_esc_html( $title );
 
 			return $title;
 		}

@@ -9,7 +9,6 @@ $acf_field = ( isset( $args['acf-field'] ) ) ? $args['acf-field'] : '';
 
 // Image Content.
 $image_video             = ( isset( $acf_field['image_video_content_title_description'] ) ) ? $acf_field['image_video_content_title_description'] : '';
-$image_video_position    = ( isset( $acf_field['image_video_content_position'] ) ) ? $acf_field['image_video_content_position'] : '';
 $image_video_title       = ( isset( $image_video['title'] ) ) ? $image_video['title'] : '';
 $image_video_title_tag   = ( isset( $image_video['title_tag'] ) ) ? $image_video['title_tag'] : '';
 $image_video_description = ( isset( $image_video['description'] ) ) ? $image_video['description'] : '';
@@ -27,11 +26,13 @@ $image_video_secondary_link_url    = ( ! empty( $image_video_secondary_link ) ) 
 $image_video_secondary_link_target = ( ! empty( $image_video_secondary_link ) ) ? $image_video_secondary_link['target'] : '_self';
 
 // Image/Video.
-$image_video_content_type = ( isset( $acf_field['image_video_content_type'] ) ) ? $acf_field['image_video_content_type'] : '';
-$image_video_image        = ( isset( $acf_field['image_video_image'] ) ) ? $acf_field['image_video_image'] : '';
+$image_video_group        = ( isset( $acf_field['image_video'] ) ) ? $acf_field['image_video'] : '';
+$image_video_content_type = ( isset( $image_video_group['content_type'] ) ) ? $image_video_group['content_type'] : '';
+$image_video_position     = ( isset( $image_video_group['content_position'] ) ) ? $image_video_group['content_position'] : '';
+$image_video_image        = ( isset( $image_video_group['image'] ) ) ? $image_video_group['image'] : '';
 $image_video_image_url    = ( ! empty( $image_video_image ) ) ? $image_video_image['url'] : '';
 $image_video_image_alt    = ( ! empty( $image_video_image ) ) ? $image_video_image['alt'] : '';
-$image_video_video        = ( isset( $acf_field['image_video_video'] ) ) ? $acf_field['image_video_video'] : '';
+$image_video_video        = ( isset( $image_video_group['video'] ) ) ? $image_video_group['video'] : '';
 
 
 // Extra Classes.
@@ -52,7 +53,7 @@ $component_setting = ( isset( $acf_field['additional_settings'] ) ) ? $acf_field
 $component_extra_class  = '';
 $component_extra_id     = '';
 $component_id           = '';
-$component_unique_class = '';
+$component_unique_class = $acf_field['css_class_default'] ?? '';
 $component_class_list   = '';
 $extra_class_image      = '';
 $extra_class_text       = '';
@@ -70,10 +71,6 @@ if ( 'image-right' === $image_video_position ) {
 }
 
 if ( ! empty( $component_setting ) ) {
-
-	// Create unique class.
-	$page_id_md5            = substr( md5( $page_id ), 0, 5 );
-	$component_unique_class = "component-{$page_id_md5}-{$unique_key}";
 
 	// Register component styles.
 	register_component_general_styles( $component_setting, $component_unique_class );

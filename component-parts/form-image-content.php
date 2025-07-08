@@ -7,14 +7,15 @@
 
 $acf_field = ( isset( $args['acf-field'] ) ) ? $args['acf-field'] : '';
 
-$form_image_content_type          = ( isset( $acf_field['form_image_content_type'] ) ) ? $acf_field['form_image_content_type'] : '';
-$form_image_content_position      = ( isset( $acf_field['form_image_content_position'] ) ) ? $acf_field['form_image_content_position'] : '';
-$form_image_content_form          = ( isset( $acf_field['form_image_content_form'] ) ) ? $acf_field['form_image_content_form'] : '';
-$form_image_content_image         = ( isset( $acf_field['form_image_content_image'] ) ) ? $acf_field['form_image_content_image'] : '';
+$form_image_content               = ( isset( $acf_field['form_image_content'] ) ) ? $acf_field['form_image_content'] : '';
+$form_image_content_type          = ( isset( $form_image_content['type'] ) ) ? $form_image_content['type'] : '';
+$form_image_content_position      = ( isset( $form_image_content['position'] ) ) ? $form_image_content['position'] : '';
+$form_image_content_form          = ( isset( $form_image_content['form'] ) ) ? $form_image_content['form'] : '';
+$form_image_content_image         = ( isset( $form_image_content['image'] ) ) ? $form_image_content['image'] : '';
 $form_image_content_image_url     = ( ! empty( $form_image_content_image ) ) ? $form_image_content_image['url'] : '';
 $form_image_content_image_alt     = ( ! empty( $form_image_content_image ) ) ? $form_image_content_image['alt'] : '';
-$form_image_content_video         = ( isset( $acf_field['form_image_content_video'] ) ) ? $acf_field['form_image_content_video'] : '';
-$form_image_content_content       = ( isset( $acf_field['form_image_content_title_description'] ) ) ? $acf_field['form_image_content_title_description'] : '';
+$form_image_content_video         = ( isset( $form_image_content['video'] ) ) ? $form_image_content['video'] : '';
+$form_image_content_content       = ( isset( $form_image_content['title_description'] ) ) ? $form_image_content['title_description'] : '';
 $form_image_content_content_tag   = ( isset( $form_image_content_content ) ) ? $form_image_content_content['title_tag'] : '';
 $form_image_content_content_title = ( isset( $form_image_content_content ) ) ? $form_image_content_content['title'] : '';
 $form_image_content_content_descr = ( isset( $form_image_content_content ) ) ? $form_image_content_content['description'] : '';
@@ -39,7 +40,7 @@ $component_setting = ( isset( $acf_field['additional_settings'] ) ) ? $acf_field
 $component_extra_class   = '';
 $component_extra_id      = '';
 $component_id            = '';
-$component_unique_class  = '';
+$component_unique_class  = $acf_field['css_class_default'] ?? '';
 $component_class_list    = '';
 $component_spacing_class = '';
 
@@ -56,10 +57,6 @@ if ( 'form-right' === $form_image_content_position ) {
 }
 
 if ( ! empty( $component_setting ) ) {
-
-	// Create unique class.
-	$page_id_md5            = substr( md5( $page_id ), 0, 5 );
-	$component_unique_class = "component-{$page_id_md5}-{$unique_key}";
 
 	// Register component styles.
 	register_component_general_styles( $component_setting, $component_unique_class );
@@ -137,4 +134,3 @@ if ( ! empty( $component_setting ) ) {
 		</div> <!-- .form-image-content -->
 	</div> <!-- .container -->
 </div> <!-- .-wrap -->
-

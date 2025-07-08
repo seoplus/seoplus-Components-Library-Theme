@@ -8,9 +8,10 @@
 $acf_field = ( isset( $args['acf-field'] ) ) ? $args['acf-field'] : '';
 
 // Video Content.
-$video_iframe     = ( isset( $acf_field['video_iframe'] ) ) ? $acf_field['video_iframe'] : '';
-$video_width      = ( isset( $acf_field['video_desktop_width'] ) ) ? $acf_field['video_desktop_width'] : '';
-$video_full_width = ( isset( $acf_field['video_desktop_full_width'] ) ) ? $acf_field['video_desktop_full_width'] : '';
+$video            = ( isset( $acf_field['video'] ) ) ? $acf_field['video'] : '';
+$video_iframe     = ( isset( $video['iframe'] ) ) ? $video['iframe'] : '';
+$video_width      = ( isset( $video['desktop_width'] ) ) ? $video['desktop_width'] : '';
+$video_full_width = ( isset( $video['desktop_full_width'] ) ) ? $video['desktop_full_width'] : '';
 
 $extra_class = ( isset( $args['class'] ) ) ? $args['class'] : '';
 $page_id     = ( isset( $args['page-id'] ) ) ? $args['page-id'] : '';
@@ -23,7 +24,7 @@ $component_setting = ( isset( $acf_field['additional_settings'] ) ) ? $acf_field
 $component_extra_class   = '';
 $component_extra_id      = '';
 $component_id            = '';
-$component_unique_class  = '';
+$component_unique_class  = $acf_field['css_class_default'] ?? '';
 $component_class_list    = '';
 $container_wrap_class    = 'container';
 $content_position_class  = '';
@@ -38,10 +39,6 @@ if ( $video_full_width ) {
 }
 
 if ( ! empty( $component_setting ) ) {
-
-	// Create unique class.
-	$page_id_md5            = substr( md5( $page_id ), 0, 5 );
-	$component_unique_class = "component-{$page_id_md5}-{$unique_key}";
 
 	// Register component styles.
 	register_component_general_styles( $component_setting, $component_unique_class );

@@ -63,6 +63,7 @@ function theme_enqueue_styles() {
 	wp_enqueue_script( 'form-validation', get_stylesheet_directory_uri() . "/js/components/form-validation{$suffix}.js", array( 'jquery' ), $the_theme->get( 'Version' ), true );
 	wp_enqueue_script( 'select2-theme', get_stylesheet_directory_uri() . "/js/components/select2{$suffix}.js", array( 'jquery' ), $the_theme->get( 'Version' ), true );
 	wp_enqueue_script( 'child-understrap-scripts', get_stylesheet_directory_uri() . $theme_scripts, array( 'jquery', 'google-maps-external' ), $the_theme->get( 'Version' ), true );
+	wp_enqueue_script( 'custom-scripts', get_stylesheet_directory_uri() . '/js/custom-scripts.js', array( 'jquery' ), $the_theme->get( 'Version' ), true );
 
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
 		wp_enqueue_script( 'comment-reply' );

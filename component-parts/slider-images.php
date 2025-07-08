@@ -5,13 +5,14 @@
  * @package Understrap
  */
 
-$acf_field = ( isset( $args['acf-field'] ) ) ? $args['acf-field'] : '';
+$acf_field     = ( isset( $args['acf-field'] ) ) ? $args['acf-field'] : '';
 
-$slider_layout                = ( isset( $acf_field['slider_images_layout'] ) ) ? $acf_field['slider_images_layout'] : '';
-$slider_items                 = ( isset( $acf_field['slider_images_items'] ) ) ? $acf_field['slider_images_items'] : '';
-$slider_slides_number_desktop = ( isset( $acf_field['slider_images_slides_number_desktop'] ) ) ? $acf_field['slider_images_slides_number_desktop'] : '4';
-$slider_slides_number_tablet  = ( isset( $acf_field['slider_images_slides_number_tablet'] ) ) ? $acf_field['slider_images_slides_number_tablet'] : '3';
-$slider_slides_number_mobile  = ( isset( $acf_field['slider_images_slides_number_mobile'] ) ) ? $acf_field['slider_images_slides_number_mobile'] : '1';
+$slider_images                = ( isset( $acf_field['slider_images'] ) ) ? $acf_field['slider_images'] : '';
+$slider_layout                = ( isset( $slider_images['layout'] ) ) ? $slider_images['layout'] : '';
+$slider_items                 = ( isset( $slider_images['items'] ) ) ? $slider_images['items'] : '';
+$slider_slides_number_desktop = ( isset( $slider_images['slides_number_desktop'] ) ) ? $slider_images['slides_number_desktop'] : '4';
+$slider_slides_number_tablet  = ( isset( $slider_images['slides_number_tablet'] ) ) ? $slider_images['slides_number_tablet'] : '3';
+$slider_slides_number_mobile  = ( isset( $slider_images['slides_number_mobile'] ) ) ? $slider_images['slides_number_mobile'] : '1';
 
 $extra_class = ( isset( $args['class'] ) ) ? $args['class'] : '';
 $page_id     = ( isset( $args['page-id'] ) ) ? $args['page-id'] : '';
@@ -25,7 +26,7 @@ $component_setting = ( isset( $acf_field['additional_settings'] ) ) ? $acf_field
 $component_extra_class       = '';
 $component_extra_id          = '';
 $component_id                = '';
-$component_unique_class      = '';
+$component_unique_class      = $acf_field['css_class_default'] ?? '';
 $component_class_list        = '';
 $slider_layout_class_list    = '';
 $slider_container_class_list = '';
@@ -49,10 +50,6 @@ if ( 'full-width' === $slider_layout ) {
 
 // Component settings.
 if ( ! empty( $component_setting ) ) {
-
-	// Create unique class.
-	$page_id_md5            = substr( md5( $page_id ), 0, 5 );
-	$component_unique_class = "component-{$page_id_md5}-{$unique_key}";
 
 	// Register component styles.
 	register_component_general_styles( $component_setting, $component_unique_class );

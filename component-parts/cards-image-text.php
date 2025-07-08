@@ -8,8 +8,11 @@
 $acf_field = ( isset( $args['acf-field'] ) ) ? $args['acf-field'] : '';
 
 $card_items          = ( isset( $acf_field['cards_items'] ) ) ? $acf_field['cards_items'] : '';
-$cards_layout        = ( isset( $acf_field['cards_layout'] ) ) ? $acf_field['cards_layout'] : '';
-$cards_cards_per_row = ( isset( $acf_field['cards_cards_per_row'] ) ) ? $acf_field['cards_cards_per_row'] : '';
+
+$cards_settings      = ( isset( $acf_field['cards_settings'] ) ) ? $acf_field['cards_settings'] : '';
+$cards_layout        = ( isset( $cards_settings['cards_layout'] ) ) ? $cards_settings['cards_layout'] : '';
+$cards_cards_per_row = ( isset( $cards_settings['cards_cards_per_row'] ) ) ? $cards_settings['cards_cards_per_row'] : '';
+$cards_equal_height  = ( isset( $cards_settings['cards_equal_height'] ) ) ? $cards_settings['cards_equal_height'] : '';
 
 $extra_class             = ( isset( $args['class'] ) ) ? $args['class'] : '';
 $page_id                 = ( isset( $args['page-id'] ) ) ? $args['page-id'] : '';
@@ -27,7 +30,7 @@ $component_setting = ( isset( $acf_field['additional_settings'] ) ) ? $acf_field
 $component_extra_class   = '';
 $component_extra_id      = '';
 $component_id            = '';
-$component_unique_class  = '';
+$component_unique_class  = $acf_field['css_class_default'] ?? '';
 $component_class_list    = '';
 $component_spacing_class = '';
 
@@ -67,11 +70,12 @@ switch ( $cards_cards_per_row ) {
 		break;
 }
 
-if ( ! empty( $component_setting ) ) {
+if ( ! $cards_equal_height ) {
+	$cards_item_class .= ' h-auto';
+}
 
-	// Create unique class.
-	$page_id_md5            = substr( md5( $page_id ), 0, 5 );
-	$component_unique_class = "component-{$page_id_md5}-{$unique_key}";
+
+if ( ! empty( $component_setting ) ) {
 
 	// Register component styles.
 	register_component_general_styles( $component_setting, $component_unique_class );
@@ -109,14 +113,60 @@ if ( ! empty( $component_setting ) ) {
 					<?php foreach ( $card_items as $key => $item ) : ?>
 
 						<?php 
-							$card_image     = ( ! empty( $item['image'] ) ) ? $item['image'] : get_field( 'default_image', 'options' );
-							$card_image_url = ( isset( $card_image['sizes'] ) ) ? $card_image['sizes']['post-item'] : '';
-							$card_image_alt = ( isset( $card_image ) ) ? $card_image['alt'] : '';
-							$card_title     = $item['title'] ?: 'Lorem ipsum dolor sit amet consectetur.';
-							$card_text      = $item['text'] ?: 'Lorem ipsum dolor sit amet consectetur. Etiam enim leo sem sit vehicula aliquam sed. Leo facilisi nunc vel risus. Ultrices elit diam non mattis. Ut pretium scelerisque pellentesque lorem diam aliquet vestibulum erat ipsum.';
-							$card_link      = $item['link'];
+							$card_type = ( ! empty( $item['type'] ) ) ? $item['type'] : '';
+
+							if ( 'Custom' === $card_type ) {
+								$card_image     = ( ! empty( $item['image'] ) ) ? $item['image'] : get_field( 'default_image', 'options' );
+								$card_image_url = ( isset( $card_image['sizes'] ) ) ? $card_image['sizes']['post-item'] : '';
+								$card_image_alt = ( isset( $card_image ) ) ? $card_image['alt'] : '';
+								$card_title_tag = ( isset( $item['title_tag'] ) ) ? $item['title_tag'] : 'h3';
+								$card_title     = $item['title'] ?: 'Lorem ipsum dolor sit amet consectetur.';
+								$card_text      = $item['text'] ?: 'Lorem ipsum dolor sit amet consectetur. Etiam enim leo sem sit vehicula aliquam sed. Leo facilisi nunc vel risus. Ultrices elit diam non mattis. Ut pretium scelerisque pellentesque lorem diam aliquet vestibulum erat ipsum.';
+								$card_link      = $item['link'];
+							} else if ( 'Service Post' === $card_type || 'Blog Post' === $card_type || 'CPT Post' === $card_type  ) {
+
+								// Get Post ID.
+								if ( 'Service Post' === $card_type ) {
+									$post_id = $item['service_page'];
+								} elseif ( 'Blog Post' === $card_type ) {
+									$post_id = $item['blog_post'];
+								} elseif ( 'CPT Post' === $card_type ) {
+									$post_id = $item['cpt_post'];
+								}
+
+								$card_image_url = '';
+								$card_image_alt = '';
+								$card_title_tag = ( isset( $item['title_tag'] ) ) ? $item['title_tag'] : 'h3';
+								$card_title     = get_the_title( $post_id );
+								$card_text      = '';
+								$card_link      = array(
+									'title'  => $item['link_text'] ?: __( 'Ream More', 'understrap' ),
+									'url'    => get_permalink( $post_id ),
+									'target' => '_self',
+								);
+
+								// Get Excerpt.
+								$card_text  = get_the_excerpt( $post_id );
+								$card_text  = preg_replace( '/<a\b[^>]*>(.*?)<\/a>/i', '', $card_text );
+								$card_text  = str_replace( '[...]', '...', $card_text );
+								$card_text  = wp_strip_all_tags( $card_text );
+
+								if ( has_post_thumbnail( $post_id ) ) {
+									$thumbnail_id   = get_post_thumbnail_id( $post_id );
+									$card_image_url = wp_get_attachment_image_src( $thumbnail_id, 'post-item' )[0];
+									$card_image_alt = get_post_meta( $thumbnail_id, '_wp_attachment_image_alt', true );
+								}
+							}
+
+							$column_additional_settings = ( ! empty( $item['column_additional_settings'] ) ) ? $item['column_additional_settings'] : '';
+							$column_additional_css      = ( ! empty( $column_additional_settings['css_class'] ) ) ? $column_additional_settings['css_class'] : '';
+							$column_additional_id       = ( ! empty( $column_additional_settings['css_id'] ) ) ? $column_additional_settings['css_id'] : '';
 						?>
-						<div class="<?php echo esc_attr( $cards_layout_item_class ); ?> mt-8">
+
+						<div 
+							class="<?php echo esc_attr( $cards_layout_item_class ); ?> <?php echo esc_attr( $column_additional_css ); ?> mt-8"
+							id="<?php echo esc_attr( $column_additional_id ); ?>"
+							>
 							<div class="cards-image-text <?php echo esc_attr( $cards_item_class ); ?>">
 								<div class="cards-image-text-image">
 									<img 
@@ -127,9 +177,9 @@ if ( ! empty( $component_setting ) ) {
 
 								<div class="cards-image-text-content-wrap">
 									<?php if ( $card_title ) : ?>
-										<div class="cards-image-text-title mt-3 lh-1-2">
+										<<?php echo esc_attr( $card_title_tag ); ?> class="cards-image-text-title mt-3 lh-1-2">
 											<?php echo wp_kses( $card_title, true ); ?>
-										</div>
+										</<?php echo esc_attr( $card_title_tag ); ?>>
 									<?php endif; ?>
 
 									<?php if ( $card_text ) : ?>
