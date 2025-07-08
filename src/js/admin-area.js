@@ -181,5 +181,15 @@ import 'bootstrap/js/dist/tooltip';
 			);
 		}
 
+		function setAcfFieldDisabled() {
+			var objInputs = $( '.js-acf-field-disabled' );
+
+			objInputs.find('input').each(function(){
+				$(this).attr('readonly','readonly');
+			})
+		}
+
+		setAcfFieldDisabled();
+
 	});
 }(jQuery));

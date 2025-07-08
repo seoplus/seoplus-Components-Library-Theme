@@ -40,7 +40,7 @@ $component_setting = ( isset( $acf_field['additional_settings'] ) ) ? $acf_field
 $component_extra_class   = '';
 $component_extra_id      = '';
 $component_id            = '';
-$component_unique_class  = '';
+$component_unique_class  = $acf_field['css_class_default'] ?? '';
 $component_class_list    = '';
 $component_spacing_class = '';
 
@@ -57,10 +57,6 @@ if ( 'form-right' === $form_image_content_position ) {
 }
 
 if ( ! empty( $component_setting ) ) {
-
-	// Create unique class.
-	$page_id_md5            = substr( md5( $page_id ), 0, 5 );
-	$component_unique_class = "component-{$page_id_md5}-{$unique_key}";
 
 	// Register component styles.
 	register_component_general_styles( $component_setting, $component_unique_class );

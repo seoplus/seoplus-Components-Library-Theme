@@ -41,3 +41,42 @@ function footer_developed_by() {
 }
 add_action( 'wp_footer', 'footer_developed_by' );
 
+
+/**
+ * Set `css_class_default` ACF field for each row in the flexible content field.
+ *
+ * @param int $post_id The ID of the post to update.
+ */
+function set_flexible_content_css_classe_default( $post_id ) {
+
+	if ( have_rows( 'flexible_content', $post_id ) ) {
+		$rows    = get_field( 'flexible_content', $post_id );
+		$changed = false;
+
+		foreach ( $rows as $key => $row ) {
+			$css_class_default = $row['css_class_default'] ?? '';
+
+			// If the class is empty or doesn't belongs to this post, we generate a new one.
+			if ( '' === $css_class_default || 
+				false === strpos( $css_class_default, "block-$post_id-" ) // Check if existing class belongs to this post.
+			) {
+
+				$rows[ $key ]['css_class_default'] = uniqid( "block-$post_id-" );
+				$changed = true;
+				
+			}
+		}
+
+		if ( $changed ) {
+			update_field( 'flexible_content', $rows, $post_id );
+		}
+	}
+
+};
+
+add_filter(
+	'acf/save_post',
+	'set_flexible_content_css_classe_default',
+	20
+);
+
