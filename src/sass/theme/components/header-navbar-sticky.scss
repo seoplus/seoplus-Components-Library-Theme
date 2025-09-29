@@ -1,0 +1,72 @@
+@import "../base/_general_variables";
+
+html {
+	margin-top: $nav-height-xxl !important;
+}
+
+@include media-breakpoint-up(xl) {
+
+	html {
+		margin-top: $nav-height-xl !important;
+	}
+}
+
+@include media-breakpoint-up(lg) {
+
+	html {
+		margin-top: $nav-height-lg !important;
+	}
+}
+
+@include media-breakpoint-up(sm) {
+
+	html {
+		margin-top: $nav-height-sm !important;
+	}
+}
+
+@include media-breakpoint-up(xs) {
+
+	html {
+		margin-top: $nav-height-xs !important;
+	}
+}
+
+.header-navbar {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	z-index: 100;
+	transition: padding 0.3s ease;
+	background-color: $header-navbar-color;
+
+	&.is-sticky {
+		position: fixed;
+		left: 0;
+		width: 100%;
+		padding-top: 5px !important;
+		padding-bottom: 5px !important;
+		background-color: $header-navbar-color;
+		box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+		animation: 0.5s linear menu-scroll-down;
+
+		.btn-alt-primary,
+		.btn-alt-secondary {
+			transition: all .3s ease;
+			padding-top: 6px;
+			padding-bottom: 6px;
+		}
+	}
+}
+
+@keyframes menu-scroll-down {
+
+	from {
+		top: -110px;
+	}
+
+	to {
+		top: 0;
+	}
+}

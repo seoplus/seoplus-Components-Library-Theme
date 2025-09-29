@@ -58,6 +58,9 @@ function theme_enqueue_styles() {
 	wp_enqueue_style( 'popup', get_stylesheet_directory_uri() . "/css/components/popup{$suffix}.css", array(), $the_theme->get( 'Version' ) );
 	wp_enqueue_script( 'jump-to-section', get_stylesheet_directory_uri() . "/js/components/jump-to-section{$suffix}.js", array( 'jquery' ), $the_theme->get( 'Version' ) );
 
+	wp_enqueue_script( 'main-nav', get_stylesheet_directory_uri() . "/js/components/main-nav{$suffix}.js", array( 'jquery' ), $the_theme->get( 'Version' ) );
+
+
 	wp_enqueue_script( 'jquery' );
 	wp_enqueue_script( 'underscore' );
 	wp_enqueue_script( 'form-validation', get_stylesheet_directory_uri() . "/js/components/form-validation{$suffix}.js", array( 'jquery' ), $the_theme->get( 'Version' ), true );

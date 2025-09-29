@@ -90,6 +90,7 @@ if ( ! function_exists( 'register_header_enqueue' ) ) :
 
 		if ( 'custom' !== $post_meta && 'disable' !== $post_meta ) {
 			wp_enqueue_style( 'header-nav', get_stylesheet_directory_uri() . "/css/components/header-navbar{$suffix}.css", array(), $the_theme->get( 'Version' ) );
+			wp_enqueue_style( 'header-nav-sticky', get_stylesheet_directory_uri() . "/css/components/header-navbar-sticky{$suffix}.css", array(), $the_theme->get( 'Version' ) );
 		}
 		if ( 'custom' === $post_meta ) {
 			$file_dir_css = get_stylesheet_directory() . "/css/components/header-custom{$suffix}.css";
