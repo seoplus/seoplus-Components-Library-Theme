@@ -331,6 +331,7 @@ $main-footer-navigation-color-default: $white;
 $header-navbar-basic-bg: $white;
 $header-navbar-basic-menu-item-font-size: 20px;
 $header-navbar-basic-menu-item-color: map-get($map: $theme-colors, $key: "primary");
+$navbar-light-toggler-border-color: transparent;
 
 
 $navbar-light-color: map-get($map: $theme-colors, $key: "primary");
@@ -349,7 +350,7 @@ $nav-link-color: $dark;
 $nav-link-font-weight: 500;
 $nav-link-dropdown-icon: "\F282";
 $nav-link-dropdown-icon-active-menu: "\F286";
-$nav-link-dropdown-padding-right: 25px;
+$nav-link-dropdown-padding-right: 30px;
 // $navbar-nav-link-padding-x: 1.3rem;
 $nav-link-menu-item-padding-x: 0.5rem;
 $nav-link-menu-item-padding-y: 0;
@@ -475,3 +476,13 @@ $card-spacer-x: 24px;
 $card-border-radius: 20px;
 $card-border-width: 0;
 $card-cap-bg: $light;
+
+// Sticky Navigation
+// We use these variables for the body spacing offset.
+$nav-height-xxl: 107px;
+$nav-height-xl: 107px;
+$nav-height-lg: 107px;
+$nav-height-sm: 107px;
+$nav-height-xs: 107px;
+
+$header-navbar-color: #fff;

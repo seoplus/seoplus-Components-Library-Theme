@@ -34,7 +34,7 @@ if ( $header_start_mobile_view && 'always' !== $header_start_mobile_view ) {
 
 <nav 
 	id="header-navbar" 
-	class="navbar header-navbar header-navbar-basic <?php echo esc_attr( $component_class_list ); ?> <?php echo esc_attr( $navbar_expand_class ); ?>" 
+	class="navbar header-navbar header-navbar-basic <?php echo esc_attr( $component_class_list ); ?> <?php echo esc_attr( $navbar_expand_class ); ?> js-header-navbar" 
 	aria-labelledby="main-nav-label"
 >
 
@@ -66,7 +66,6 @@ if ( $header_start_mobile_view && 'always' !== $header_start_mobile_view ) {
 			aria-expanded="false" 
 			aria-label="<?php esc_attr_e( 'Toggle navigation', 'understrap' ); ?>"
 		>
-			<!-- <span class="navbar-toggler-icon"></span> -->
 			<i class="bi bi-list"></i>
 		</button>
 		<!-- End Header Navigation Button -->
@@ -78,7 +77,7 @@ if ( $header_start_mobile_view && 'always' !== $header_start_mobile_view ) {
 				'theme_location'  => 'primary',
 				'container_class' => 'collapse navbar-collapse',
 				'container_id'    => 'navbarNavDropdown',
-				'menu_class'      => 'navbar-nav ms-auto',
+				'menu_class'      => 'navbar-nav ms-auto mt-4 mt-xxl-0',
 				'fallback_cb'     => '',
 				'menu_id'         => 'main-menu',
 				'depth'           => 2,
