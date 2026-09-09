@@ -71,12 +71,30 @@ if ( ! empty( $component_setting ) ) {
 				<div class="marquee-container d-inline-flex align-items-center">
 					<?php for ( $i = 0; $i < 3; $i++ ) : ?>
 						<?php foreach ( $logo_grid_images as $key => $image ) : ?>
+							<?php
+								$image_id     = $image['id'] ?? $image['ID'] ?? 0;
+								$related_link = $image_id ? get_post_meta( $image_id, 'related_link', true ) : '';
+							?>
+
 							<div class="me-5">
-								<img 
-									src="<?php echo esc_url( $image['url'] ); ?>" 
-									alt="<?php echo esc_url( $image['alt'] ); ?>"
-									class="logo-grid-image"
+								<?php if ( ! empty( $related_link ) ) : ?>
+									<a
+										href="<?php echo esc_url( $related_link ); ?>"
+										target="_blank"
+										rel="noopener"
+										class="logo-grid-link"
 									>
+								<?php endif; ?>
+
+									<img
+										src="<?php echo esc_url( $image['url'] ); ?>"
+										alt="<?php echo esc_attr( $image['alt'] ?? '' ); ?>"
+										class="logo-grid-image"
+									>
+
+								<?php if ( ! empty( $related_link ) ) : ?>
+									</a>
+								<?php endif; ?>
 							</div>
 						<?php endforeach; ?>
 					<?php endfor; ?>
@@ -91,12 +109,29 @@ if ( ! empty( $component_setting ) ) {
 				<div class="d-flex flex-wrap justify-content-center align-items-center">
 
 					<?php foreach ( $logo_grid_images as $key => $image ) : ?>
-						<div class="mx-3 mb-4">
-							<img 
-								src="<?php echo esc_url( $image['url'] ); ?>" 
-								alt="<?php echo esc_url( $image['alt'] ); ?>"
-								class="logo-grid-image"
+						<?php
+							$image_id = $image['id'] ?? $image['ID'] ?? 0;
+							$related_link = $image_id ? get_post_meta( $image_id, 'related_link', true ) : '';
+						?>
+
+						<div class="logo-grid-boxed-item mx-3 mb-4 item-<?php echo esc_attr( $key + 1 ); ?>">
+							<?php if ( ! empty( $related_link ) ) : ?>
+								<a 
+									href="<?php echo esc_url( $related_link ); ?>" 
+									target="_blank" 
+									class="logo-grid-link"
 								>
+							<?php endif; ?>
+
+								<img 
+									src="<?php echo esc_url( $image['url'] ); ?>" 
+									alt="<?php echo esc_attr( $image['alt'] ?? '' ); ?>"
+									class="logo-grid-image"
+								>
+
+							<?php if ( ! empty( $related_link ) ) : ?>
+								</a>
+							<?php endif; ?>
 						</div>
 					<?php endforeach; ?>
 

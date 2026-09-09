@@ -14,24 +14,6 @@ function understrap_default_bootstrap_version( $current_mod ) {
 }
 add_filter( 'theme_mod_understrap_bootstrap_version', 'understrap_default_bootstrap_version', 20 );
 
-
-if ( function_exists( 'understrap_child_customize_controls_js' ) ) {
-	/**
-	 * Loads javascript for showing customizer warning dialog.
-	 */
-	function understrap_child_customize_controls_js() {
-		wp_enqueue_script(
-			'understrap_child_customizer',
-			get_stylesheet_directory_uri() . '/js/customizer-controls.js',
-			array( 'customize-preview' ),
-			'20130508',
-			true
-		);
-	}
-}
-add_action( 'customize_controls_enqueue_scripts', 'understrap_child_customize_controls_js' );
-
-
 if ( function_exists( 'acf_add_options_page' ) ) {
 	/**
 	 * ACF Register Options Page.
@@ -152,3 +134,76 @@ if ( ! function_exists( 'understrap_all_excerpts_get_more_link' ) ) {
 	}
 }
 add_filter( 'wp_trim_excerpt', 'understrap_all_excerpts_get_more_link' );
+
+
+/**
+ * Save custom URL field for image attachments.
+ */
+add_filter('attachment_fields_to_save', function ($post, $attachment) {
+	if (isset($attachment['related_link'])) {
+		$url = trim(wp_unslash($attachment['related_link']));
+
+		if ($url !== '') {
+			update_post_meta(
+				(int) $post['ID'],
+				'related_link',
+				esc_url_raw($url)
+			);
+		} else {
+			delete_post_meta((int) $post['ID'], 'related_link');
+		}
+	}
+
+	return $post;
+}, 10, 2);
+
+/**
+ * Add related_link to ACF Gallery image array.
+ */
+add_filter('acf/format_value/type=gallery', function ($value, $post_id, $field) {
+	if ($field['name'] !== 'logos') {
+		return $value;
+	}
+
+	if (empty($value) || !is_array($value)) {
+		return $value;
+	}
+
+	foreach ($value as &$image) {
+		if (!is_array($image)) {
+			continue;
+		}
+
+		$image_id = $image['ID'] ?? $image['id'] ?? 0;
+
+		$image['related_link'] = $image_id
+			? get_post_meta($image_id, 'related_link', true)
+			: '';
+	}
+
+	return $value;
+}, 20, 3);
+
+/**
+ * Add custom URL field to image attachments.
+ */
+add_filter('attachment_fields_to_edit', function ($form_fields, $post) {
+	if (!wp_attachment_is_image($post->ID)) {
+		return $form_fields;
+	}
+
+	$value = get_post_meta($post->ID, 'related_link', true);
+
+	$form_fields['related_link'] = [
+		'label' => 'Related Link',
+		'input' => 'html',
+		'html'  => sprintf(
+			'<input type="url" class="widefat" name="attachments[%d][related_link]" value="%s" placeholder="https://example.com" />',
+			(int) $post->ID,
+			esc_attr($value)
+		),
+		'helps' => 'Related URL for this image. Some components, like Logo Grid, can use this link to make each logo clickable.',
+	];
+
+	return $form_fields;
+}, 10, 2);

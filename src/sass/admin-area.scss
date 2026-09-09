@@ -14,7 +14,7 @@
 
 // Optional files - If you don´t use the corresponding scripts/fonts comment em out
 @import "assets/fontawesome/font-awesome";
-@import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css");
+@import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css");
 
 /**
  * Tooltips styles
@@ -150,22 +150,14 @@
     border-bottom: none;
 }
 
-// .acf-field-disabled {
-// 	cursor: not-allowed;
-// 	position: relative;
-
-// 	&:before {
-// 		content: '';
-// 		position: absolute;
-// 		width: 100%;
-// 		height: 100%;
-// 		background-color: ccc;
-// 		opacity: 0.7;
-// 	}
-// }
-
 .acf-field-hidden {
 	visibility: hidden !important;
     height: 0 !important;
     padding: 0 !important;
+}
+
+.acf-input-prepend,
+.acf-input-append {
+	padding: 8px 4px;
+	min-height: 40px;
 }

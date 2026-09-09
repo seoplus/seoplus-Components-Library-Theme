@@ -18,7 +18,6 @@ if ( ! function_exists( 'acf_load_select_icons_choices' ) && class_exists( 'ACF'
 
 		$json_params   = array();
 		$json_file_dir = get_stylesheet_directory() . '/inc/seoplus-inc/acf/acf-icons-field/icons-classes.json';
-		$json_file_uri = get_stylesheet_directory_uri() . '/inc/seoplus-inc/acf/acf-icons-field/icons-classes.json';
 
 		if ( file_exists( $json_file_dir ) ) {
 			$json_params = wp_json_file_decode( $json_file_dir, array( 'associative' => true ) );
