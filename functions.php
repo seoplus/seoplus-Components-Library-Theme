@@ -11,7 +11,6 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Enqueue our stylesheet and javascript file.
  */
-require dirname( __FILE__ ) . '/inc/seoplus-inc/custom-logs.php';
 require dirname( __FILE__ ) . '/inc/seoplus-inc/theme-functions.php';
 require dirname( __FILE__ ) . '/inc/seoplus-inc/register-components-enqueue.php';
 require dirname( __FILE__ ) . '/inc/seoplus-inc/admin/ajax-footer-templates.php';
